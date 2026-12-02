@@ -190,7 +190,10 @@ export const ProgressBar = ({
         {percentage > 0 &&
           (showWave ? (
             <div
-              css={[styles.activeWaveClip, isScrubbing && styles.activeScrubbing]}
+              css={[
+                styles.activeWaveClip,
+                isScrubbing && styles.activeScrubbing,
+              ]}
               style={{ width: activeWidth }}
             >
               <svg css={styles.activeWaveSvg} aria-hidden="true">

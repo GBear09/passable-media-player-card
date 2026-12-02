@@ -4,13 +4,13 @@
 
 ## Summary
 
-| Language | Keys translated | Completion | Status |
-|----------|----------------|------------|--------|
-| he | 69 / 107 | 64% ██████░░░░ | 🔴 |
-| nl | 69 / 107 | 64% ██████░░░░ | 🔴 |
-| da | 66 / 107 | 62% ██████░░░░ | 🔴 |
-| de | 59 / 107 | 55% ██████░░░░ | 🔴 |
-| pt | 59 / 107 | 55% ██████░░░░ | 🔴 |
+| Language | Keys translated | Completion     | Status |
+| -------- | --------------- | -------------- | ------ |
+| he       | 69 / 107        | 64% ██████░░░░ | 🔴     |
+| nl       | 69 / 107        | 64% ██████░░░░ | 🔴     |
+| da       | 66 / 107        | 62% ██████░░░░ | 🔴     |
+| de       | 59 / 107        | 55% ██████░░░░ | 🔴     |
+| pt       | 59 / 107        | 55% ██████░░░░ | 🔴     |
 
 _Total English keys: 107_
 
@@ -18,228 +18,228 @@ _Total English keys: 107_
 
 ### he
 
-  - `Search.categories.ForYou`
-  - `AdditionalActionsMenu.start_radio_mix`
-  - `AdditionalActionsMenu.song_radio`
-  - `AdditionalActionsMenu.artist_radio`
-  - `AdditionalActionsMenu.album_radio`
-  - `Queue.autoplay`
-  - `Queue.crossfade`
-  - `Queue.clear_queue`
-  - `Queue.clear_upcoming`
-  - `Queue.clear_all`
-  - `Queue.play_next`
-  - `Queue.move_up`
-  - `Queue.move_down`
-  - `Queue.remove`
-  - `Queue.refresh`
-  - `Queue.empty`
-  - `Discover.title`
-  - `Discover.subtitle`
-  - `Discover.similar_tracks`
-  - `Discover.similar_artists`
-  - `Discover.play_all`
-  - `Discover.queue_all`
-  - `Discover.view_top_tracks`
-  - `Discover.view_tracks`
-  - `Discover.view_episodes`
-  - `Discover.start_artist_radio`
-  - `Discover.radio`
-  - `Discover.back`
-  - `Discover.close`
-  - `Discover.no_track_match`
-  - `Discover.no_artist_match`
-  - `Discover.no_similar_tracks`
-  - `Discover.no_similar_artists`
-  - `Discover.no_collection_items`
-  - `Settings.ma_queue_section`
-  - `Settings.ma_autoplay`
-  - `Settings.ma_crossfade`
-  - `Settings.ma_no_active_queue`
+- `Search.categories.ForYou`
+- `AdditionalActionsMenu.start_radio_mix`
+- `AdditionalActionsMenu.song_radio`
+- `AdditionalActionsMenu.artist_radio`
+- `AdditionalActionsMenu.album_radio`
+- `Queue.autoplay`
+- `Queue.crossfade`
+- `Queue.clear_queue`
+- `Queue.clear_upcoming`
+- `Queue.clear_all`
+- `Queue.play_next`
+- `Queue.move_up`
+- `Queue.move_down`
+- `Queue.remove`
+- `Queue.refresh`
+- `Queue.empty`
+- `Discover.title`
+- `Discover.subtitle`
+- `Discover.similar_tracks`
+- `Discover.similar_artists`
+- `Discover.play_all`
+- `Discover.queue_all`
+- `Discover.view_top_tracks`
+- `Discover.view_tracks`
+- `Discover.view_episodes`
+- `Discover.start_artist_radio`
+- `Discover.radio`
+- `Discover.back`
+- `Discover.close`
+- `Discover.no_track_match`
+- `Discover.no_artist_match`
+- `Discover.no_similar_tracks`
+- `Discover.no_similar_artists`
+- `Discover.no_collection_items`
+- `Settings.ma_queue_section`
+- `Settings.ma_autoplay`
+- `Settings.ma_crossfade`
+- `Settings.ma_no_active_queue`
 
 ### nl
 
-  - `Search.categories.ForYou`
-  - `AdditionalActionsMenu.start_radio_mix`
-  - `AdditionalActionsMenu.song_radio`
-  - `AdditionalActionsMenu.artist_radio`
-  - `AdditionalActionsMenu.album_radio`
-  - `Queue.autoplay`
-  - `Queue.crossfade`
-  - `Queue.clear_queue`
-  - `Queue.clear_upcoming`
-  - `Queue.clear_all`
-  - `Queue.play_next`
-  - `Queue.move_up`
-  - `Queue.move_down`
-  - `Queue.remove`
-  - `Queue.refresh`
-  - `Queue.empty`
-  - `Discover.title`
-  - `Discover.subtitle`
-  - `Discover.similar_tracks`
-  - `Discover.similar_artists`
-  - `Discover.play_all`
-  - `Discover.queue_all`
-  - `Discover.view_top_tracks`
-  - `Discover.view_tracks`
-  - `Discover.view_episodes`
-  - `Discover.start_artist_radio`
-  - `Discover.radio`
-  - `Discover.back`
-  - `Discover.close`
-  - `Discover.no_track_match`
-  - `Discover.no_artist_match`
-  - `Discover.no_similar_tracks`
-  - `Discover.no_similar_artists`
-  - `Discover.no_collection_items`
-  - `Settings.ma_queue_section`
-  - `Settings.ma_autoplay`
-  - `Settings.ma_crossfade`
-  - `Settings.ma_no_active_queue`
+- `Search.categories.ForYou`
+- `AdditionalActionsMenu.start_radio_mix`
+- `AdditionalActionsMenu.song_radio`
+- `AdditionalActionsMenu.artist_radio`
+- `AdditionalActionsMenu.album_radio`
+- `Queue.autoplay`
+- `Queue.crossfade`
+- `Queue.clear_queue`
+- `Queue.clear_upcoming`
+- `Queue.clear_all`
+- `Queue.play_next`
+- `Queue.move_up`
+- `Queue.move_down`
+- `Queue.remove`
+- `Queue.refresh`
+- `Queue.empty`
+- `Discover.title`
+- `Discover.subtitle`
+- `Discover.similar_tracks`
+- `Discover.similar_artists`
+- `Discover.play_all`
+- `Discover.queue_all`
+- `Discover.view_top_tracks`
+- `Discover.view_tracks`
+- `Discover.view_episodes`
+- `Discover.start_artist_radio`
+- `Discover.radio`
+- `Discover.back`
+- `Discover.close`
+- `Discover.no_track_match`
+- `Discover.no_artist_match`
+- `Discover.no_similar_tracks`
+- `Discover.no_similar_artists`
+- `Discover.no_collection_items`
+- `Settings.ma_queue_section`
+- `Settings.ma_autoplay`
+- `Settings.ma_crossfade`
+- `Settings.ma_no_active_queue`
 
 ### da
 
-  - `MediocreMultiMediaPlayerCard.AdditionalActionsView.lyrion_info_title`
-  - `MediocreMultiMediaPlayerCard.AdditionalActionsView.related_albums_title`
-  - `Search.categories.ForYou`
-  - `AdditionalActionsMenu.start_radio_mix`
-  - `AdditionalActionsMenu.song_radio`
-  - `AdditionalActionsMenu.artist_radio`
-  - `AdditionalActionsMenu.album_radio`
-  - `Queue.autoplay`
-  - `Queue.crossfade`
-  - `Queue.clear_queue`
-  - `Queue.clear_upcoming`
-  - `Queue.clear_all`
-  - `Queue.play_next`
-  - `Queue.move_up`
-  - `Queue.move_down`
-  - `Queue.remove`
-  - `Queue.refresh`
-  - `Queue.empty`
-  - `Discover.title`
-  - `Discover.subtitle`
-  - `Discover.similar_tracks`
-  - `Discover.similar_artists`
-  - `Discover.play_all`
-  - `Discover.queue_all`
-  - `Discover.view_top_tracks`
-  - `Discover.view_tracks`
-  - `Discover.view_episodes`
-  - `Discover.start_artist_radio`
-  - `Discover.radio`
-  - `Discover.back`
-  - `Discover.close`
-  - `Discover.no_track_match`
-  - `Discover.no_artist_match`
-  - `Discover.no_similar_tracks`
-  - `Discover.no_similar_artists`
-  - `Discover.no_collection_items`
-  - `Settings.ma_queue_section`
-  - `Settings.ma_autoplay`
-  - `Settings.ma_crossfade`
-  - `Settings.ma_no_active_queue`
-  - `LyrionTrackInfo.empty_state`
+- `MediocreMultiMediaPlayerCard.AdditionalActionsView.lyrion_info_title`
+- `MediocreMultiMediaPlayerCard.AdditionalActionsView.related_albums_title`
+- `Search.categories.ForYou`
+- `AdditionalActionsMenu.start_radio_mix`
+- `AdditionalActionsMenu.song_radio`
+- `AdditionalActionsMenu.artist_radio`
+- `AdditionalActionsMenu.album_radio`
+- `Queue.autoplay`
+- `Queue.crossfade`
+- `Queue.clear_queue`
+- `Queue.clear_upcoming`
+- `Queue.clear_all`
+- `Queue.play_next`
+- `Queue.move_up`
+- `Queue.move_down`
+- `Queue.remove`
+- `Queue.refresh`
+- `Queue.empty`
+- `Discover.title`
+- `Discover.subtitle`
+- `Discover.similar_tracks`
+- `Discover.similar_artists`
+- `Discover.play_all`
+- `Discover.queue_all`
+- `Discover.view_top_tracks`
+- `Discover.view_tracks`
+- `Discover.view_episodes`
+- `Discover.start_artist_radio`
+- `Discover.radio`
+- `Discover.back`
+- `Discover.close`
+- `Discover.no_track_match`
+- `Discover.no_artist_match`
+- `Discover.no_similar_tracks`
+- `Discover.no_similar_artists`
+- `Discover.no_collection_items`
+- `Settings.ma_queue_section`
+- `Settings.ma_autoplay`
+- `Settings.ma_crossfade`
+- `Settings.ma_no_active_queue`
+- `LyrionTrackInfo.empty_state`
 
 ### de
 
-  - `MediocreMultiMediaPlayerCard.AdditionalActionsView.more_info`
-  - `MediocreMultiMediaPlayerCard.AdditionalActionsView.lyrion_info_title`
-  - `MediocreMultiMediaPlayerCard.AdditionalActionsView.related_albums_title`
-  - `MediocreMultiMediaPlayerCard.QueueView.up_next`
-  - `MediocreMultiMediaPlayerCard.QueueView.up_next_subtitle`
-  - `MediocreMediaPlayerCard.QueueView.up_next`
-  - `MediocreMassiveMediaPlayerCard.PlayerActions.queue_view_modal_title`
-  - `Search.search_provider.title`
-  - `Search.categories.ForYou`
-  - `Search.enqueue_mode.title`
-  - `AdditionalActionsMenu.start_radio_mix`
-  - `AdditionalActionsMenu.song_radio`
-  - `AdditionalActionsMenu.artist_radio`
-  - `AdditionalActionsMenu.album_radio`
-  - `Queue.autoplay`
-  - `Queue.crossfade`
-  - `Queue.clear_queue`
-  - `Queue.clear_upcoming`
-  - `Queue.clear_all`
-  - `Queue.play_next`
-  - `Queue.move_up`
-  - `Queue.move_down`
-  - `Queue.remove`
-  - `Queue.refresh`
-  - `Queue.empty`
-  - `Discover.title`
-  - `Discover.subtitle`
-  - `Discover.similar_tracks`
-  - `Discover.similar_artists`
-  - `Discover.play_all`
-  - `Discover.queue_all`
-  - `Discover.view_top_tracks`
-  - `Discover.view_tracks`
-  - `Discover.view_episodes`
-  - `Discover.start_artist_radio`
-  - `Discover.radio`
-  - `Discover.back`
-  - `Discover.close`
-  - `Discover.no_track_match`
-  - `Discover.no_artist_match`
-  - `Discover.no_similar_tracks`
-  - `Discover.no_similar_artists`
-  - `Discover.no_collection_items`
-  - `Settings.ma_queue_section`
-  - `Settings.ma_autoplay`
-  - `Settings.ma_crossfade`
-  - `Settings.ma_no_active_queue`
-  - `LyrionTrackInfo.empty_state`
+- `MediocreMultiMediaPlayerCard.AdditionalActionsView.more_info`
+- `MediocreMultiMediaPlayerCard.AdditionalActionsView.lyrion_info_title`
+- `MediocreMultiMediaPlayerCard.AdditionalActionsView.related_albums_title`
+- `MediocreMultiMediaPlayerCard.QueueView.up_next`
+- `MediocreMultiMediaPlayerCard.QueueView.up_next_subtitle`
+- `MediocreMediaPlayerCard.QueueView.up_next`
+- `MediocreMassiveMediaPlayerCard.PlayerActions.queue_view_modal_title`
+- `Search.search_provider.title`
+- `Search.categories.ForYou`
+- `Search.enqueue_mode.title`
+- `AdditionalActionsMenu.start_radio_mix`
+- `AdditionalActionsMenu.song_radio`
+- `AdditionalActionsMenu.artist_radio`
+- `AdditionalActionsMenu.album_radio`
+- `Queue.autoplay`
+- `Queue.crossfade`
+- `Queue.clear_queue`
+- `Queue.clear_upcoming`
+- `Queue.clear_all`
+- `Queue.play_next`
+- `Queue.move_up`
+- `Queue.move_down`
+- `Queue.remove`
+- `Queue.refresh`
+- `Queue.empty`
+- `Discover.title`
+- `Discover.subtitle`
+- `Discover.similar_tracks`
+- `Discover.similar_artists`
+- `Discover.play_all`
+- `Discover.queue_all`
+- `Discover.view_top_tracks`
+- `Discover.view_tracks`
+- `Discover.view_episodes`
+- `Discover.start_artist_radio`
+- `Discover.radio`
+- `Discover.back`
+- `Discover.close`
+- `Discover.no_track_match`
+- `Discover.no_artist_match`
+- `Discover.no_similar_tracks`
+- `Discover.no_similar_artists`
+- `Discover.no_collection_items`
+- `Settings.ma_queue_section`
+- `Settings.ma_autoplay`
+- `Settings.ma_crossfade`
+- `Settings.ma_no_active_queue`
+- `LyrionTrackInfo.empty_state`
 
 ### pt
 
-  - `MediocreMultiMediaPlayerCard.AdditionalActionsView.more_info`
-  - `MediocreMultiMediaPlayerCard.AdditionalActionsView.lyrion_info_title`
-  - `MediocreMultiMediaPlayerCard.AdditionalActionsView.related_albums_title`
-  - `MediocreMultiMediaPlayerCard.QueueView.up_next`
-  - `MediocreMultiMediaPlayerCard.QueueView.up_next_subtitle`
-  - `MediocreMediaPlayerCard.QueueView.up_next`
-  - `MediocreMassiveMediaPlayerCard.PlayerActions.queue_view_modal_title`
-  - `Search.search_provider.title`
-  - `Search.categories.ForYou`
-  - `Search.enqueue_mode.title`
-  - `AdditionalActionsMenu.start_radio_mix`
-  - `AdditionalActionsMenu.song_radio`
-  - `AdditionalActionsMenu.artist_radio`
-  - `AdditionalActionsMenu.album_radio`
-  - `Queue.autoplay`
-  - `Queue.crossfade`
-  - `Queue.clear_queue`
-  - `Queue.clear_upcoming`
-  - `Queue.clear_all`
-  - `Queue.play_next`
-  - `Queue.move_up`
-  - `Queue.move_down`
-  - `Queue.remove`
-  - `Queue.refresh`
-  - `Queue.empty`
-  - `Discover.title`
-  - `Discover.subtitle`
-  - `Discover.similar_tracks`
-  - `Discover.similar_artists`
-  - `Discover.play_all`
-  - `Discover.queue_all`
-  - `Discover.view_top_tracks`
-  - `Discover.view_tracks`
-  - `Discover.view_episodes`
-  - `Discover.start_artist_radio`
-  - `Discover.radio`
-  - `Discover.back`
-  - `Discover.close`
-  - `Discover.no_track_match`
-  - `Discover.no_artist_match`
-  - `Discover.no_similar_tracks`
-  - `Discover.no_similar_artists`
-  - `Discover.no_collection_items`
-  - `Settings.ma_queue_section`
-  - `Settings.ma_autoplay`
-  - `Settings.ma_crossfade`
-  - `Settings.ma_no_active_queue`
-  - `LyrionTrackInfo.empty_state`
+- `MediocreMultiMediaPlayerCard.AdditionalActionsView.more_info`
+- `MediocreMultiMediaPlayerCard.AdditionalActionsView.lyrion_info_title`
+- `MediocreMultiMediaPlayerCard.AdditionalActionsView.related_albums_title`
+- `MediocreMultiMediaPlayerCard.QueueView.up_next`
+- `MediocreMultiMediaPlayerCard.QueueView.up_next_subtitle`
+- `MediocreMediaPlayerCard.QueueView.up_next`
+- `MediocreMassiveMediaPlayerCard.PlayerActions.queue_view_modal_title`
+- `Search.search_provider.title`
+- `Search.categories.ForYou`
+- `Search.enqueue_mode.title`
+- `AdditionalActionsMenu.start_radio_mix`
+- `AdditionalActionsMenu.song_radio`
+- `AdditionalActionsMenu.artist_radio`
+- `AdditionalActionsMenu.album_radio`
+- `Queue.autoplay`
+- `Queue.crossfade`
+- `Queue.clear_queue`
+- `Queue.clear_upcoming`
+- `Queue.clear_all`
+- `Queue.play_next`
+- `Queue.move_up`
+- `Queue.move_down`
+- `Queue.remove`
+- `Queue.refresh`
+- `Queue.empty`
+- `Discover.title`
+- `Discover.subtitle`
+- `Discover.similar_tracks`
+- `Discover.similar_artists`
+- `Discover.play_all`
+- `Discover.queue_all`
+- `Discover.view_top_tracks`
+- `Discover.view_tracks`
+- `Discover.view_episodes`
+- `Discover.start_artist_radio`
+- `Discover.radio`
+- `Discover.back`
+- `Discover.close`
+- `Discover.no_track_match`
+- `Discover.no_artist_match`
+- `Discover.no_similar_tracks`
+- `Discover.no_similar_artists`
+- `Discover.no_collection_items`
+- `Settings.ma_queue_section`
+- `Settings.ma_autoplay`
+- `Settings.ma_crossfade`
+- `Settings.ma_no_active_queue`
+- `LyrionTrackInfo.empty_state`

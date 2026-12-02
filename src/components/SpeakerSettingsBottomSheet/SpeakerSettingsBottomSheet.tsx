@@ -200,8 +200,7 @@ const styles = {
   togglePillActive: css({
     backgroundColor:
       "var(--md-sys-color-primary, var(--primary-color, #03a9f4))",
-    borderColor:
-      "var(--md-sys-color-primary, var(--primary-color, #03a9f4))",
+    borderColor: "var(--md-sys-color-primary, var(--primary-color, #03a9f4))",
   }),
   toggleThumb: css({
     width: "16px",
