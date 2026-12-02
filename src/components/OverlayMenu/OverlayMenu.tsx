@@ -30,9 +30,9 @@ const styles = {
   menuRoot: css({
     background: theme.colors.dialog,
     color: theme.colors.onDialog,
-    borderRadius: 12,
+    borderRadius: "var(--md-sys-shape-corner-medium, 12px)",
     minWidth: 180,
-    boxShadow: "0 2px 12px rgba(0,0,0,0.12)",
+    boxShadow: "var(--ha-box-shadow-m, 0 2px 12px rgba(0,0,0,0.16))",
     padding: 4,
     gap: 4,
     display: "flex",
@@ -44,20 +44,28 @@ const styles = {
     alignItems: "center",
     gap: 10,
     padding: "8px 14px",
-    borderRadius: 8,
+    borderRadius: "var(--md-sys-shape-corner-small, 8px)",
     backgroundColor: "transparent",
     fontSize: 15,
     cursor: "pointer",
     color: "inherit",
-    transition: "background 0.15s",
+    transition: `background ${theme.motion.effectsFast}`,
     position: "relative",
     border: "none",
     "&:hover, &[data-highlighted]": {
       background: theme.colors.onDialogDivider,
     },
+    "&:focus-visible": {
+      outline:
+        "var(--wa-focus-ring, 2px solid var(--md-sys-color-primary, var(--primary-color)))",
+      outlineOffset: "-2px",
+    },
     "&[data-disabled]": {
       color: theme.colors.onDialogMuted,
       cursor: "not-allowed",
+    },
+    "@media (prefers-reduced-motion: reduce)": {
+      transition: "none",
     },
   }),
   itemSelected: css({

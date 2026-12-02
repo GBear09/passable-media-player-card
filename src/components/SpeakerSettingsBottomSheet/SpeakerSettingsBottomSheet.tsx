@@ -1,8 +1,8 @@
-import { css, keyframes } from "@emotion/react";
+import { css } from "@emotion/react";
 import { memo } from "preact/compat";
 import { useCallback, useEffect, useMemo, useState } from "preact/hooks";
 import { Icon, IconButton, Select, Slider, useHass } from "@components";
-import { theme } from "@constants";
+import { fadeIn, sheetSlideUp, theme } from "@constants";
 import { useSelectedPlayer } from "@components/SelectedPlayerContext";
 import {
   formatSpeakerSettingLabel,
@@ -12,26 +12,6 @@ import {
 import { useMassQueueInfo } from "@hooks";
 import { useIntl } from "@components/i18n";
 
-const slideUp = keyframes`
-  from {
-    transform: translateY(100%);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0%);
-    opacity: 1;
-  }
-`;
-
-const fadeIn = keyframes`
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-`;
-
 const styles = {
   overlay: css({
     position: "absolute",
@@ -40,13 +20,17 @@ const styles = {
     right: 0,
     bottom: 0,
     zIndex: 50,
-    backgroundColor: "rgba(0, 0, 0, 0.65)",
-    backdropFilter: "blur(4px)",
-    animation: `${fadeIn} 0.2s ease-out`,
+    backgroundColor: "var(--mdc-dialog-scrim-color, rgba(0, 0, 0, 0.32))",
+    backdropFilter: "var(--ha-dialog-scrim-backdrop-filter, none)",
+    WebkitBackdropFilter: "var(--ha-dialog-scrim-backdrop-filter, none)",
+    animation: `${fadeIn} ${theme.motion.effectsDefault}`,
     display: "flex",
     flexDirection: "column",
     justifyContent: "flex-end",
     overflow: "hidden",
+    "@media (prefers-reduced-motion: reduce)": {
+      animation: "none",
+    },
   }),
   clickableBackdrop: css({
     position: "absolute",
@@ -56,24 +40,29 @@ const styles = {
   bottomSheet: css({
     position: "relative",
     zIndex: 1,
-    backgroundColor: theme.colors.card,
-    borderTopLeftRadius: "16px",
-    borderTopRightRadius: "16px",
-    border: "1px solid var(--ha-card-border-color, rgba(255, 255, 255, 0.12))",
+    backgroundColor: theme.colors.dialog,
+    color: theme.colors.onDialog,
+    borderRadius:
+      "var(--ha-dialog-border-radius, var(--md-sys-shape-corner-extra-large, 28px)) var(--ha-dialog-border-radius, var(--md-sys-shape-corner-extra-large, 28px)) 0 0",
+    border: `1px solid ${theme.colors.onDialogDivider}`,
     borderBottom: "none",
     maxHeight: "85%",
     display: "flex",
     flexDirection: "column",
-    boxShadow: "0 -8px 32px rgba(0, 0, 0, 0.45)",
-    animation: `${slideUp} 0.28s cubic-bezier(0.2, 0.9, 0.3, 1) forwards`,
+    boxShadow: "var(--ha-dialog-box-shadow, 0 -8px 32px rgba(0, 0, 0, 0.28))",
+    animation: `${sheetSlideUp} ${theme.motion.spatialDefault} forwards`,
     overflow: "hidden",
+    "@media (prefers-reduced-motion: reduce)": {
+      animation: "none",
+    },
   }),
   handleBar: css({
-    width: "36px",
+    width: "32px",
     height: "4px",
     borderRadius: "2px",
-    backgroundColor: "rgba(255, 255, 255, 0.25)",
-    margin: "8px auto 0 auto",
+    backgroundColor:
+      "var(--ha-bottom-sheet-handle-color, color-mix(in srgb, var(--md-sys-color-on-surface-variant, currentColor) 40%, transparent))",
+    margin: "12px auto 4px auto",
     flexShrink: 0,
   }),
   header: css({
@@ -81,7 +70,7 @@ const styles = {
     alignItems: "center",
     justifyContent: "space-between",
     padding: "8px 16px 12px 16px",
-    borderBottom: "1px solid var(--divider-color, rgba(255, 255, 255, 0.1))",
+    borderBottom: `1px solid ${theme.colors.onDialogDivider}`,
     flexShrink: 0,
     gap: "8px",
   }),
@@ -95,7 +84,7 @@ const styles = {
     margin: 0,
     fontSize: "16px",
     fontWeight: 600,
-    color: theme.colors.onCard,
+    color: theme.colors.onDialog,
     overflow: "hidden",
     textOverflow: "ellipsis",
     whiteSpace: "nowrap",
@@ -117,7 +106,7 @@ const styles = {
     fontWeight: 600,
     textTransform: "uppercase",
     letterSpacing: "0.5px",
-    color: theme.colors.onCardMuted,
+    color: theme.colors.onDialogMuted,
     margin: "0 0 2px 0",
   }),
   sliderItem: css({
@@ -130,7 +119,7 @@ const styles = {
     justifyContent: "space-between",
     alignItems: "center",
     fontSize: "14px",
-    color: theme.colors.onCard,
+    color: theme.colors.onDialog,
   }),
   sliderName: css({
     display: "flex",
@@ -142,7 +131,7 @@ const styles = {
   sliderValue: css({
     fontSize: "13px",
     fontWeight: 600,
-    color: theme.colors.onCardMuted,
+    color: theme.colors.onDialogMuted,
   }),
   switchGrid: css({
     display: "grid",
@@ -154,14 +143,19 @@ const styles = {
     justifyContent: "space-between",
     alignItems: "center",
     padding: "8px 12px",
-    borderRadius: "8px",
-    backgroundColor: "rgba(255, 255, 255, 0.04)",
-    border: "1px solid rgba(255, 255, 255, 0.06)",
+    borderRadius: "var(--md-sys-shape-corner-medium, 12px)",
+    backgroundColor:
+      "var(--md-sys-color-surface-container, var(--secondary-background-color, rgba(128, 128, 128, 0.08)))",
+    border: `1px solid ${theme.colors.onDialogDivider}`,
     cursor: "pointer",
     userSelect: "none",
-    transition: "background-color 0.15s ease",
+    transition: `background-color ${theme.motion.effectsFast}`,
     "&:hover": {
-      backgroundColor: "rgba(255, 255, 255, 0.07)",
+      backgroundColor:
+        "var(--md-sys-color-surface-container-highest, rgba(128, 128, 128, 0.14))",
+    },
+    "@media (prefers-reduced-motion: reduce)": {
+      transition: "none",
     },
   }),
   switchLeft: css({
@@ -170,29 +164,37 @@ const styles = {
     gap: "8px",
     fontSize: "13px",
     fontWeight: 500,
-    color: theme.colors.onCard,
+    color: theme.colors.onDialog,
   }),
   togglePill: css({
     width: "36px",
     height: "20px",
     borderRadius: "10px",
-    backgroundColor: "rgba(255, 255, 255, 0.2)",
+    backgroundColor:
+      "var(--md-sys-color-surface-container-highest, var(--switch-unchecked-track-color, rgba(128, 128, 128, 0.3)))",
     position: "relative",
-    transition: "background-color 0.2s ease",
+    transition: `background-color ${theme.motion.effectsFast}`,
+    "@media (prefers-reduced-motion: reduce)": {
+      transition: "none",
+    },
   }),
   togglePillActive: css({
-    backgroundColor: "var(--primary-color, #03a9f4)",
+    backgroundColor:
+      "var(--md-sys-color-primary, var(--primary-color, #03a9f4))",
   }),
   toggleThumb: css({
     width: "16px",
     height: "16px",
     borderRadius: "50%",
-    backgroundColor: "#ffffff",
+    backgroundColor: "var(--md-sys-color-on-primary, #ffffff)",
     position: "absolute",
     top: "2px",
     left: "2px",
-    transition: "transform 0.2s ease",
+    transition: `transform ${theme.motion.spatialFast}`,
     boxShadow: "0 1px 3px rgba(0, 0, 0, 0.3)",
+    "@media (prefers-reduced-motion: reduce)": {
+      transition: "none",
+    },
   }),
   toggleThumbActive: css({
     transform: "translateX(16px)",
@@ -205,12 +207,12 @@ const styles = {
   selectLabel: css({
     fontSize: "13px",
     fontWeight: 500,
-    color: theme.colors.onCard,
+    color: theme.colors.onDialog,
   }),
   emptyState: css({
     textAlign: "center",
     padding: "24px 16px",
-    color: theme.colors.onCardMuted,
+    color: theme.colors.onDialogMuted,
     fontSize: "14px",
   }),
   badgeRow: css({
@@ -224,8 +226,9 @@ const styles = {
     fontWeight: 500,
     padding: "3px 8px",
     borderRadius: "10px",
-    backgroundColor: "rgba(255, 255, 255, 0.08)",
-    color: theme.colors.onCardMuted,
+    backgroundColor:
+      "var(--md-sys-color-surface-container, var(--secondary-background-color, rgba(128, 128, 128, 0.12)))",
+    color: theme.colors.onDialogMuted,
   }),
 };
 
@@ -394,10 +397,15 @@ export const SpeakerSettingsBottomSheet = memo<SpeakerSettingsBottomSheetProps>(
           <div css={styles.handleBar} />
           <div css={styles.header}>
             <div css={styles.headerLeft}>
+              <IconButton
+                icon="mdi:close"
+                size="small"
+                title={t({ id: "Discover.close", defaultMessage: "Close" })}
+                onClick={onClose}
+              />
               <Icon size="small" icon="mdi:tune" />
               <h3 css={styles.title}>{speakerName} Settings</h3>
             </div>
-            <IconButton icon="mdi:close" size="small" onClick={onClose} />
           </div>
 
           <div css={styles.content}>

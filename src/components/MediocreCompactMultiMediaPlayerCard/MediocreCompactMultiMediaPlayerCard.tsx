@@ -39,6 +39,12 @@ import { theme } from "@constants";
 import { useSelectedPlayer } from "@components/SelectedPlayerContext";
 
 const styles = {
+  haCard: css({
+    backgroundColor: theme.colors.card,
+    borderRadius: theme.sizes.cardBorderRadius,
+    borderColor:
+      "var(--ha-card-border-color, var(--md-sys-color-outline-variant, var(--divider-color, rgba(255, 255, 255, 0.12))))",
+  }),
   card: css({
     borderRadius: theme.sizes.cardBorderRadius,
     overflow: "hidden",
@@ -247,6 +253,7 @@ export const MediocreCompactMultiMediaPlayerCard = ({
 
   const cardBody = (
     <CardElement
+      css={!isEmbeddedInMultiCard ? styles.haCard : undefined}
       style={{
         ...(artVars ?? {}),
         ...(haVars && use_art_colors ? haVars : {}),

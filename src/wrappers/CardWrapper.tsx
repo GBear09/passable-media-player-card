@@ -6,6 +6,15 @@ import { PlayerContextProvider } from "@components/PlayerContext";
 import { HomeAssistant } from "@types";
 import { IntlContextProvider } from "@components/i18n";
 
+export type CardGridOptions = {
+  columns?: number | "full";
+  min_columns?: number;
+  max_columns?: number;
+  rows?: number | "auto";
+  min_rows?: number;
+  max_rows?: number;
+};
+
 export class CardWrapper<
   Config extends { entity_id: string },
 > extends HTMLElement {
@@ -104,5 +113,14 @@ export class CardWrapper<
 
   getCardSize() {
     return 1;
+  }
+
+  getGridOptions(): CardGridOptions {
+    return {
+      columns: 12,
+      min_columns: 6,
+      rows: "auto",
+      min_rows: 1,
+    };
   }
 }

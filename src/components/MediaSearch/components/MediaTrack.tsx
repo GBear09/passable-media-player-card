@@ -13,7 +13,6 @@ import {
   OverlayMenu,
   OverlayMenuItem,
 } from "@components/OverlayMenu/OverlayMenu";
-import { theme } from "@constants";
 
 const styles = {
   root: css({
@@ -25,7 +24,7 @@ const styles = {
     alignItems: "center",
     gap: 10,
     padding: "8px 8px",
-    borderRadius: `max(${theme.sizes.cardBorderRadius}, 12px)`,
+    borderRadius: "var(--md-sys-shape-corner-medium, 12px)",
     gridColumn: "1/-1",
     background: "rgba(255, 255, 255, 0.05)",
     "&:hover": {

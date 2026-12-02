@@ -36,6 +36,16 @@ class MediocreChipMediaPlayerGroupCardWrapper extends CardWrapper<MediocreChipMe
     return 1;
   }
 
+  getGridOptions() {
+    return {
+      columns: 6,
+      min_columns: 3,
+      rows: 1,
+      min_rows: 1,
+      max_rows: 1,
+    };
+  }
+
   getLayoutOptions() {
     return {
       grid_rows: 1,

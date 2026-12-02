@@ -1,4 +1,4 @@
-import { css, keyframes } from "@emotion/react";
+import { css } from "@emotion/react";
 import { memo } from "preact/compat";
 import {
   useCallback,
@@ -22,7 +22,7 @@ import {
   OverlayMenuItem,
 } from "@components/OverlayMenu/OverlayMenu";
 import { useToast } from "@components/Toast";
-import { theme } from "@constants";
+import { fadeIn, sheetSlideUp, theme } from "@constants";
 import {
   filterOutSeedTrack,
   formatPlaybackTime,
@@ -45,38 +45,22 @@ import {
   useMassDiscover,
 } from "./MassDiscoverContext";
 
-const slideUp = keyframes`
-  from {
-    transform: translateY(100%);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0%);
-    opacity: 1;
-  }
-`;
-
-const fadeIn = keyframes`
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-`;
-
 const styles = {
   overlay: css({
     position: "absolute",
     inset: 0,
     zIndex: 55,
-    backgroundColor: "rgba(0, 0, 0, 0.65)",
-    backdropFilter: "blur(4px)",
-    animation: `${fadeIn} 0.2s ease-out`,
+    backgroundColor: "var(--mdc-dialog-scrim-color, rgba(0, 0, 0, 0.32))",
+    backdropFilter: "var(--ha-dialog-scrim-backdrop-filter, none)",
+    WebkitBackdropFilter: "var(--ha-dialog-scrim-backdrop-filter, none)",
+    animation: `${fadeIn} ${theme.motion.effectsDefault}`,
     display: "flex",
     flexDirection: "column",
     justifyContent: "flex-end",
     overflow: "hidden",
+    "@media (prefers-reduced-motion: reduce)": {
+      animation: "none",
+    },
   }),
   overlayFixed: css({
     position: "fixed",
@@ -90,27 +74,32 @@ const styles = {
   bottomSheet: css({
     position: "relative",
     zIndex: 1,
-    backgroundColor: theme.colors.card,
-    borderTopLeftRadius: "16px",
-    borderTopRightRadius: "16px",
-    border: "1px solid var(--ha-card-border-color, rgba(255, 255, 255, 0.12))",
+    backgroundColor: theme.colors.dialog,
+    color: theme.colors.onDialog,
+    borderRadius:
+      "var(--ha-dialog-border-radius, var(--md-sys-shape-corner-extra-large, 28px)) var(--ha-dialog-border-radius, var(--md-sys-shape-corner-extra-large, 28px)) 0 0",
+    border: `1px solid ${theme.colors.onDialogDivider}`,
     borderBottom: "none",
     maxHeight: "88%",
     width: "100%",
     maxWidth: "540px",
     display: "flex",
     flexDirection: "column",
-    boxShadow: "0 -8px 32px rgba(0, 0, 0, 0.45)",
-    animation: `${slideUp} 0.26s cubic-bezier(0.2, 0.9, 0.3, 1) forwards`,
+    boxShadow: "var(--ha-dialog-box-shadow, 0 -8px 32px rgba(0, 0, 0, 0.28))",
+    animation: `${sheetSlideUp} ${theme.motion.spatialDefault} forwards`,
     overflow: "hidden",
     containerType: "inline-size",
+    "@media (prefers-reduced-motion: reduce)": {
+      animation: "none",
+    },
   }),
   handleBar: css({
-    width: "36px",
+    width: "32px",
     height: "4px",
     borderRadius: "2px",
-    backgroundColor: "rgba(255, 255, 255, 0.25)",
-    margin: "8px auto 0 auto",
+    backgroundColor:
+      "var(--ha-bottom-sheet-handle-color, color-mix(in srgb, var(--md-sys-color-on-surface-variant, currentColor) 40%, transparent))",
+    margin: "12px auto 4px auto",
     flexShrink: 0,
   }),
   header: css({
@@ -118,7 +107,7 @@ const styles = {
     alignItems: "center",
     justifyContent: "space-between",
     padding: "8px 16px 10px 16px",
-    borderBottom: "1px solid var(--divider-color, rgba(255, 255, 255, 0.1))",
+    borderBottom: `1px solid ${theme.colors.onDialogDivider}`,
     flexShrink: 0,
     gap: "8px",
   }),
@@ -138,7 +127,7 @@ const styles = {
     margin: 0,
     fontSize: "15px",
     fontWeight: 600,
-    color: theme.colors.onCard,
+    color: theme.colors.onDialog,
     overflow: "hidden",
     textOverflow: "ellipsis",
     whiteSpace: "nowrap",
@@ -146,7 +135,7 @@ const styles = {
   subtitle: css({
     margin: 0,
     fontSize: "12px",
-    color: theme.colors.onCardMuted,
+    color: theme.colors.onDialogMuted,
     overflow: "hidden",
     textOverflow: "ellipsis",
     whiteSpace: "nowrap",
@@ -204,7 +193,7 @@ const styles = {
     gap: "8px",
     padding: "28px 16px",
     textAlign: "center",
-    color: theme.colors.onCardMuted,
+    color: theme.colors.onDialogMuted,
     fontSize: "13px",
   }),
 };
@@ -258,14 +247,21 @@ export const MassDiscoverSheet = memo<MassDiscoverSheetProps>(
           <div css={styles.handleBar} />
           <div css={styles.header}>
             <div css={styles.headerLeft}>
-              {stack.length > 1 ? (
+              {stack.length > 1 && (
                 <IconButton
                   icon="mdi:arrow-left"
                   size="small"
                   title={t({ id: "Discover.back", defaultMessage: "Back" })}
                   onClick={goBack}
                 />
-              ) : (
+              )}
+              <IconButton
+                icon="mdi:close"
+                size="small"
+                title={t({ id: "Discover.close", defaultMessage: "Close" })}
+                onClick={close}
+              />
+              {stack.length === 1 && (
                 <Icon size="small" icon="mdi:compass-outline" />
               )}
               <div css={styles.titleWrap}>
@@ -275,12 +271,6 @@ export const MassDiscoverSheet = memo<MassDiscoverSheetProps>(
                 )}
               </div>
             </div>
-            <IconButton
-              icon="mdi:close"
-              size="small"
-              title={t({ id: "Discover.close", defaultMessage: "Close" })}
-              onClick={close}
-            />
           </div>
 
           {currentFrame.type === "similar" ? (

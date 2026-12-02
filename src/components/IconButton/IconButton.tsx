@@ -35,7 +35,7 @@ const styles = {
     alignItems: "center",
     justifyContent: "center",
     borderRadius: "50%",
-    transition: "background-color 0.2s",
+    transition: `background-color ${theme.motion.effectsFast}, border-radius ${theme.motion.spatialFast}, transform ${theme.motion.spatialFast}`,
     padding: 4,
     minWidth: "var(--mmpc-icon-button-size)",
     minHeight: "var(--mmpc-icon-button-size)",
@@ -44,11 +44,26 @@ const styles = {
     touchAction: "manipulation", // iOS fixes for stuck hover states
     "-webkit-tap-highlight-color": "transparent",
     "@media (hover: hover)": {
-      "&:hover": {
-        backgroundColor: "var(--divider-color, rgba(0, 0, 0, 0.2))",
+      "&:hover:not(:disabled)": {
+        backgroundColor:
+          "var(--md-sys-color-outline-variant, var(--divider-color, rgba(0, 0, 0, 0.2)))",
       },
-      "&:active": {
-        backgroundColor: "var(--divider-color, rgba(0, 0, 0, 0.1))",
+    },
+    "&:active:not(:disabled)": {
+      backgroundColor:
+        "var(--md-sys-color-outline-variant, var(--divider-color, rgba(0, 0, 0, 0.1)))",
+      borderRadius: "var(--md-sys-shape-corner-medium, 12px)",
+      transform: "scale(0.95)",
+    },
+    "&:focus-visible": {
+      outline:
+        "var(--wa-focus-ring, 2px solid var(--md-sys-color-primary, var(--primary-color)))",
+      outlineOffset: "2px",
+    },
+    "@media (prefers-reduced-motion: reduce)": {
+      transition: "none",
+      "&:active:not(:disabled)": {
+        transform: "none",
       },
     },
     "> ha-icon": {
@@ -58,8 +73,14 @@ const styles = {
       pointerEvents: "none",
     },
   }),
+  rootSmallMorph: css({
+    "&:active:not(:disabled)": {
+      borderRadius: "var(--md-sys-shape-corner-small, 8px)",
+    },
+  }),
   rootSelected: css({
-    backgroundColor: "var(--divider-color, rgba(0, 0, 0, 0.1))",
+    backgroundColor:
+      "var(--md-sys-color-outline-variant, var(--divider-color, rgba(0, 0, 0, 0.1)))",
     margin: -4,
     padding: 8,
   }),
@@ -88,11 +109,18 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
     },
     ref
   ) => {
+    const isSmallSize =
+      size === "xxx-small" ||
+      size === "xx-small" ||
+      size === "x-small" ||
+      size === "small";
+
     return (
       <button
         disabled={disabled}
         css={[
           styles.root,
+          isSmallSize && styles.rootSmallMorph,
           disabled && styles.rootDisabled,
           size === "xx-small" && styles.rootXxsmall,
           selected && styles.rootSelected,

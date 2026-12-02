@@ -51,10 +51,10 @@ const styles = {
     margin: "0px !important",
     padding: "0px !important",
     backgroundColor: theme.colors.card,
-    borderRadius: "var(--ha-card-border-radius, 12px) !important",
+    borderRadius: `${theme.sizes.cardBorderRadius} !important`,
     borderWidth: "var(--ha-card-border-width, 1px) !important",
     borderColor:
-      "var(--ha-card-border-color, var(--divider-color, rgba(255, 255, 255, 0.12))) !important",
+      "var(--ha-card-border-color, var(--md-sys-color-outline-variant, var(--divider-color, rgba(255, 255, 255, 0.12)))) !important",
     borderStyle: "var(--ha-card-border-style, solid) !important",
     overflow: "hidden !important",
     boxSizing: "border-box",
@@ -75,10 +75,6 @@ const styles = {
     height: "100%",
     padding: 0,
     maxHeight: "calc(100vh - 24px - var(--header-height, 16px))",
-    "--ha-card-border-radius": `max(${theme.sizes.cardBorderRadius}, 12px)`,
-    "*": {
-      "--ha-card-border-radius": "inherit !important",
-    },
   }),
   rootCard: css({
     height: 754,
@@ -128,8 +124,9 @@ const styles = {
     borderRadius: "0px !important",
     boxShadow: "none !important",
     borderTop:
-      "1px solid var(--ha-card-border-color, var(--divider-color, rgba(255, 255, 255, 0.12))) !important",
-    backgroundColor: "rgba(0, 0, 0, 0.2) !important",
+      "1px solid var(--ha-card-border-color, var(--md-sys-color-outline-variant, var(--divider-color, rgba(255, 255, 255, 0.12)))) !important",
+    backgroundColor:
+      "var(--md-sys-color-surface-container, rgba(0, 0, 0, 0.2)) !important",
   }),
   footerDesktop: css({
     gridArea: "footer",

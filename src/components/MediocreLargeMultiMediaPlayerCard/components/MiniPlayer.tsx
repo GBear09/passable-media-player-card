@@ -24,8 +24,9 @@ const styles = {
     borderRadius: 0,
     overflow: "hidden",
     borderTop:
-      "1px solid var(--ha-card-border-color, var(--divider-color, rgba(255, 255, 255, 0.12)))",
-    backgroundColor: "rgba(0, 0, 0, 0.15)",
+      "1px solid var(--ha-card-border-color, var(--md-sys-color-outline-variant, var(--divider-color, rgba(255, 255, 255, 0.12))))",
+    backgroundColor:
+      "var(--md-sys-color-surface-container, rgba(0, 0, 0, 0.15))",
   }),
 };
 

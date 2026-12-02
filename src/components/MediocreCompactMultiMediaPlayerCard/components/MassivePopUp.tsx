@@ -11,23 +11,12 @@ import {
   usePlayer,
   MediocreLargeMultiMediaPlayerCard,
 } from "@components";
-import { css, keyframes } from "@emotion/react";
+import { css } from "@emotion/react";
 import { useActionProps } from "@hooks";
 import { MediocreMultiMediaPlayerCardConfig } from "@types";
-import { getDeviceIcon, isDarkMode } from "@utils";
-import { theme } from "@constants";
+import { getDeviceIcon } from "@utils";
+import { dialogSlideUp, fadeIn, theme } from "@constants";
 import { useSelectedPlayer } from "@components/SelectedPlayerContext";
-
-const slideUp = keyframes`
-  from {
-    top: 15%;
-    opacity: 0;
-  }
-  to {
-    top: 0%;
-    opacity: 1;
-  }
-`;
 
 const headerHeight = 58;
 
@@ -39,12 +28,20 @@ const styles = {
     width: "100%",
     height: "100%",
     zIndex: 8, // Above header and below dialogs
-    transition: "opacity 0.3s ease-in-out",
+    backgroundColor: "var(--mdc-dialog-scrim-color, rgba(0, 0, 0, 0.32))",
+    backdropFilter: "var(--ha-dialog-scrim-backdrop-filter, none)",
+    WebkitBackdropFilter: "var(--ha-dialog-scrim-backdrop-filter, none)",
+    animation: `${fadeIn} ${theme.motion.effectsDefault}`,
+    transition: `opacity ${theme.motion.effectsDefault}`,
     display: "flex",
     justifyContent: "center",
     alignItems: "flex-end",
     "@media screen and (min-height: 832px)": {
       alignItems: "center",
+    },
+    "@media (prefers-reduced-motion: reduce)": {
+      animation: "none",
+      transition: "none",
     },
   }),
   clickableBackground: css({
@@ -57,24 +54,27 @@ const styles = {
   }),
   popUpContainer: css({
     position: "relative",
-    animation: `${slideUp} 0.55s cubic-bezier(0.25, 1, 0.5, 1) forwards`,
+    animation: `${dialogSlideUp} ${theme.motion.spatialDefault} forwards`,
     maxHeight: "98vh",
     height: "fit-content",
     width: "424px",
     maxWidth: "98vw",
     backgroundColor: theme.colors.dialog,
+    color: theme.colors.onDialog,
     overflow: "hidden",
-    "--mmpc-popup-shadow-color": "var(--ha-color-shadow-dark)",
-    boxShadow: "var(--ha-box-shadow-l)",
-    borderTopLeftRadius: "var(--ha-dialog-border-radius, 28px)",
-    borderTopRightRadius: "var(--ha-dialog-border-radius, 28px)",
+    boxShadow:
+      "var(--ha-dialog-box-shadow, var(--ha-box-shadow-l, 0 8px 32px rgba(0, 0, 0, 0.28)))",
+    borderTopLeftRadius:
+      "var(--ha-dialog-border-radius, var(--md-sys-shape-corner-extra-large, 28px))",
+    borderTopRightRadius:
+      "var(--ha-dialog-border-radius, var(--md-sys-shape-corner-extra-large, 28px))",
     "@media screen and (min-height: 832px)": {
-      borderRadius: "var(--ha-dialog-border-radius, 28px)",
-      boxShadow: "0px 0px 20px var(--mmpc-popup-shadow-color)",
+      borderRadius:
+        "var(--ha-dialog-border-radius, var(--md-sys-shape-corner-extra-large, 28px))",
     },
-  }),
-  popUpContainerLight: css({
-    boxShadow: "0px 10px 20px --mmpc-popup-shadow-color",
+    "@media (prefers-reduced-motion: reduce)": {
+      animation: "none",
+    },
   }),
   popUpContent: css({
     display: "grid",
@@ -86,7 +86,7 @@ const styles = {
     justifyContent: "flex-start",
     alignItems: "center",
     padding: "0px 16px",
-    borderBottom: "1px solid var(--divider-color, rgba(0, 0, 0, 0.12))",
+    borderBottom: `1px solid ${theme.colors.onDialogDivider}`,
     gap: "8px",
   }),
   title: css({
@@ -187,13 +187,13 @@ export const MassivePopUp = ({
   return (
     <div css={styles.overlay}>
       <div css={styles.clickableBackground} onClick={() => setVisible(false)} />
-      <div
-        css={[
-          styles.popUpContainer,
-          !isDarkMode() && styles.popUpContainerLight,
-        ]}
-      >
+      <div css={styles.popUpContainer}>
         <div css={styles.popUpHeader}>
+          <IconButton
+            icon="mdi:close"
+            size="small"
+            onClick={() => setVisible(false)}
+          />
           <Icon size={"small"} icon={mdiIcon} />
           <h2 css={styles.title}>
             {friendlyName}
@@ -205,11 +205,6 @@ export const MassivePopUp = ({
             size="small"
             {...moreInfoButtonProps}
             icon="mdi:dots-vertical"
-          />
-          <IconButton
-            icon="mdi:close"
-            size="small"
-            onClick={() => setVisible(false)}
           />
         </div>
         <div css={styles.popUpContent}>

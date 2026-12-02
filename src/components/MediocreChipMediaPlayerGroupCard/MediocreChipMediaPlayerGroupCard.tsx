@@ -2,6 +2,7 @@ import { useContext } from "preact/hooks";
 import { GroupChipsController } from "@components";
 import { CardContext, CardContextType } from "@components/CardContext";
 import { css } from "@emotion/react";
+import { theme } from "@constants";
 import { MediaPlayerConfigEntity } from "@types";
 
 export type MediocreChipMediaPlayerGroupCardConfig = {
@@ -22,8 +23,8 @@ export type GroupPlayer = Player & {
 const styles = {
   root: css({
     display: "contents",
-    "--mmpc-chip-background": "var(--card-background-color)",
-    "--mmpc-chip-foreground": "var(--primary-text-color)",
+    "--mmpc-chip-background": theme.colors.card,
+    "--mmpc-chip-foreground": theme.colors.onCard,
   }),
 };
 

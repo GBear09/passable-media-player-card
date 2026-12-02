@@ -28,12 +28,28 @@ const styles = {
     gap: "4px",
     textWrap: "nowrap",
     cursor: "pointer",
-    "&:hover": {
-      opacity: 0.8,
+    transition: `opacity ${theme.motion.effectsFast}, background-color ${theme.motion.effectsFast}, border-radius ${theme.motion.spatialFast}, transform ${theme.motion.spatialFast}`,
+    "&:hover:not(:disabled)": {
+      opacity: 0.85,
+    },
+    "&:active:not(:disabled)": {
+      borderRadius: "var(--md-sys-shape-corner-small, 8px)",
+      transform: "scale(0.97)",
+    },
+    "&:focus-visible": {
+      outline:
+        "var(--wa-focus-ring, 2px solid var(--md-sys-color-primary, var(--primary-color)))",
+      outlineOffset: "2px",
     },
     "&:disabled": {
       opacity: 0.55,
       cursor: "not-allowed",
+    },
+    "@media (prefers-reduced-motion: reduce)": {
+      transition: "none",
+      "&:active:not(:disabled)": {
+        transform: "none",
+      },
     },
     opacity: 1,
     "& ha-icon": {

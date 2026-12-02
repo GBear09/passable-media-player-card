@@ -90,23 +90,28 @@ export function useArtworkColors(enabled = true) {
   }, []);
 
   const userThemeHlsValues = useMemo(() => {
-    const cardBackgroundColor = extractHslFromCssVariable(
-      "--card-background-color"
-    );
+    const cardBackgroundColor =
+      extractHslFromCssVariable("--md-sys-color-surface-container-low") ??
+      extractHslFromCssVariable("--card-background-color");
     const haDialogSurfaceBackground = extractHslFromCssVariable(
-      "--ha-dialog-surface-background"
+      "--md-sys-color-surface-container-high"
     ) ??
+      extractHslFromCssVariable("--ha-dialog-surface-background") ??
       extractHslFromCssVariable("--mdc-theme-surface") ?? {
         h: 0,
         s: 0,
         l: darkMode ? 0 : 100,
         a: 1,
       };
-    const primaryColor = extractHslFromCssVariable("--primary-color");
-    const secondaryBackgroundColor = extractHslFromCssVariable(
-      "--secondary-background-color"
-    );
-    const dividerColor = extractHslFromCssVariable("--divider-color");
+    const primaryColor =
+      extractHslFromCssVariable("--md-sys-color-primary") ??
+      extractHslFromCssVariable("--primary-color");
+    const secondaryBackgroundColor =
+      extractHslFromCssVariable("--md-sys-color-surface-container") ??
+      extractHslFromCssVariable("--secondary-background-color");
+    const dividerColor =
+      extractHslFromCssVariable("--md-sys-color-outline-variant") ??
+      extractHslFromCssVariable("--divider-color");
 
     return {
       cardBackgroundColor,
@@ -140,6 +145,26 @@ export function useArtworkColors(enabled = true) {
     const onSurfaceColor = {
       ...getContrastingHsl(surfaceColor),
     };
+    const secondaryTextCss = hslToCss({
+      ...onSurfaceColor,
+      l: onSurfaceColor.l * 1.1,
+    });
+    const dividerCss = hslToCss({
+      ...surfaceColor,
+      s: userThemeHlsValues.dividerColor?.s ?? surfaceColor.s,
+      l: userThemeHlsValues.dividerColor?.l ?? 88,
+      a: userThemeHlsValues.dividerColor?.a ?? 0.2,
+    });
+    const secondaryBgCss = hslToCss({
+      ...onSurfaceColor,
+      s: userThemeHlsValues.secondaryBackgroundColor?.s ?? onSurfaceColor.s,
+      l: userThemeHlsValues.secondaryBackgroundColor?.l ?? 95,
+    });
+    const dialogBgCss = hslToCss({
+      ...userThemeHlsValues.haDialogSurfaceBackground,
+      h: primaryColor.h,
+      a: 1,
+    });
 
     return {
       artVars: {
@@ -149,15 +174,22 @@ export function useArtworkColors(enabled = true) {
       },
       haVars: {
         "--primary-color": `${hslToCss(primaryColor)}`,
+        "--md-sys-color-primary": `${hslToCss(primaryColor)}`,
         "--ha-card-background": `${hslToCss(surfaceColor)}`,
         "--card-background-color": `${hslToCss(surfaceColor)}`,
+        "--md-sys-color-surface-container-low": `${hslToCss(surfaceColor)}`,
         "--primary-text-color": `${hslToCss(onSurfaceColor)}`,
-        "--secondary-text-color": `${hslToCss({ ...onSurfaceColor, l: onSurfaceColor.l * 1.1 })}`,
+        "--md-sys-color-on-surface": `${hslToCss(onSurfaceColor)}`,
+        "--secondary-text-color": secondaryTextCss,
+        "--md-sys-color-on-surface-variant": secondaryTextCss,
         "--icon-primary-color": `${hslToCss(onSurfaceColor)}`,
-        "--divider-color": `${hslToCss({ ...surfaceColor, s: userThemeHlsValues.dividerColor?.s ?? surfaceColor.s, l: userThemeHlsValues.dividerColor?.l ?? 88, a: userThemeHlsValues.dividerColor?.a ?? 0.2 })}`,
+        "--divider-color": dividerCss,
+        "--md-sys-color-outline-variant": dividerCss,
         "--clear-background-color": `${hslToCss({ ...surfaceColor, l: 10 })}`,
-        "--secondary-background-color": `${hslToCss({ ...onSurfaceColor, s: userThemeHlsValues.secondaryBackgroundColor?.s ?? onSurfaceColor.s, l: userThemeHlsValues.secondaryBackgroundColor?.l ?? 95 })}`,
-        "--ha-dialog-surface-background": `${hslToCss({ ...userThemeHlsValues.haDialogSurfaceBackground, h: primaryColor.h, a: 1 })}`,
+        "--secondary-background-color": secondaryBgCss,
+        "--md-sys-color-surface-container": secondaryBgCss,
+        "--ha-dialog-surface-background": dialogBgCss,
+        "--md-sys-color-surface-container-high": dialogBgCss,
       },
     };
   }, [palette, darkMode, userThemeHlsValues]);
@@ -187,6 +219,26 @@ export function useArtworkColors(enabled = true) {
     const onSurfaceColor = {
       ...getContrastingHsl(surfaceColor),
     };
+    const secondaryTextCss = hslToCss({
+      ...onSurfaceColor,
+      l: onSurfaceColor.l * 0.9,
+    });
+    const dividerCss = hslToCss({
+      ...surfaceColor,
+      s: userThemeHlsValues.dividerColor?.s ?? surfaceColor.s,
+      l: userThemeHlsValues.dividerColor?.l ?? 25,
+      a: userThemeHlsValues.dividerColor?.a ?? 0.2,
+    });
+    const secondaryBgCss = hslToCss({
+      ...surfaceColor,
+      s: userThemeHlsValues.secondaryBackgroundColor?.s ?? onSurfaceColor.s,
+      l: userThemeHlsValues.secondaryBackgroundColor?.l ?? 19,
+    });
+    const dialogBgCss = hslToCss({
+      ...userThemeHlsValues.haDialogSurfaceBackground,
+      h: primaryColor.h,
+      a: 1,
+    });
 
     return {
       artVars: {
@@ -196,15 +248,22 @@ export function useArtworkColors(enabled = true) {
       },
       haVars: {
         "--primary-color": `${hslToCss(primaryColor)}`,
+        "--md-sys-color-primary": `${hslToCss(primaryColor)}`,
         "--ha-card-background": `${hslToCss(surfaceColor)}`,
         "--card-background-color": `${hslToCss(surfaceColor)}`,
+        "--md-sys-color-surface-container-low": `${hslToCss(surfaceColor)}`,
         "--primary-text-color": `${hslToCss(onSurfaceColor)}`,
-        "--secondary-text-color": `${hslToCss({ ...onSurfaceColor, l: onSurfaceColor.l * 0.9 })}`,
+        "--md-sys-color-on-surface": `${hslToCss(onSurfaceColor)}`,
+        "--secondary-text-color": secondaryTextCss,
+        "--md-sys-color-on-surface-variant": secondaryTextCss,
         "--icon-primary-color": `${hslToCss(onSurfaceColor)}`,
-        "--divider-color": `${hslToCss({ ...surfaceColor, s: userThemeHlsValues.dividerColor?.s ?? surfaceColor.s, l: userThemeHlsValues.dividerColor?.l ?? 25, a: userThemeHlsValues.dividerColor?.a ?? 0.2 })}`,
+        "--divider-color": dividerCss,
+        "--md-sys-color-outline-variant": dividerCss,
         "--clear-background-color": `${hslToCss({ ...surfaceColor, l: 0 })}`,
-        "--secondary-background-color": `${hslToCss({ ...surfaceColor, s: userThemeHlsValues.secondaryBackgroundColor?.s ?? onSurfaceColor.s, l: userThemeHlsValues.secondaryBackgroundColor?.l ?? 19 })}`,
-        "--ha-dialog-surface-background": `${hslToCss({ ...userThemeHlsValues.haDialogSurfaceBackground, h: primaryColor.h, a: 1 })}`,
+        "--secondary-background-color": secondaryBgCss,
+        "--md-sys-color-surface-container": secondaryBgCss,
+        "--ha-dialog-surface-background": dialogBgCss,
+        "--md-sys-color-surface-container-high": dialogBgCss,
       },
     };
   }, [palette, darkMode, userThemeHlsValues]);

@@ -8,3 +8,25 @@ export const fadeIn = keyframes`
     opacity: 1;
   }
 `;
+
+export const sheetSlideUp = keyframes`
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+`;
+
+export const dialogSlideUp = keyframes`
+  from {
+    transform: translateY(15%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+`;

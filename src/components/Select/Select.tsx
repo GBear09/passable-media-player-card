@@ -39,10 +39,12 @@ const styles = {
     fontWeight: 500,
   }),
   trigger: css({
-    "--input-text-color": "var(--primary-text-color)",
-    "--input-bg-color": "var(--secondary-background-color)",
-    "--input-border-color": "var(--divider-color)",
-    "--input-focus-border-color": "var(--secondary-text-color)",
+    "--input-text-color": theme.colors.onCard,
+    "--input-bg-color":
+      "var(--md-sys-color-surface-container, var(--secondary-background-color))",
+    "--input-border-color": theme.colors.onCardDivider,
+    "--input-focus-border-color":
+      "var(--md-sys-color-primary, var(--primary-color, var(--secondary-text-color)))",
     "--input-disabled-bg-color": "var(--disabled-color)",
     "--input-disabled-text-color": "var(--disabled-text-color)",
     width: "100%",
@@ -51,7 +53,7 @@ const styles = {
     backgroundColor: "var(--input-bg-color)",
     border: "none",
     boxShadow: "0 0 1px 1px var(--input-border-color)",
-    borderRadius: "6px",
+    borderRadius: "var(--md-sys-shape-corner-small, 8px)",
     fontSize: "14px",
     display: "flex",
     flexDirection: "row",
@@ -60,6 +62,11 @@ const styles = {
     "&:focus": {
       outline: "none",
       boxShadow: "0 0 1px 1px var(--input-focus-border-color)",
+    },
+    "&:focus-visible": {
+      outline:
+        "var(--wa-focus-ring, 2px solid var(--md-sys-color-primary, var(--primary-color)))",
+      outlineOffset: "1px",
     },
     "&:disabled": {
       backgroundColor: "var(--input-disabled-bg-color)",

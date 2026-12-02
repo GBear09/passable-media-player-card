@@ -242,6 +242,17 @@ describe("CardWrapper", () => {
     expect(styles.length).toBe(1);
     expect(styles[0].textContent).toContain("color:red");
   });
+
+  it("exposes default card size and Sections grid options", () => {
+    const el = document.createElement("test-card-wrapper") as TestCardElement;
+    expect(el.getCardSize()).toBe(1);
+    expect(el.getGridOptions()).toEqual({
+      columns: 12,
+      min_columns: 6,
+      rows: "auto",
+      min_rows: 1,
+    });
+  });
 });
 
 describe("CardEditorWrapper", () => {
