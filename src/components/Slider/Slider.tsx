@@ -1,5 +1,4 @@
 import { Icon } from "@components/Icon";
-import { theme } from "@constants";
 import { css } from "@emotion/react";
 import { getContrastingColor } from "@utils";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
@@ -56,43 +55,85 @@ const styles = {
     position: "relative",
     userSelect: "none",
     WebkitUserSelect: "none",
+    display: "flex",
+    alignItems: "center",
+    minHeight: "32px",
   }),
   track: css({
     position: "relative",
     width: "100%",
-    borderRadius: "6px",
-    overflow: "hidden",
+    height: "16px",
     cursor: "pointer",
     touchAction: "none",
     WebkitTapHighlightColor: "transparent",
-    backgroundColor: theme.colors.onCardDivider,
-  }),
-  fill: css({
-    position: "absolute",
-    top: 0,
-    left: 0,
-    height: "100%",
-    backgroundColor: "var(--primary-color)",
-    transition: "width 0.05s",
-    borderRadius: "6px",
-    pointerEvents: "none",
-    "&::after": {
-      content: '""',
-      position: "absolute",
-      top: "50%",
-      right: "5px",
-      height: "60%",
-      width: "5px",
-      transform: "translateY(-50%)",
-      backgroundColor: "var(--slider-on-fill-color)",
-      borderRadius: "3px",
+    display: "flex",
+    alignItems: "center",
+    "&:focus-visible": {
+      outline:
+        "var(--wa-focus-ring, 2px solid var(--md-sys-color-primary, var(--primary-color)))",
+      outlineOffset: "4px",
+      borderRadius: "8px",
     },
+  }),
+  activeTrack: css({
+    position: "absolute",
+    left: 0,
+    top: 0,
+    height: "100%",
+    backgroundColor: "var(--md-sys-color-primary, var(--primary-color))",
+    borderRadius: "8px 2px 2px 8px",
+    pointerEvents: "none",
+    transition: "width 0.05s linear",
+  }),
+  inactiveTrack: css({
+    position: "absolute",
+    right: 0,
+    top: 0,
+    height: "100%",
+    backgroundColor:
+      "var(--md-sys-color-secondary-container, rgba(128, 128, 128, 0.24))",
+    borderRadius: "2px 8px 8px 2px",
+    pointerEvents: "none",
+    transition: "width 0.05s linear",
+  }),
+  stopDot: css({
+    position: "absolute",
+    right: "6px",
+    top: "50%",
+    transform: "translateY(-50%)",
+    width: "4px",
+    height: "4px",
+    borderRadius: "50%",
+    backgroundColor: "var(--md-sys-color-primary, var(--primary-color))",
+    pointerEvents: "none",
+  }),
+  handle: css({
+    position: "absolute",
+    top: "50%",
+    width: "4px",
+    height: "28px",
+    borderRadius: "9999px",
+    backgroundColor: "var(--md-sys-color-primary, var(--primary-color))",
+    transform: "translate(-50%, -50%)",
+    pointerEvents: "none",
+    zIndex: 2,
+    transition:
+      "width 150ms cubic-bezier(0.31, 0.94, 0.34, 1), height 150ms cubic-bezier(0.31, 0.94, 0.34, 1), left 0.05s linear",
+    "@media (prefers-reduced-motion: reduce)": {
+      transition: "none",
+    },
+  }),
+  handleDragging: css({
+    width: "2px",
+    height: "32px",
+    transition:
+      "width 150ms cubic-bezier(0.31, 0.94, 0.34, 1), height 150ms cubic-bezier(0.31, 0.94, 0.34, 1)",
   }),
   tooltip: css({
     position: "absolute",
     bottom: "calc(100% + 8px)",
     marginLeft: "-7px",
-    backgroundColor: "var(--primary-color)",
+    backgroundColor: "var(--md-sys-color-primary, var(--primary-color))",
     color: "var(--slider-on-fill-color)",
     padding: "2px 8px",
     borderRadius: "4px",
@@ -102,7 +143,7 @@ const styles = {
     whiteSpace: "nowrap",
     pointerEvents: "none",
     transition: "left 0.05s, transform 0.12s ease-out",
-    zIndex: 1,
+    zIndex: 3,
     "&::after": {
       content: '""',
       position: "absolute",
@@ -110,7 +151,7 @@ const styles = {
       left: "50%",
       transform: "translateX(-50%)",
       border: "4px solid transparent",
-      borderTopColor: "var(--primary-color)",
+      borderTopColor: "var(--md-sys-color-primary, var(--primary-color))",
     },
   }),
   stepButton: css({
@@ -119,6 +160,7 @@ const styles = {
     transform: "translateY(-50%)",
     opacity: 0.8,
     pointerEvents: "none",
+    zIndex: 3,
   }),
   incrementButton: css({
     right: "4px",
@@ -253,7 +295,10 @@ export const Slider = ({
     setTooltipLean(0);
   };
 
-  const thickness = getSliderSize(sliderSize);
+  const thickness = Math.max(16, Math.min(getSliderSize(sliderSize), 16));
+  const clampedFill = Math.max(0, Math.min(100, fillPercent));
+  const handleHalf = isDragging ? 1 : 2;
+  const gapPx = 6 + handleHalf;
   const decimals = step % 1 !== 0 ? 1 : 0;
   const displayValue = `${internalValue.toFixed(decimals)}${unit ?? ""}`;
   const onFillColor = useMemo(() => getContrastingColor("--primary-color"), []);
@@ -279,7 +324,35 @@ export const Slider = ({
         aria-orientation="horizontal"
         tabIndex={0}
       >
-        <div css={styles.fill} style={{ width: `${fillPercent}%` }} />
+        {clampedFill > 0 && (
+          <div
+            css={styles.activeTrack}
+            style={{
+              width: `clamp(0px, calc(${clampedFill}% - ${gapPx}px), 100%)`,
+              transition: isDragging ? "none" : undefined,
+            }}
+          />
+        )}
+        {clampedFill < 100 && (
+          <div
+            css={styles.inactiveTrack}
+            style={{
+              width: `clamp(0px, calc(${100 - clampedFill}% - ${gapPx}px), 100%)`,
+              transition: isDragging ? "none" : undefined,
+            }}
+          >
+            {clampedFill < 97 && <div css={styles.stopDot} />}
+          </div>
+        )}
+        <div
+          css={[styles.handle, isDragging && styles.handleDragging]}
+          style={{
+            left: `${clampedFill}%`,
+            transition: isDragging
+              ? "width 150ms cubic-bezier(0.31, 0.94, 0.34, 1), height 150ms cubic-bezier(0.31, 0.94, 0.34, 1)"
+              : undefined,
+          }}
+        />
       </div>
       {isDragging && (
         <div

@@ -39,24 +39,27 @@ const styles = {
   }),
   input: css({
     "--input-text-color": theme.colors.onCard,
-    "--input-bg-color":
-      "var(--md-sys-color-surface-container, var(--secondary-background-color))",
-    "--input-border-color": theme.colors.onCardDivider,
+    "--input-bg-color": "transparent",
+    "--input-border-color":
+      "var(--md-sys-color-outline, var(--divider-color, rgba(128, 128, 128, 0.5)))",
     "--input-focus-border-color":
       "var(--md-sys-color-primary, var(--primary-color, var(--secondary-text-color)))",
     "--input-disabled-bg-color": "var(--disabled-color)",
     "--input-disabled-text-color": "var(--disabled-text-color)",
     width: "100%",
+    minHeight: "42px",
+    boxSizing: "border-box",
     padding: "8px 12px",
     color: "var(--input-text-color)",
     backgroundColor: "var(--input-bg-color)",
-    border: "none",
-    boxShadow: "0 0 1px 1px var(--input-border-color)",
-    borderRadius: "var(--md-sys-shape-corner-small, 8px)",
+    border: "1px solid var(--input-border-color)",
+    borderRadius: "4px",
     fontSize: "14px",
+    transition: "border-color 150ms ease, box-shadow 150ms ease",
     "&:focus": {
       outline: "none",
-      boxShadow: "0 0 1px 1px var(--input-focus-border-color)",
+      borderColor: "var(--input-focus-border-color)",
+      boxShadow: "inset 0 0 0 1px var(--input-focus-border-color)",
     },
     "&:focus-visible": {
       outline:

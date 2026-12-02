@@ -28,6 +28,7 @@ export type IconButtonProps = Omit<
 const styles = {
   root: css({
     position: "relative",
+    overflow: "hidden",
     background: "none",
     border: "none",
     cursor: "pointer",
@@ -133,6 +134,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
         {...buttonProps}
         ref={ref}
       >
+        <ha-ripple />
         {loading ? <Spinner size={size} /> : <ha-icon icon={icon} />}
         {renderLongPressIndicator && renderLongPressIndicator()}
       </button>

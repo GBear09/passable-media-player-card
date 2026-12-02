@@ -28,12 +28,21 @@ const styles = {
   toggleContainer: css({
     display: "flex",
     alignItems: "center",
+    minHeight: "36px",
+    gap: "8px",
   }),
   toggleLabel: css({
-    marginLeft: "8px",
     fontWeight: "normal",
+    cursor: "pointer",
   }),
   toggle: css({
+    width: "18px",
+    height: "18px",
+    minWidth: "18px",
+    minHeight: "18px",
+    margin: 0,
+    borderRadius: "2px",
+    accentColor: "var(--md-sys-color-primary, var(--primary-color))",
     cursor: "pointer",
   }),
   errorMessage: css({

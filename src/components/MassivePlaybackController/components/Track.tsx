@@ -261,6 +261,7 @@ export const Track = () => {
           value={position.currentPosition}
           min={0}
           max={position.mediaDuration}
+          isPlaying={player.state === "playing"}
           onSeek={supportsSeek ? handleSeek : undefined}
           onScrubChange={supportsSeek ? setScrubPosition : undefined}
         />

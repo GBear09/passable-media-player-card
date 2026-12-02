@@ -113,6 +113,7 @@ declare module "preact" {
   namespace JSX {
     interface IntrinsicElements {
       "ha-icon": HaIconAttributes;
+      "ha-ripple": preact.JSX.HTMLAttributes<HTMLElement>;
       "ha-card": preact.JSX.HTMLAttributes;
       "ha-slider": preact.JSX.InputHTMLAttributes<HTMLInputElement>;
       "ha-form": HaFormAttributes;

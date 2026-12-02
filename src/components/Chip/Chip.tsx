@@ -6,6 +6,7 @@ import { theme } from "@constants";
 const styles = {
   root: css({
     position: "relative",
+    overflow: "hidden",
     background: "none",
     border: "none",
     display: "flex",
@@ -120,6 +121,7 @@ export const Chip = forwardRef<HTMLButtonElement, ChipProps>(
         {...buttonProps}
         ref={ref}
       >
+        <ha-ripple />
         {iconPosition === "left" && renderIcon()}
         {children}
         {iconPosition === "right" && renderIcon()}

@@ -139,9 +139,13 @@ const styles = {
     gap: "8px",
   }),
   switchRow: css({
+    position: "relative",
+    overflow: "hidden",
     display: "flex",
     justifyContent: "space-between",
     alignItems: "center",
+    gap: "12px",
+    minHeight: "48px",
     padding: "8px 12px",
     borderRadius: "var(--md-sys-shape-corner-medium, 12px)",
     backgroundColor:
@@ -154,6 +158,16 @@ const styles = {
       backgroundColor:
         "var(--md-sys-color-surface-container-highest, rgba(128, 128, 128, 0.14))",
     },
+    "&:active [data-m3-switch-thumb]": {
+      width: "28px",
+      height: "28px",
+      left: "0px",
+    },
+    "&:active [data-m3-switch-thumb='on']": {
+      width: "28px",
+      height: "28px",
+      left: "calc(100% - 28px)",
+    },
     "@media (prefers-reduced-motion: reduce)": {
       transition: "none",
     },
@@ -165,15 +179,20 @@ const styles = {
     fontSize: "13px",
     fontWeight: 500,
     color: theme.colors.onDialog,
+    minWidth: 0,
   }),
   togglePill: css({
-    width: "36px",
-    height: "20px",
-    borderRadius: "10px",
+    width: "52px",
+    height: "32px",
+    borderRadius: "9999px",
+    border:
+      "2px solid var(--md-sys-color-outline, var(--divider-color, rgba(128, 128, 128, 0.6)))",
     backgroundColor:
-      "var(--md-sys-color-surface-container-highest, var(--switch-unchecked-track-color, rgba(128, 128, 128, 0.3)))",
+      "var(--md-sys-color-surface-container-highest, var(--switch-unchecked-track-color, rgba(128, 128, 128, 0.24)))",
     position: "relative",
-    transition: `background-color ${theme.motion.effectsFast}`,
+    boxSizing: "border-box",
+    flexShrink: 0,
+    transition: `background-color ${theme.motion.effectsFast}, border-color ${theme.motion.effectsFast}`,
     "@media (prefers-reduced-motion: reduce)": {
       transition: "none",
     },
@@ -181,23 +200,29 @@ const styles = {
   togglePillActive: css({
     backgroundColor:
       "var(--md-sys-color-primary, var(--primary-color, #03a9f4))",
+    borderColor:
+      "var(--md-sys-color-primary, var(--primary-color, #03a9f4))",
   }),
   toggleThumb: css({
     width: "16px",
     height: "16px",
     borderRadius: "50%",
-    backgroundColor: "var(--md-sys-color-on-primary, #ffffff)",
+    backgroundColor:
+      "var(--md-sys-color-outline, var(--secondary-text-color, #79747e))",
     position: "absolute",
-    top: "2px",
-    left: "2px",
-    transition: `transform ${theme.motion.spatialFast}`,
-    boxShadow: "0 1px 3px rgba(0, 0, 0, 0.3)",
+    top: "50%",
+    left: "6px",
+    transform: "translateY(-50%)",
+    transition: `width ${theme.motion.spatialFast}, height ${theme.motion.spatialFast}, left ${theme.motion.spatialFast}, background-color ${theme.motion.effectsFast}`,
     "@media (prefers-reduced-motion: reduce)": {
       transition: "none",
     },
   }),
   toggleThumbActive: css({
-    transform: "translateX(16px)",
+    width: "24px",
+    height: "24px",
+    left: "calc(100% - 26px)",
+    backgroundColor: "var(--md-sys-color-on-primary, #ffffff)",
   }),
   selectItem: css({
     display: "flex",
@@ -432,6 +457,7 @@ export const SpeakerSettingsBottomSheet = memo<SpeakerSettingsBottomSheetProps>(
                           if (!queueInfoUpdating) toggleAutoplay();
                         }}
                       >
+                        <ha-ripple />
                         <span css={styles.switchLeft}>
                           <Icon size="x-small" icon="mdi:infinity" />
                           {t({
@@ -447,6 +473,9 @@ export const SpeakerSettingsBottomSheet = memo<SpeakerSettingsBottomSheetProps>(
                           ]}
                         >
                           <div
+                            data-m3-switch-thumb={
+                              queueInfo.autoplay_enabled ? "on" : "off"
+                            }
                             css={[
                               styles.toggleThumb,
                               queueInfo.autoplay_enabled &&
@@ -463,6 +492,7 @@ export const SpeakerSettingsBottomSheet = memo<SpeakerSettingsBottomSheetProps>(
                           if (!queueInfoUpdating) toggleCrossfade();
                         }}
                       >
+                        <ha-ripple />
                         <span css={styles.switchLeft}>
                           <Icon size="x-small" icon="mdi:waveform" />
                           {t({
@@ -478,6 +508,9 @@ export const SpeakerSettingsBottomSheet = memo<SpeakerSettingsBottomSheetProps>(
                           ]}
                         >
                           <div
+                            data-m3-switch-thumb={
+                              queueInfo.crossfade_enabled ? "on" : "off"
+                            }
                             css={[
                               styles.toggleThumb,
                               queueInfo.crossfade_enabled &&
@@ -590,6 +623,7 @@ export const SpeakerSettingsBottomSheet = memo<SpeakerSettingsBottomSheetProps>(
                         css={styles.switchRow}
                         onClick={() => handleSwitchToggle(sw.entity_id, isOn)}
                       >
+                        <ha-ripple />
                         <span css={styles.switchLeft}>
                           <Icon size="x-small" icon={icon} />
                           {label}
@@ -601,6 +635,7 @@ export const SpeakerSettingsBottomSheet = memo<SpeakerSettingsBottomSheetProps>(
                           ]}
                         >
                           <div
+                            data-m3-switch-thumb={isOn ? "on" : "off"}
                             css={[
                               styles.toggleThumb,
                               isOn && styles.toggleThumbActive,
