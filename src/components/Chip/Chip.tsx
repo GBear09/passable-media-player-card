@@ -28,6 +28,7 @@ const styles = {
     marginRight: "5px",
     alignItems: "center",
     gap: "4px",
+    whiteSpace: "nowrap",
     textWrap: "nowrap",
     cursor: "pointer",
     transition: `opacity ${theme.motion.effectsFast}, background-color ${theme.motion.effectsFast}, border-radius ${theme.motion.spatialFast}, transform ${theme.motion.spatialFast}`,
