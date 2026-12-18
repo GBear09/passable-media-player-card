@@ -1,1 +1,0 @@
-export { LyrionRelatedAlbums } from "./LyrionRelatedAlbums";

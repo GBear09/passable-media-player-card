@@ -1,59 +1,35 @@
 {
   "name": "passable-media-player-card",
-  "version": "1.13.2",
+  "version": "2.0.0",
   "private": false,
   "type": "module",
+  "main": "passable-media-player-card.js",
+  "description": "Material 3 Expressive native Lit media player card for Home Assistant with Music Assistant, mass_queue, Sonos inline quick-linking, group volume mixer, and device-scoped EQ settings.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GBear09/passable-media-player-card.git"
+  },
+  "keywords": [
+    "home-assistant",
+    "lovelace",
+    "custom-card",
+    "hacs",
+    "media-player",
+    "music-assistant",
+    "sonos",
+    "material-3",
+    "passable"
+  ],
+  "author": "GBear09",
   "license": "MIT",
   "scripts": {
-    "dev": "vite build --mode development",
-    "dev:watch": "vite build --watch --mode development",
-    "build": "vite build",
-    "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,css,scss,md}\"",
-    "lint": "eslint \"src/**/*.{ts,tsx}\" --ignore-pattern \"**/*.test.ts\"",
-    "lint:fix": "eslint \"src/**/*.{ts,tsx}\" --fix --ignore-pattern \"**/*.test.ts\"",
-    "test": "jest",
-    "test:watch": "jest --watch",
-    "test:coverage": "jest --coverage",
-    "tsc": "tsc",
-    "screenshots": "yarn dev && yarn playwright test",
-    "playwright": "playwright"
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "verify": "npm run typecheck && npm run build"
   },
-  "dependencies": {
-    "@emotion/cache": "^11.14.0",
-    "@emotion/react": "^11.14.0",
-    "@tanstack/react-form": "^1.29.1",
-    "@tanstack/react-virtual": "^3.13.24",
-    "@uidotdev/usehooks": "^2.4.1",
-    "arktype": "^2.2.0",
-    "chroma-js": "^3.2.0",
-    "custom-card-helpers": "^1.9.0",
-    "node-vibrant": "^4.0.4",
-    "preact": "^10.29.1"
-  },
+  "dependencies": {},
   "devDependencies": {
-    "@emotion/eslint-plugin": "^11.12.0",
-    "@eslint/js": "^10.0.1",
-    "@mdi/js": "^7.4.47",
-    "@playwright/test": "^1.59.1",
-    "@preact/preset-vite": "^2.10.5",
-    "@types/chroma-js": "^3.1.2",
-    "@types/jest": "^30.0.0",
-    "@types/node": "^25.6.2",
-    "@typescript-eslint/eslint-plugin": "^8.33.0",
-    "@typescript-eslint/parser": "^8.59.2",
-    "eslint": "^9.39.4",
-    "eslint-import-resolver-typescript": "^4.4.4",
-    "eslint-plugin-import": "^2.32.0",
-    "eslint-plugin-react": "^7.37.5",
-    "eslint-plugin-react-hooks": "^7.1.1",
-    "jest": "^30.3.0",
-    "jest-environment-jsdom": "^30.4.1",
-    "jiti": "^2.6.1",
-    "prettier": "^3.8.3",
-    "ts-jest": "^29.4.9",
-    "typescript": "^5.9.3",
-    "typescript-eslint": "^8.59.4",
-    "vite": "^7.3.1"
-  },
-  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
+    "esbuild": "^0.27.2",
+    "typescript": "^5.9.3"
+  }
 }

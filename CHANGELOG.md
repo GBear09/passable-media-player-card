@@ -1,34 +1,19 @@
 # Changelog
 
-All notable changes to **Passable Media Player Card** will be documented in this file.
+## [2.0.0] - 2026-12-18
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-
-## [1.12.0] - 2026-12-01
-
-### Added
-
-- **Material 3 Expressive (M3E) Design System**: Prioritized Nerwyn's Material You Theme (`--md-sys-color-surface-container-high`, `--md-sys-color-surface-container-low`, `--md-sys-color-on-surface`, `--md-sys-color-on-surface-variant`, `--md-sys-color-outline-variant`) with `--mmpc-*` overrides and standard Home Assistant fallbacks, updated `theme.sizes.cardBorderRadius` to `var(--ha-card-border-radius, var(--md-sys-shape-corner-extra-large, 28px))`, and added M3E motion constants (`spatialFast`, `spatialDefault`, `effectsFast`, `effectsDefault`).
-- **Home Assistant Sections Grid Support**: Added default `getGridOptions()` (`{ columns: 12, min_columns: 6, rows: "auto", min_rows: 1 }`) on `CardWrapper` and `getGridOptions()` on `mediocre-chip-media-player-group-card`.
-- **Expressive Shape Morphing & Reduced Motion**: Added spring-animated `:active` corner morphing (`12px`/`8px`), `--wa-focus-ring` `:focus-visible` focus rings, and `@media (prefers-reduced-motion: reduce)` guards on `IconButton`, `Chip`, inputs, menus, and sheets.
-
-### Changed
-
-- **Standardized Dialog & Bottom Sheet Chrome**:
-  - **`MassivePopUp`**: Moved the close (`mdi:close`) button to the leading left of the header (keeping `mdi:dots-vertical` on the right), applied M3E `spatialDefault` spring motion and `--ha-dialog-scrim-backdrop-filter`, and removed the malformed light-mode box-shadow rule.
-  - **`MassDiscoverSheet`**: Moved `mdi:close` to the leading left of the header (alongside leading back navigation when stacked), updated the drag handle to `32×4px` using `--ha-bottom-sheet-handle-color` / `--md-sys-color-on-surface-variant`, and switched the sheet surface to M3 dialog surface tokens with `28px 28px 0 0` corners.
-  - **`SpeakerSettingsBottomSheet`**: Moved `mdi:close` to the leading left of the header and replaced hardcoded dark-only scrim/handle/border/switch-row colors with M3 surface, divider, and scrim tokens.
-- **Neutral Container & Dynamic Artwork Color Compatibility**: Replaced `--secondary-background-color` usages in inputs/selects with `var(--md-sys-color-surface-container, var(--secondary-background-color))`, removed cyclic `--ha-card-border-radius` in panel mode, and updated `useArtworkColors` to emit scoped `--md-sys-color-*` variables alongside HA theme variables so dynamic album-art theming continues to work seamlessly under Material You.
-
-## [1.11.3] - 2026-11-20
-
-### Fixed
-
-- Scope speaker settings discovery to speaker `device_id` instead of room prefix.
-
-## [1.11.2] - 2026-11-19
-
-### Fixed
-
-- Re-render card on DOM reconnect after view cache/masonry detach.
+### Changed (Ground-Up Rewrite)
+- Replaced the Preact / Emotion / ArkType / Vite `mediocre-hass-media-player-cards` fork with a native **Home Assistant `LitElement`** Web Component compiled with `esbuild` (zero runtime dependencies, ~85% smaller bundle).
+- Aligned all Material 3 Expressive primitives with the Passable card family (`passable-room-card`, `passable-controls-card`, `passable-home-broadcast-card`):
+  - `.slider-track` + `.dimmer-range` vertical capsule sliders with `− / +` volume tracks
+  - Animated wavy SVG progress scrubber while playing (straight bar when paused)
+  - `.m3-switch` toggles inside `.surface-row` containers
+  - Connected M3 `.popup-tabs` segmented navigation
+  - Standardized M3 dialogs & bottom sheets with leading-left `.close-button`
+  - Native 24×24 `<canvas>` dynamic album-art color palette extractor
+- Replaced the separate speaker-grouping tab with **inline 1-tap Quick-Link speaker chips** and an expandable **`Mix (N)` group volume mixer** on Now Playing and Compact cards (including `passable-room-card` popups).
+- Removed the legacy `Custom Buttons` tab; Speaker EQ & Music Assistant queue options live directly in the native Settings sheet with live reactive `hass.states` (no polling timer).
+- Added automatic discovery for paired `*_ma` entities, `button.<speaker>_ma_favorite_current_song`, device-scoped Sonos EQ entities, and `GROUPING`-capable (`524288`) peers.
+- Dropped unused upstream Lyrion/LMS/Squeezebox code and non-English translation bundles.
+- Upgraded `passable-media-player-card` to `Type = "lit"` in `verify-passable-cards.ps1`.
+- Preserved backward-compatible element aliases (`passable-multi-media-player-card`, `mediocre-media-player-card`, etc.) for seamless drop-in upgrades.

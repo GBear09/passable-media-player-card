@@ -1,135 +1,46 @@
-# 📻 Passable Media Player
+# Passable Media Player Card (`v2.0.0`)
 
-> [!NOTE]  
-> **Credit & Attribution**: This project is a fork of the excellent [mediocre-hass-media-player-cards](https://github.com/antontanderup/mediocre-hass-media-player-cards) created by **Anton T. Adamsen** ([@antontanderup](https://github.com/antontanderup)).  
-> All core card architecture and design belong to Anton T. Adamsen under the [MIT License](LICENSE). This fork adds custom Radio Mix capabilities and personal card enhancements.
+A ground-up, zero-dependency **native Lit** Material 3 Expressive media player card for Home Assistant — built for **Sonos / hardware speakers, TVs, Music Assistant, and `mass_queue`**, with full visual parity across the Passable dashboard card family.
 
-Media player cards for Home Assistant that let you group speakers, add custom action buttons, browse, search for music, manage your queue, and start radio mixes directly from songs, artists, or albums.
+## Key Features
+- **Zero Runtime Dependencies (~85% smaller)**: Extracts Home Assistant's in-memory `LitElement` prototype at runtime and compiles via `esbuild` into a single `passable-media-player-card.js` bundle.
+- **Passable Family Material 3 Expressive UI**:
+  - `.slider-track` + vertical capsule thumb sliders (EQ & Volume with embedded `− / +`)
+  - Animated wavy SVG progress scrubber when playing (straight bar when paused)
+  - `.m3-switch` toggles inside `.surface-row` cards
+  - Connected M3 `.popup-tabs` navigation (Queue / Search / Browse / Rooms on desktop; Now / Search / Browse / Queue on mobile)
+  - Native `<canvas>` dynamic album-art palette extraction (`use_art_colors: true`)
+  - Standardized M3 bottom sheets & dialogs with leading-left `.close-button`
+- **Zero-Tab-Switch Speaker Linking**: Inline Quick-Link speaker chips and expandable `Mix (N)` group volume mixer right on Now Playing (and auto-enabled in `compact` room cards and `passable-room-card` popups via `MediaPlayerEntityFeature.GROUPING` `524288`).
+- **Auto-Discovery**: Automatically pairs `<speaker>_ma`, `button.<speaker>_ma_favorite_current_song`, device-scoped Sonos EQ entities (`number`/`switch`/`select`), and matching-platform groupable peers.
+- **Full Music Assistant & `mass_queue` Suite**: Queue management (jump, play next, remove, clear up next, 2-tap armed clear), Search / Favorites / For You recommendations, HA Media Browser, Radio Mix (`replace_next`), Similar Tracks & Artists Discover sheet, Queue Transfer, and MA Autoplay / Crossfade toggles.
+- **Drop-In Backward Compatibility**: Registers aliases for `passable-media-player-card`, `passable-multi-media-player-card`, `passable-massive-media-player-card`, `passable-chip-media-player-group-card`, and legacy `mediocre-*` element tags.
 
-## Installation
-
-<details>
-<summary>HACS</summary>
-
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=antontanderup&repository=mediocre-hass-media-player-cards&category=plugin)
-
-1. Open HACS in your Home Assistant instance
-2. Click the three dots in the top right corner
-3. Select "Custom repositories"
-4. Add `antontanderup/mediocre-hass-media-player-cards` as a repository
-5. Set category to "Dashboard"
-6. Click "Add"
-7. Search for "Mediocre Hass Media Player Cards"
-8. Install it and reload your browser
-
-</details>
-
-<details>
-<summary>Manual Installation</summary>
-
-1. Grab the latest release from the [releases page](https://github.com/antontanderup/mediocre-hass-media-player-cards/releases)
-2. Copy the JavaScript file to your `www/` directory in your Home Assistant setup
-3. Add the resource to your Lovelace config:
-
+## Minimal Configuration
+### Compact Room / TV Card
 ```yaml
-resources:
-	- url: /local/mediocre-media-player-card.js
-		type: module
+type: custom:passable-media-player-card
+entity_id: media_player.living_room
+use_art_colors: true
+tap_opens_popup: true
 ```
 
-4. Refresh your browser
-
-</details>
-
-### Mediocre Media Player Card
-
-A standard-sized media player card for a single entity. Supports grouping, custom actions, and (optional) Music Assistant integration.
-
-<img alt="Mediocre Media Player Card Screenshot" src="./screenshots/mediocre-media-player-card.png" />
-
-→ [Read full documentation](./docs/mediocre-media-player-card.md)
-
----
-
-### Mediocre Massive Media Player Card
-
-A full-sized, feature-rich card for a single media player. Includes all features of the standard card, plus multiple display modes.
-
-<img alt="Mediocre Massive Media Player Card Screenshot" src="./screenshots/mediocre-massive-media-player-card.png" />
-
-→ [Read full documentation](./docs/mediocre-massive-media-player-card.md)
-
----
-
-### Mediocre Multi Media Player Card
-
-Control and view multiple media players at once. Great for dashboards with several speakers or grouped devices.
-
-<img alt="Mediocre Multi Media Player Card Screenshot" src="./screenshots/mediocre-multi-media-player-card.png" />
-
-→ [Read full documentation](./docs/mediocre-multi-media-player-card.md)
-
----
-
-### Mediocre Chip Media Player Group Card
-
-A compact chip-style card for quickly grouping/ungrouping speakers. Perfect for putting under your media player card of choice.
-
-<img alt="Mediocre Chip Media Player Group Card Screenshot" src="./screenshots/mediocre-chip-media-player-group-card.png" />
-
-→ [Read full documentation](./docs/mediocre-chip-media-player-group-card.md)
-
----
-
-## More Features & Documentation
-
-- [Universal Media Player integration](./docs/README_UMP.md)
-- [Search functionality](./docs/README_SEARCH.md)
-- [Custom Styles](./docs/README_STYLING.md)
-- [Queue Management](./docs/README_QUEUE_MANAGEMENT.md)
-- [LMS Features](./docs//README_LMS.md)
-- [Music Assistant features](./docs/README_MA.md)
-
-## Troubleshooting
-
-If you run into issues:
-
-1. Check that your entity supports the media player features needed
-2. Verify your configuration syntax
-3. Look for errors in your browser's developer console
-
-## Thank You
-
-Special thanks to the following projects and their authors for inspiration, ideas, or direct/indirect contributions:
-
-- [mini-media-player](https://github.com/kalkih/mini-media-player)
-- [bubble card](https://github.com/Clooos/Bubble-Card)
-- [mushroom cards](https://github.com/piitaya/lovelace-mushroom)
-- [mass-queue](https://github.com/droans/mass_queue)
-- [lyrion-cli](https://github.com/peteS-UK/lyrion_cli)
-- [music assistant](https://github.com/music-assistant/support)
-- [lyrion music server](https://github.com/lms-community/slimserver)
-
-Your work and creativity have helped make this project better!
+### Multi-Room Hub Card
+```yaml
+type: custom:passable-media-player-card
+layout: hub
+entity_id: media_player.living_room
+height: 700px
+media_players:
+  - entity_id: media_player.living_room
+  - entity_id: media_player.kitchen
+  - entity_id: media_player.dining_room
+  - entity_id: media_player.maggie_s_speaker
+    can_be_grouped: false
+```
 
 ## Development
-
-These cards are built with Preact wrapped in web components. For local development:
-
 ```bash
-# Install dependencies
-yarn install
-
-# Build for development
-yarn dev
-
-# Continually build when files change
-yarn dev:watch
-
-# Build for production
-yarn build
+npm run typecheck
+npm run build
 ```
-
-When using `yarn dev`, the output file will be named `mediocre-hass-media-player-cards-dev.js` instead of `mediocre-hass-media-player-cards.js`.
-
-You can also create a `.env.development` file (based on the `.env.development.example`) to use custom component names during development. This is usefull if you want to test in a live environment without risking breaking anything for your users (family members :D).
