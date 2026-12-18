@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.0.1] - 2026-12-18
+
+### Fixed
+- Fixed a critical reactivity bug where ES2022 public class field initializers shadowed `LitElement`'s `static get properties()` prototype accessors on both the card and editor classes, causing `hass`, `config`, and UI state updates (tabs, sheets, drawers, mixer, popups, sliders, toggles) to silently fail to trigger re-renders.
+- Switched `tsconfig.json` to `"useDefineForClassFields": false`, used `declare` type annotations on reactive properties, and moved all default state initialization into `constructor()` after `super()`.
+
 ## [2.0.0] - 2026-12-18
 
 ### Changed (Ground-Up Rewrite)

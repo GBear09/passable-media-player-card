@@ -13,8 +13,13 @@ export function createPassableMediaPlayerCardEditorClass(lit: HaLitBundle): any 
       };
     }
 
-    hass?: HomeAssistant;
-    config: PassableMediaPlayerCardConfig = {};
+    declare hass?: HomeAssistant;
+    declare config: PassableMediaPlayerCardConfig;
+
+    constructor() {
+      super();
+      this.config = {};
+    }
 
     setConfig(config: PassableMediaPlayerCardConfig): void {
       this.config = { ...config };

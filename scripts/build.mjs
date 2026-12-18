@@ -12,11 +12,11 @@ await esbuild.build({
   outfile: outFile,
   bundle: true,
   format: "iife",
-  target: "es2022",
+  target: "es2020",
   minify: true,
   legalComments: "none",
   banner: {
-    js: "/** Passable Media Player Card v2.0.0 | Material 3 Expressive Lit Custom Card */",
+    js: "/** Passable Media Player Card v2.0.1 | Material 3 Expressive Lit Custom Card */",
   },
 });
 
