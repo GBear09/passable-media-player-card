@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.6] - 2026-12-20
+
+### Fixed
+- Rendered Settings, Discover, Transfer, and Room Switcher popups outside `<ha-card>` as full-size bottom sheets/dialogs (`.popup-overlay.sub-sheet`) on `compact` and `mini` cards (including inside `passable-room-card`), instead of cramping them inside the compact card's bounds. Kept `layout: "hub"` scoped inside the tall hub card when `_popupOpen` is closed.
+- Stacked `.popup-overlay.sub-sheet` (`z-index: 10000`) above `_renderFullPopup` (`z-index: 9999`), applied dynamic album-art `palStyle` to non-scoped sub-sheets, capped `.popup-content` at `min(88dvh, 92%)`, and added safe-area bottom padding on mobile non-scoped sheets.
+- Removed unused `container-type: inline-size;` on `:host` so older WebKit/Safari engines do not trap `position: fixed` overlays inside `:host`.
+
 ## [2.0.5] - 2026-12-20
 
 ### Fixed

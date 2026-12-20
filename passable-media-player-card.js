@@ -1,10 +1,9 @@
-/** Passable Media Player Card v2.0.5 | Material 3 Expressive Lit Custom Card */
-"use strict";(()=>{function ft(a,r,t){a/=255,r/=255,t/=255;let c=Math.max(a,r,t),d=Math.min(a,r,t),e=0,i=0,n=(c+d)/2;if(c!==d){let s=c-d;switch(i=n>.5?s/(2-c-d):s/(c+d),c){case a:e=(r-t)/s+(r<t?6:0);break;case r:e=(t-a)/s+2;break;default:e=(a-r)/s+4;break}e/=6}return[Math.round(e*360),Math.round(i*100),Math.round(n*100)]}var R=new Map,vt=40;function gt(a,r){if(R.size>=vt){let t=R.keys().next().value;t!==void 0&&R.delete(t)}R.set(a,r)}function ue(a){if(a.startsWith("/")||a.startsWith("data:")||a.startsWith("blob:"))return!0;if(typeof window<"u"&&window.location?.origin)try{return new URL(a,window.location.origin).origin===window.location.origin}catch{return!1}return!1}function _t(a,r,t){let c=document.createElement("canvas");c.width=24,c.height=24;let d=c.getContext("2d");if(!d)return null;d.drawImage(a,0,0,24,24);let e=d.getImageData(0,0,24,24).data,i=new Map,n=new Map;for(let m=0;m<e.length;m+=4){if(e[m+3]<180)continue;let[h,_,w]=ft(e[m],e[m+1],e[m+2]);if(w<12||w>92)continue;let k=Math.floor(h/15)*15,g=_/100,b=g*g+.15,x=n.get(k)||{score:0,hSum:0,sSum:0,count:0};if(x.score+=b,x.hSum+=h,x.sSum+=_,x.count+=1,n.set(k,x),_>=18&&w>=15&&w<=85){let y=i.get(k)||{score:0,hSum:0,sSum:0,count:0};y.score+=b,y.hSum+=h,y.sSum+=_,y.count+=1,i.set(k,y)}}let s=i.size>0?i:n;if(s.size===0)return null;let o=null;if(s.forEach(m=>{(!o||m.score>o.score)&&(o=m)}),!o)return null;let l=Math.round(o.hSum/o.count),u=Math.round(o.sSum/o.count);if(t){let m=Math.max(22,Math.min(46,u)),f=Math.max(52,Math.min(82,u));return{url:r,dark:!0,bg:`hsl(${l}, ${m}%, 13%)`,surface:`hsl(${l}, ${Math.max(16,m-4)}%, 17%)`,surfaceHigh:`hsl(${l}, ${Math.max(16,m-2)}%, 22%)`,surfaceHighest:`hsl(${l}, ${m}%, 28%)`,accent:`hsl(${l}, ${f}%, 74%)`,onBg:`hsl(${l}, 20%, 92%)`,onMuted:`hsl(${l}, 14%, 72%)`,trackBg:`hsl(${l}, ${Math.max(18,Math.min(38,u))}%, 26%)`,outline:`hsla(${l}, ${m}%, 72%, 0.22)`,primaryContainer:`hsla(${l}, ${f}%, 58%, 0.28)`,onPrimaryContainer:`hsl(${l}, ${Math.min(88,f+10)}%, 90%)`}}let p=Math.max(24,Math.min(48,u)),v=Math.max(55,Math.min(80,u));return{url:r,dark:!1,bg:`hsl(${l}, ${p}%, 92%)`,surface:`hsl(${l}, ${Math.max(18,p-4)}%, 88%)`,surfaceHigh:`hsl(${l}, ${p}%, 84%)`,surfaceHighest:`hsl(${l}, ${p}%, 79%)`,accent:`hsl(${l}, ${v}%, 38%)`,onBg:`hsl(${l}, 25%, 14%)`,onMuted:`hsl(${l}, 18%, 34%)`,trackBg:`hsl(${l}, ${p}%, 80%)`,outline:`hsla(${l}, ${p}%, 28%, 0.2)`,primaryContainer:`hsla(${l}, ${v}%, 44%, 0.22)`,onPrimaryContainer:`hsl(${l}, ${v}%, 20%)`}}function pe(a,r,t,c){if(!a){t(null);return}let d=`${r?"d":"l"}:${a}`;if(R.has(d)){t(R.get(d)??null);return}let e=(i,n)=>{let s=new Image;ue(i)||(s.crossOrigin="anonymous");let o=()=>{n&&c&&!ue(i)?c(i).then(l=>{l?e(l,!1):t(null)}).catch(()=>{t(null)}):t(null)};s.onload=()=>{try{let l=_t(s,a,r);gt(d,l),t(l)}catch{o()}},s.onerror=()=>{o()},s.src=i};e(a,!0)}function te(a){return a?[`--ha-card-background: ${a.bg}`,`--mp-bg: ${a.bg}`,`--mp-surface: ${a.surface}`,`--mp-surface-high: ${a.surfaceHigh}`,`--mp-surface-highest: ${a.surfaceHighest}`,`--mp-accent: ${a.accent}`,`--mp-on-bg: ${a.onBg}`,`--mp-on-muted: ${a.onMuted}`,`--mp-track-bg: ${a.trackBg}`,`--mp-outline: ${a.outline}`,`--mp-primary-container: ${a.primaryContainer}`,`--mp-on-primary-container: ${a.onPrimaryContainer}`].join("; "):""}var S={PAUSE:1,SEEK:2,VOLUME_SET:4,VOLUME_MUTE:8,PREVIOUS_TRACK:16,NEXT_TRACK:32,TURN_ON:128,TURN_OFF:256,PLAY_MEDIA:512,VOLUME_STEP:1024,SELECT_SOURCE:2048,STOP:4096,CLEAR_PLAYLIST:8192,PLAY:16384,SHUFFLE_SET:32768,BROWSE_MEDIA:131072,REPEAT_SET:262144,GROUPING:524288};var bt=new Set(["audio_delay","balance","bass","treble","sub_gain","subwoofer_gain","subwoofer_level","surround_level","music_surround_level","dialog_level","center_level","height_level","crossfade","loudness","night_sound","night_mode","speech_enhancement","dialog_enhancer","subwoofer_enabled","surround_enabled","surround_music_full_volume","tv_autoplay","ungroup_on_autoplay","touch_controls","status_light","bass_boost","dynamic_volume","dynamic_eq","pure_direct","sound_mode","equalizer","eq_preset","audio_mode","listening_mode"]);function ve(a){return a.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}function z(a){return a.replace(/\s*\(MA\)\s*$/i,"").trim()||a}function ge(a){return z(a).replace(/\bLiving Room\b/i,"Living Rm").replace(/\bDining Room\b/i,"Dining Rm").replace(/\bMaster Bedroom\b/i,"Master Bed").replace(/\b's Room\b/i,"'s").replace(/\b Speaker\b/i,"").trim()}function _e(a){if(a.layout==="hub"||a.layout==="compact"||a.layout==="mini")return a.layout;let r=String(a.type||"").toLowerCase();return r.includes("chip-media-player-group")?"mini":a.size==="compact"?"compact":Array.isArray(a.media_players)&&a.media_players.length>1||(r.includes("multi-media-player")||r.includes("massive-media-player"))&&Array.isArray(a.media_players)&&a.media_players.length>0?"hub":"compact"}function me(a){return a?Array.isArray(a)?a[0]?.entity_id||null:typeof a=="object"&&a.enabled!==!1&&a.entity_id?a.entity_id:null:null}function he(a,r){if(typeof a=="string"){let c=a.trim();return c?{entity_id:c,name:null,can_be_grouped:!0,media_browser_entity_id:null}:null}let t=(a.entity_id||a.entity||"").trim();return t?{entity_id:t,name:a.name??null,ma_entity_id:a.ma_entity_id??r?.ma_entity_id??null,ma_favorite_button_entity_id:a.ma_favorite_button_entity_id??r?.ma_favorite_button_entity_id??null,speaker_group_entity_id:a.speaker_group_entity_id??r?.speaker_group?.entity_id??null,can_be_grouped:a.can_be_grouped!==!1,media_browser_entity_id:me(a.media_browser)??me(r?.media_browser)??null}:null}function Q(a){let r=[];if(Array.isArray(a.media_players)&&a.media_players.length>0)for(let t of a.media_players){let c=he(t);c&&r.push(c)}if(r.length===0){let t=he({entity_id:a.entity_id||a.entity,name:a.name,ma_entity_id:a.ma_entity_id,ma_favorite_button_entity_id:a.ma_favorite_button_entity_id,speaker_group_entity_id:a.speaker_group?.entity_id,can_be_grouped:!0,media_browser:a.media_browser},a);t&&r.push(t)}return r}function I(a,r,t){return a?!!(t?.platform==="music_assistant"||/_ma$/i.test(a)||r?.attributes?.mass_player_type!==void 0||r?.attributes?.app_id==="music_assistant"):!1}function G(a){return a.replace(/^media_player\./i,"").replace(/_ma$/i,"")}function yt(a,r){let t=a.states||{},c=a.entities||{};if(r.ma_entity_id&&t[r.ma_entity_id])return r.ma_entity_id;if(I(r.entity_id,t[r.entity_id],c[r.entity_id]))return r.entity_id;let d=`${r.entity_id}_ma`;if(t[d])return d;let e=c[r.entity_id];if(e?.device_id){let i=Object.keys(c).find(n=>n.startsWith("media_player.")&&n!==r.entity_id&&c[n]?.device_id===e.device_id&&c[n]?.platform==="music_assistant"&&t[n]);if(i)return i}return r.ma_entity_id||null}function wt(a,r,t){let c=a.states||{};if(r.ma_favorite_button_entity_id&&c[r.ma_favorite_button_entity_id])return r.ma_favorite_button_entity_id;let d=G(t||r.entity_id);if(!d)return null;let e=[`button.${d}_ma_favorite_current_song`,`button.${d}_favorite_current_song`];for(let i of e)if(c[i])return i;return r.ma_favorite_button_entity_id||null}function be(a){if(!a.isPlaying||!a.positionUpdatedAt||a.duration<=0)return Math.max(0,Math.min(a.duration||a.position,a.position));let r=new Date(a.positionUpdatedAt).getTime();if(!Number.isFinite(r))return a.position;let t=Math.max(0,(Date.now()-r)/1e3);return Math.min(a.duration,Math.max(0,a.position+t))}function B(a,r){let t=a?.states||{},c=a?.entities||{},d=t[r.entity_id]||null,e=d?.attributes||{},i=a?yt(a,r):r.ma_entity_id||null,n=i&&t[i]||null,s=n?.attributes||{},o=I(r.entity_id,d,c[r.entity_id]),l=o?null:r.entity_id;if(!l){let q=`media_player.${G(r.entity_id)}`;q!==r.entity_id&&t[q]&&(l=q)}let u=!!(i&&(o||n||r.ma_entity_id)),p=a?wt(a,r,i):r.ma_favorite_button_entity_id||null,v=e.device_class==="tv",m=r.speaker_group_entity_id||r.entity_id,f=t[m]||d,h=Array.isArray(f?.attributes?.group_members)?f.attributes.group_members:[],_=h.length>1&&h[0]!==m,w=Number(e.supported_features??0),k=Number(f?.attributes?.supported_features??w),g=!v&&r.can_be_grouped!==!1&&(k&S.GROUPING)!==0,b=d?.state||"unavailable",x=b!=="off"&&b!=="unavailable"&&b!=="unknown"&&b!=="standby",y=b==="playing",P=b==="paused",T=String(e.media_title||s.media_title||"").trim(),ce=String(e.media_artist||s.media_artist||"").trim(),de=String(e.media_album_name||s.media_album_name||"").trim(),j=z(String(r.name||e.friendly_name||r.entity_id.replace(/^media_player\./,""))),E=T,U="";E?v?U=[e.app_name||e.source,e.media_series_title].filter(Boolean).join(" \xB7 "):U=[ce,de].filter(Boolean).join(" \u2022 "):(b==="unavailable"?E="Unavailable":b==="off"||b==="standby"?E="Off":b==="idle"?E="Idle":y?E="Playing":P?E="Paused":E=b.charAt(0).toUpperCase()+b.slice(1),U=v?String(e.source||j):j);let tt=!!(u&&s.media_content_id&&(!e.media_title||s.media_title===e.media_title)),it=u&&s.shuffle!==void 0?!!s.shuffle:!!e.shuffle,J=u&&s.repeat!==void 0?s.repeat:e.repeat,at=J==="one"||J==="all"?J:"off",V=String(e.entity_picture_local||e.entity_picture||s.entity_picture_local||s.entity_picture||""),st=V&&a?.hassUrl&&V.startsWith("/")?a.hassUrl(V):V,rt=typeof e.media_duration=="number"&&e.media_duration>0?e.media_duration:typeof s.media_duration=="number"&&s.media_duration>0?s.media_duration:0,nt=typeof e.media_position=="number"?e.media_position:typeof s.media_position=="number"?s.media_position:0,ot=typeof e.media_position_updated_at=="string"?e.media_position_updated_at:typeof s.media_position_updated_at=="string"?s.media_position_updated_at:null,ee=e.volume_level!==void 0?e.volume_level:f?.attributes?.volume_level,lt=typeof ee=="number"&&Number.isFinite(ee)?Math.round(Math.max(0,Math.min(1,ee))*100):null,ct=!!(e.is_volume_muted??f?.attributes?.is_volume_muted),dt=Array.isArray(e.source_list)?e.source_list.map(q=>String(q)):[],ut=String(e.source||e.app_name||""),pt=u&&i?i:r.entity_id,mt=v?null:r.media_browser_entity_id||i||((w&S.BROWSE_MEDIA)!==0?r.entity_id:null),ht=String(e.icon||(v?"mdi:television":"mdi:speaker"));return{config:r,entityId:r.entity_id,name:j,shortName:ge(j),state:b,isOn:x,isPlaying:y,isPaused:P,isTv:v,stateObj:d,maEntityId:i,maState:n,hardwareEntityId:l,isMass:u,isMaTrackSynced:tt,favoriteButtonId:p,groupCoordinatorId:m,groupMembers:h,isGroupChild:_,supportsGrouping:g,queueEntityId:pt,browserEntityId:mt,title:E,subtitle:U,rawTitle:T,rawArtist:ce,rawAlbum:de,artworkUrl:st,duration:rt,position:nt,positionUpdatedAt:ot,volumePct:lt,muted:ct,shuffle:it,repeat:at,source:ut,sourceList:dt,supportedFeatures:w,icon:ht}}function ye(a,r,t,c){if(!a?.states||!r.supportsGrouping)return[];let d=a.states,e=a.entities||{},i=r.groupCoordinatorId,n=new Set(r.groupMembers);n.add(i);let s=(p,v)=>{let m=d[p];if(!m||m.state==="unavailable")return null;let f=String(v||m.attributes?.friendly_name||p),h=z(f),_=typeof m.attributes?.volume_level=="number"?Math.round(Math.max(0,Math.min(1,m.attributes.volume_level))*100):0,w=p===i;return{entityId:p,name:h,shortName:ge(h),state:m.state,volumePct:_,muted:!!m.attributes?.is_volume_muted,isSelf:w,isGrouped:w||n.has(p)}},o=[],l=new Set,u=(p,v)=>{if(l.has(p))return;let m=s(p,v);m&&(l.add(p),o.push(m))};if(c.length>1){u(i,r.name);for(let p of c){if(p.can_be_grouped===!1)continue;let v=p.speaker_group_entity_id||p.entity_id,m=d[v];!m||m.attributes?.device_class==="tv"||(Number(m.attributes?.supported_features??0)&S.GROUPING)===0||u(v,p.name)}}else{let p=t.speaker_group?.entities?.length?t.speaker_group.entities:t.entities?.length?t.entities:null;if(u(i,r.name),p&&p.length>0)for(let v of p){let m=typeof v=="string"?v:v?.entity,f=typeof v=="string"?null:v?.name;m&&u(m,f)}else{let v=e[i]?.platform,m=I(i,d[i],e[i]);for(let[f,h]of Object.entries(d)){if(!f.startsWith("media_player.")||f===i||!h||h.state==="unavailable"||h.attributes?.device_class==="tv"||(Number(h.attributes?.supported_features??0)&S.GROUPING)===0)continue;let w=e[f]?.platform;if(v&&w){if(w!==v)continue}else if(I(f,h,e[f])!==m)continue;u(f,null)}}}return o.sort((p,v)=>p.isSelf?-1:v.isSelf?1:p.isGrouped!==v.isGrouped?p.isGrouped?-1:1:p.name.localeCompare(v.name)),o}function we(a,r,t,c){if(!r.length)return t.entity_id||t.entity||"";if(!a?.states)return c||t.entity_id||r[0].entity_id;let d=t.options?.player_is_active_when||"playing",e=l=>l?d==="playing_or_paused"?l.state==="playing"||l.state==="paused":l.state==="playing":!1,i=r.map(l=>B(a,l));if(c){let l=i.find(u=>u.entityId===c);if(l&&e(l.stateObj)&&!l.isGroupChild)return l.entityId}let n=i.find(l=>e(l.stateObj)&&!l.isGroupChild);if(n)return n.entityId;let s=i.find(l=>e(l.stateObj));if(s)return s.entityId;if(c&&i.some(l=>l.entityId===c))return c;let o=t.entity_id||t.entity;return o&&r.some(l=>l.entity_id===o)?o:r[0].entity_id}function L(a,r){return String(a.attributes.friendly_name||a.entity_id).localeCompare(String(r.attributes.friendly_name||r.entity_id))}function fe(a){return a?.hidden===!0||a?.entity_category==="diagnostic"}function K(a,r){let t=Array.from(new Set(r.map(c=>c?.trim()).filter(c=>!!(c&&c.length>0)))).sort((c,d)=>d.length-c.length);for(let c of t){let d=new RegExp(`^${ve(c)}(?:\\s*[-:_]\\s*|\\s+)`,"i"),e=a.replace(d,"").trim();if(e!==a.trim()&&e.length>0)return e}return a.trim()||a}function xe(a,r){let t={numbers:[],switches:[],selects:[],deviceNames:[]};if(!a?.states||!r.entityId)return t;let c=a.states,d=a.entities,e=a.devices,i=new Set,n=!1;if(d){let f=[r.entityId,r.speakerGroupEntityId,r.maEntityId].filter(h=>!!h);for(let h of f){let _=d[h];_?.device_id&&(i.add(_.device_id),I(h,c[h],_)||(n=!0))}if(!n&&I(r.entityId,c[r.entityId],d[r.entityId])){let h=G(r.entityId);if(h){let _=`media_player.${h}`,w=d[_];_!==r.entityId&&w?.device_id&&w.platform!=="music_assistant"&&(i.add(w.device_id),n=!0)}if(!n&&e){let _=new Set;for(let k of i){let g=e[k];if(g?.identifiers)for(let b of g.identifiers)Array.isArray(b)&&typeof b[1]=="string"&&b[1].length>=6&&_.add(b[1])}let w=c[r.entityId]?.attributes?.active_queue;if(typeof w=="string"&&w.length>=6&&_.add(w),_.size>0)for(let[k,g]of Object.entries(d))k.startsWith("media_player.")&&g&&g.platform!=="music_assistant"&&g.device_id&&e[g.device_id]?.identifiers?.some(y=>Array.isArray(y)&&typeof y[1]=="string"&&_.has(y[1]))&&i.add(g.device_id)}}}let s=[];if(e&&i.size>0)for(let f of i){let h=e[f];h?.name_by_user&&s.push(h.name_by_user),h?.name&&s.push(h.name)}let o=[],l=[],u=[];if(i.size>0&&d){for(let f of Object.values(c)){if(!f?.entity_id||f.state==="unavailable"||f.state==="unknown")continue;let h=f.entity_id,_=h.startsWith("number."),w=h.startsWith("switch."),k=h.startsWith("select.");if(!_&&!w&&!k)continue;let g=d[h];!g?.device_id||!i.has(g.device_id)||fe(g)||(_?o.push(f):w?l.push(f):u.push(f))}return o.sort(L),l.sort(L),u.sort(L),{numbers:o,switches:l,selects:u,deviceNames:s}}let p=G(r.entityId);if(!p)return t;let v=new Set;if(d)for(let[f,h]of Object.entries(d))f.startsWith("media_player.")&&h?.device_id&&v.add(h.device_id);let m=new RegExp(`^(number|switch|select)\\.${ve(p)}_(.+)$`,"i");for(let f of Object.values(c)){if(!f?.entity_id||f.state==="unavailable"||f.state==="unknown")continue;let h=m.exec(f.entity_id);if(!h)continue;let _=h[1].toLowerCase(),w=h[2].toLowerCase();if(bt.has(w)){if(d){let k=d[f.entity_id];if(k&&(fe(k)||k.device_id&&!v.has(k.device_id)))continue}_==="number"?o.push(f):_==="switch"?l.push(f):_==="select"&&u.push(f)}}return o.sort(L),l.sort(L),u.sort(L),{numbers:o,switches:l,selects:u,deviceNames:s}}var F=new Map,ie=new Map,W=null,D=null,ae=new Map,Y=5,xt=new Set(["artist","album","audiobook","folder","playlist","podcast","track","radio"]);function kt(a){return JSON.stringify(a)}async function M(a,r,t=3e4,c=!1){if(!a.callWS)throw new Error("Home Assistant WebSocket unavailable");let d=kt(r),e=Date.now();if(!c){let n=F.get(d);if(n&&e-n.ts<t)return n.data;let s=ie.get(d);if(s)return s}let i=a.callWS(r).then(n=>(F.set(d,{ts:Date.now(),data:n}),n)).finally(()=>{ie.delete(d)});return ie.set(d,i),i}function $e(a){if(!a){F.clear();return}for(let r of F.keys())a(r)&&F.delete(r)}function O(a){return!!a?.services?.mass_queue}function $(a,r){return!!a?.services?.mass_queue?.[r]}function A(a){if(typeof a=="string"&&a.trim().length>0)return a;if(a&&typeof a=="object"&&"path"in a){let r=a.path;if(typeof r=="string"&&r.trim().length>0)return r}return null}function X(a){let r=A(a.local_image_encoded);if(r)return r;let t=A(a.media_image);if(t)return t;let c=A(a.image);if(c)return c;let e=a.metadata?.images;if(Array.isArray(e)&&e.length>0){let i=e.find(s=>s?.type==="thumb"&&s?.remotely_accessible===!0&&A(s));if(i)return A(i);let n=e.find(s=>s?.type==="thumb"&&A(s));if(n)return A(n);for(let s of e){let o=A(s);if(o)return o}}return null}async function Pe(a,r){if(!r||!O(a))return null;try{let t=await M(a,{type:"mass_queue/download_and_encode_image",url:r},3e5);return typeof t=="string"&&t.length>0?t:null}catch{return null}}async function Me(a,r){if(!r||!O(a))return null;try{return await M(a,{type:"mass_queue/get_info",entity_id:r},3e5)??null}catch{return null}}async function $t(a){let r=Date.now();return W&&r-W.ts<3e5?W.entries:D||(a.callApi?(D=a.callApi("GET","config/config_entries/entry").then(t=>{let c=Array.isArray(t)?t:[];return W={ts:Date.now(),entries:c},c}).catch(()=>[]).finally(()=>{D=null}),D):[])}async function C(a,r,t){if(t&&O(a)){let s=(await Me(a,t))?.entries?.[r];if(s)return s}let d=(await $t(a)).filter(n=>n?.domain===r),i=(d.find(n=>n?.state==="loaded")??d[0])?.entry_id;return typeof i=="string"&&i.length>0?i:null}async function Z(a,r,t=!1){if(!r||!O(a))return null;try{return await M(a,{type:"mass_queue/get_queue_info",entity_id:r},1e4,t)??null}catch{return null}}async function Ee(a,r,t){if(!$(a,"set_autoplay"))throw new Error("mass_queue.set_autoplay is not available");try{await a.callService("mass_queue","set_autoplay",{entity:r,enabled:t})}catch(c){if(!$(a,"send_command"))throw c;let d=await C(a,"mass_queue",r),i=(await Me(a,r))?.queue_id||a.states?.[r]?.attributes?.active_queue;if(!d||!i)throw c;await a.callService("mass_queue","send_command",{config_entry_id:d,command:"player_queues/autoplay",data:{queue_id:i,autoplay_enabled:t}})}}async function Se(a,r,t){if(!$(a,"set_crossfade"))throw new Error("mass_queue.set_crossfade is not available");await a.callService("mass_queue","set_crossfade",{entity:r,enabled:t})}function Pt(a){let r=typeof a.media_title=="string"?a.media_title:typeof a.name=="string"?a.name:"Unknown Track",t=typeof a.media_content_id=="string"?a.media_content_id:typeof a.uri=="string"?a.uri:"",c=typeof a.media_artist=="string"?a.media_artist:void 0;!c&&Array.isArray(a.artists)&&(c=a.artists.map(e=>typeof e?.name=="string"?e.name:"").filter(Boolean).join(", "));let d=typeof a.media_album_name=="string"?a.media_album_name:void 0;if(!d&&a.album&&typeof a.album=="object"){let e=a.album.name;typeof e=="string"&&(d=e)}return{media_title:r,media_content_id:t,duration:typeof a.duration=="number"?a.duration:void 0,media_image:X(a)??void 0,local_image_encoded:typeof a.local_image_encoded=="string"?a.local_image_encoded:void 0,favorite:typeof a.favorite=="boolean"?a.favorite:void 0,media_album_name:d,media_artist:c}}async function Ie(a,r,t,c,d=!1){if(!r||!$(a,"get_queue_items"))return[];let i=(await M(a,{type:"call_service",domain:"mass_queue",service:"get_queue_items",service_data:{entity:r},return_response:!0},2e4,d))?.response?.[r]??[];if(!Array.isArray(i)||i.length===0)return[];let n=a.states?.[r]?.attributes?.media_content_id,s=-1;n&&(s=i.findIndex(u=>u.media_content_id===n)),s<0&&t&&(c&&(s=i.findIndex(u=>u.media_title===t&&u.media_artist===c)),s<0&&(s=i.findIndex(u=>u.media_title===t)));let o=s>=0?i.slice(s):i,l=s>=0;return o.map((u,p,v)=>{let m=l&&p===0,f=l?p>1:p>0;return{id:String(u.queue_item_id||`${p}`),title:String(u.media_title||"Unknown Track"),artist:typeof u.media_artist=="string"?u.media_artist:void 0,album:typeof u.media_album_name=="string"?u.media_album_name:void 0,artworkUrl:X(u)??void 0,uri:typeof u.media_content_id=="string"?u.media_content_id:void 0,duration:typeof u.duration=="number"?u.duration:void 0,favorite:typeof u.favorite=="boolean"?u.favorite:void 0,isPlaying:m,isFirst:p===0,isLast:p===v.length-1,canMoveUp:f,playlistIndex:p}})}async function Ae(a,r,t){await a.callService("mass_queue","play_queue_item",{entity:r,queue_item_id:t})}async function Te(a,r,t){await a.callService("mass_queue","remove_queue_item",{entity:r,queue_item_id:t})}async function Ce(a,r,t){await a.callService("mass_queue","move_queue_item_next",{entity:r,queue_item_id:t})}async function Re(a,r){await a.callService("mass_queue","clear_queue_from_here",{entity:r})}async function Le(a,r){await a.callService("media_player","clear_playlist",{entity_id:r})}async function He(a,r){await a.callService("mass_queue","unfavorite_current_item",{entity:r})}function se(a,r){let t=typeof a.media_artist=="string"?a.media_artist:void 0;return!t&&Array.isArray(a.artists)&&(t=a.artists.map(c=>typeof c?.name=="string"?c.name:"").filter(Boolean).join(", ")),{item_id:typeof a.item_id=="string"?a.item_id:void 0,name:String(a.name||a.media_title||"Unknown"),uri:String(a.uri||a.media_content_id||""),media_type:String(a.media_type||r),image:X(a),artist:t,duration:typeof a.duration=="number"?a.duration:void 0,favorite:typeof a.favorite=="boolean"?a.favorite:void 0}}async function Oe(a,r,t,c){if(!t.trim())return[];let d=await C(a,"music_assistant",r);if(!d)return[];let i=(await M(a,{type:"call_service",domain:"music_assistant",service:"search",service_data:{name:t.trim(),config_entry_id:d,...c==="all"?{}:{media_type:c},limit:c==="all"?8:40},return_response:!0},12e4))?.response||{},n=[["tracks","track"],["playlists","playlist"],["albums","album"],["artists","artist"],["radio","radio"]],s=[];for(let[o,l]of n){if(c!=="all"&&c!==l)continue;let u=i[o];if(Array.isArray(u))for(let p of u){let v=se(p,l);v.uri&&s.push(v)}}return s}async function qe(a,r,t){let c=await C(a,"music_assistant",r);if(!c)return[];let d=t==="all"?["playlist","track","album","artist","radio"]:[t],e=[],i=d.map(async n=>{try{let o=(await M(a,{type:"call_service",domain:"music_assistant",service:"get_library",service_data:{config_entry_id:c,media_type:n,favorite:!0,limit:t==="all"?8:24},return_response:!0},12e4))?.response?.items??[];for(let l of o){let u=se(l,n);u.uri&&e.push(u)}}catch{}});return await Promise.allSettled(i),e}async function ze(a,r){if(!r||!$(a,"get_recommendations"))return[];let c=(await M(a,{type:"call_service",domain:"mass_queue",service:"get_recommendations",service_data:{entity:r},return_response:!0},12e4))?.response;return(Array.isArray(c)?c:Array.isArray(c?.response)?c.response:[]).filter(e=>Array.isArray(e?.items)&&e.items.length>0).map(e=>({name:e.name,item_id:e.item_id,uri:e.uri,items:e.items.map(i=>se(i,i.media_type||"playlist"))}))}async function H(a,r,t,c,d="play",e){let i=c&&xt.has(c)?c:void 0;await a.callService("music_assistant","play_media",{media_id:t,...i?{media_type:i}:{},enqueue:d,...e!==void 0?{radio_mode:e}:{}},{entity_id:r})}async function re(a,r,t,c,d,e="replace_next"){let i=t||r;await a.callService("music_assistant","play_media",{media_id:c,media_type:d,radio_mode:!0,enqueue:e},{entity_id:i})}async function Qe(a,r,t){if(!t||!$(a,"get_similar_tracks"))return[];let c=await C(a,"mass_queue",r);if(!c)throw new Error("Could not resolve mass_queue config entry");let e=(await M(a,{type:"call_service",domain:"mass_queue",service:"get_similar_tracks",service_data:{config_entry_id:c,uri:t},return_response:!0},6e4))?.response?.tracks;return Array.isArray(e)?e.map(Pt):[]}async function Be(a,r,t){if(!t||!$(a,"get_similar_artists"))return[];let c=await C(a,"mass_queue",r);if(!c)throw new Error("Could not resolve mass_queue config entry");let e=(await M(a,{type:"call_service",domain:"mass_queue",service:"get_similar_artists",service_data:{config_entry_id:c,uri:t},return_response:!0},6e4))?.response?.artists;return Array.isArray(e)?e.map(i=>({uri:typeof i?.uri=="string"?i.uri:"",name:typeof i?.name=="string"?i.name:"Unknown Artist",image:X(i),favorite:typeof i?.favorite=="boolean"?i.favorite:void 0})).filter(i=>!!i.uri):[]}function N(a){return(a||"").trim().toLowerCase().replace(/\s+/g," ")}function ke(a){let r=N(a);return r&&r.split(/\s*(?:,|&|;|feat\.?|ft\.?)\s*/i).find(Boolean)||""}function De(a,r){let t=(r.trackUri||"").trim().toLowerCase(),c=N(r.title),d=N(r.artist),e=ke(r.artist);return a.filter(i=>{let n=i.media_content_id?.trim().toLowerCase();if(t&&n===t)return!1;if(c&&d&&N(i.media_title)===c){let s=N(i.media_artist),o=ke(i.media_artist);if(s===d||e&&o===e)return!1}return!0})}async function Ne(a,r,t,c,d){let e=a.states?.[r]?.attributes?.media_content_id;if(e&&d)return e;if(!t)return null;let i=await C(a,"music_assistant",r);if(!i)return null;try{let s=(await M(a,{type:"call_service",domain:"music_assistant",service:"search",service_data:{name:t,config_entry_id:i,media_type:"track",limit:5},return_response:!0},6e4))?.response?.tracks??[];if(s.length===0)return null;let o=(c||"").toLowerCase();return(o?s.find(u=>u.artists?.some(p=>p.name&&o.includes(p.name.toLowerCase()))):void 0)?.uri??s[0]?.uri??null}catch{return null}}async function Fe(a,r,t){if(!t)return null;let c=t.split(",")[0]?.trim()||t.trim();if(!c)return null;let d=await C(a,"music_assistant",r);if(!d)return null;try{let i=(await M(a,{type:"call_service",domain:"music_assistant",service:"search",service_data:{name:c,config_entry_id:d,media_type:"artist",limit:5},return_response:!0},6e4))?.response?.artists??[];return i.length===0?null:i.find(s=>s.name?.toLowerCase()===c.toLowerCase())?.uri??i[0]?.uri??null}catch{return null}}async function je(a,r,t,c,d){let e=Array.from(new Set(t.map(u=>u.trim()).filter(Boolean)));if(e.length===0)return{queued:0,total:0};let i=(ae.get(r)??0)+1;ae.set(r,i);let n=()=>ae.get(r)!==i,s=c==="play"?[e[0]]:e.slice(0,Y),o=c==="play"?e.slice(1):e.slice(Y);await H(a,r,s.length===1?s[0]:s,"track",c==="play"?"replace":"add");let l=s.length;d?.(l,e.length);for(let u=0;u<o.length&&!n();u+=Y){let p=o.slice(u,u+Y);try{await H(a,r,p.length===1?p[0]:p,"track","add"),l+=p.length}catch{}n()||d?.(l,e.length)}return{queued:l,total:e.length}}async function Ue(a,r,t){await a.callService("music_assistant","transfer_queue",{source_player:r},{entity_id:t})}function Ve(a,r){let t=[];for(let[c,d]of Object.entries(a.states||{}))!c.startsWith("media_player.")||c===r||!d||d.state==="unavailable"||I(c,d,a.entities?.[c])&&t.push({entityId:c,name:z(String(d.attributes?.friendly_name||c))});return t.sort((c,d)=>c.name.localeCompare(d.name))}async function Ge(a,r,t,c){if(!a.callWS||!r)return null;let d={type:"media_player/browse_media",entity_id:r};return t&&(d.media_content_type=t),c&&(d.media_content_id=c),a.callWS(d)}async function ne(a,r,t,c,d=0){try{if(c){await a.callService("media_player","unjoin",{entity_id:t});return}a.states?.[t]?.state==="off"&&await a.callService("media_player","turn_on",{entity_id:t});let i=a.states?.[r],n=Array.isArray(i?.attributes?.group_members)?i.attributes.group_members.filter(o=>o!==r):[],s=Array.from(new Set([t,...n]));await a.callService("media_player","join",{entity_id:r,group_members:s})}catch(e){if(d<1)return await new Promise(i=>setTimeout(i,900)),ne(a,r,t,c,d+1);throw e}}async function Ke(a,r,t){let c=t.filter(d=>d!==r);if(c.length!==0){for(let d of c)a.states?.[d]?.state==="off"&&await a.callService("media_player","turn_on",{entity_id:d});await a.callService("media_player","join",{entity_id:r,group_members:c})}}async function We(a,r,t){let c=t.filter(d=>d!==r);c.length!==0&&await Promise.allSettled(c.map(d=>a.callService("media_player","unjoin",{entity_id:d})))}function Ye(a,r,t,c=!1){let d=Math.max(0,Math.min(1,t/100)),e=a.states?.[r];if(!e||(a.callService("media_player","volume_set",{entity_id:r,volume_level:d}),!c))return;let i=Array.isArray(e.attributes?.group_members)?e.attributes.group_members:[];if(i.length<=1)return;let n=Number(e.attributes?.volume_level??0),s=d-n,o=n>0?d/n:null;for(let l of i){if(l===r)continue;let u=a.states?.[l];if(!u)continue;let p=Number(u.attributes?.volume_level??0),v=o!==null?p*o:p+s,m=Math.max(0,Math.min(1,Number(v.toFixed(3))));a.callService("media_player","volume_set",{entity_id:l,volume_level:m})}}function Xe(a){return a`
+/** Passable Media Player Card v2.0.6 | Material 3 Expressive Lit Custom Card */
+"use strict";(()=>{function ft(i,r,t){i/=255,r/=255,t/=255;let c=Math.max(i,r,t),u=Math.min(i,r,t),e=0,a=0,n=(c+u)/2;if(c!==u){let s=c-u;switch(a=n>.5?s/(2-c-u):s/(c+u),c){case i:e=(r-t)/s+(r<t?6:0);break;case r:e=(t-i)/s+2;break;default:e=(i-r)/s+4;break}e/=6}return[Math.round(e*360),Math.round(a*100),Math.round(n*100)]}var R=new Map,vt=40;function gt(i,r){if(R.size>=vt){let t=R.keys().next().value;t!==void 0&&R.delete(t)}R.set(i,r)}function ue(i){if(i.startsWith("/")||i.startsWith("data:")||i.startsWith("blob:"))return!0;if(typeof window<"u"&&window.location?.origin)try{return new URL(i,window.location.origin).origin===window.location.origin}catch{return!1}return!1}function bt(i,r,t){let c=document.createElement("canvas");c.width=24,c.height=24;let u=c.getContext("2d");if(!u)return null;u.drawImage(i,0,0,24,24);let e=u.getImageData(0,0,24,24).data,a=new Map,n=new Map;for(let f=0;f<e.length;f+=4){if(e[f+3]<180)continue;let[m,w,b]=ft(e[f],e[f+1],e[f+2]);if(b<12||b>92)continue;let x=Math.floor(m/15)*15,g=w/100,_=g*g+.15,k=n.get(x)||{score:0,hSum:0,sSum:0,count:0};if(k.score+=_,k.hSum+=m,k.sSum+=w,k.count+=1,n.set(x,k),w>=18&&b>=15&&b<=85){let y=a.get(x)||{score:0,hSum:0,sSum:0,count:0};y.score+=_,y.hSum+=m,y.sSum+=w,y.count+=1,a.set(x,y)}}let s=a.size>0?a:n;if(s.size===0)return null;let l=null;if(s.forEach(f=>{(!l||f.score>l.score)&&(l=f)}),!l)return null;let o=Math.round(l.hSum/l.count),d=Math.round(l.sSum/l.count);if(t){let f=Math.max(22,Math.min(46,d)),v=Math.max(52,Math.min(82,d));return{url:r,dark:!0,bg:`hsl(${o}, ${f}%, 13%)`,surface:`hsl(${o}, ${Math.max(16,f-4)}%, 17%)`,surfaceHigh:`hsl(${o}, ${Math.max(16,f-2)}%, 22%)`,surfaceHighest:`hsl(${o}, ${f}%, 28%)`,accent:`hsl(${o}, ${v}%, 74%)`,onBg:`hsl(${o}, 20%, 92%)`,onMuted:`hsl(${o}, 14%, 72%)`,trackBg:`hsl(${o}, ${Math.max(18,Math.min(38,d))}%, 26%)`,outline:`hsla(${o}, ${f}%, 72%, 0.22)`,primaryContainer:`hsla(${o}, ${v}%, 58%, 0.28)`,onPrimaryContainer:`hsl(${o}, ${Math.min(88,v+10)}%, 90%)`}}let p=Math.max(24,Math.min(48,d)),h=Math.max(55,Math.min(80,d));return{url:r,dark:!1,bg:`hsl(${o}, ${p}%, 92%)`,surface:`hsl(${o}, ${Math.max(18,p-4)}%, 88%)`,surfaceHigh:`hsl(${o}, ${p}%, 84%)`,surfaceHighest:`hsl(${o}, ${p}%, 79%)`,accent:`hsl(${o}, ${h}%, 38%)`,onBg:`hsl(${o}, 25%, 14%)`,onMuted:`hsl(${o}, 18%, 34%)`,trackBg:`hsl(${o}, ${p}%, 80%)`,outline:`hsla(${o}, ${p}%, 28%, 0.2)`,primaryContainer:`hsla(${o}, ${h}%, 44%, 0.22)`,onPrimaryContainer:`hsl(${o}, ${h}%, 20%)`}}function pe(i,r,t,c){if(!i){t(null);return}let u=`${r?"d":"l"}:${i}`;if(R.has(u)){t(R.get(u)??null);return}let e=(a,n)=>{let s=new Image;ue(a)||(s.crossOrigin="anonymous");let l=()=>{n&&c&&!ue(a)?c(a).then(o=>{o?e(o,!1):t(null)}).catch(()=>{t(null)}):t(null)};s.onload=()=>{try{let o=bt(s,i,r);gt(u,o),t(o)}catch{l()}},s.onerror=()=>{l()},s.src=a};e(i,!0)}function ae(i){return i?[`--ha-card-background: ${i.bg}`,`--mp-bg: ${i.bg}`,`--mp-surface: ${i.surface}`,`--mp-surface-high: ${i.surfaceHigh}`,`--mp-surface-highest: ${i.surfaceHighest}`,`--mp-accent: ${i.accent}`,`--mp-on-bg: ${i.onBg}`,`--mp-on-muted: ${i.onMuted}`,`--mp-track-bg: ${i.trackBg}`,`--mp-outline: ${i.outline}`,`--mp-primary-container: ${i.primaryContainer}`,`--mp-on-primary-container: ${i.onPrimaryContainer}`].join("; "):""}var I={PAUSE:1,SEEK:2,VOLUME_SET:4,VOLUME_MUTE:8,PREVIOUS_TRACK:16,NEXT_TRACK:32,TURN_ON:128,TURN_OFF:256,PLAY_MEDIA:512,VOLUME_STEP:1024,SELECT_SOURCE:2048,STOP:4096,CLEAR_PLAYLIST:8192,PLAY:16384,SHUFFLE_SET:32768,BROWSE_MEDIA:131072,REPEAT_SET:262144,GROUPING:524288};var _t=new Set(["audio_delay","balance","bass","treble","sub_gain","subwoofer_gain","subwoofer_level","surround_level","music_surround_level","dialog_level","center_level","height_level","crossfade","loudness","night_sound","night_mode","speech_enhancement","dialog_enhancer","subwoofer_enabled","surround_enabled","surround_music_full_volume","tv_autoplay","ungroup_on_autoplay","touch_controls","status_light","bass_boost","dynamic_volume","dynamic_eq","pure_direct","sound_mode","equalizer","eq_preset","audio_mode","listening_mode"]);function ve(i){return i.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}function Q(i){return i.replace(/\s*\(MA\)\s*$/i,"").trim()||i}function ge(i){return Q(i).replace(/\bLiving Room\b/i,"Living Rm").replace(/\bDining Room\b/i,"Dining Rm").replace(/\bMaster Bedroom\b/i,"Master Bed").replace(/\b's Room\b/i,"'s").replace(/\b Speaker\b/i,"").trim()}function be(i){if(i.layout==="hub"||i.layout==="compact"||i.layout==="mini")return i.layout;let r=String(i.type||"").toLowerCase();return r.includes("chip-media-player-group")?"mini":i.size==="compact"?"compact":Array.isArray(i.media_players)&&i.media_players.length>1||(r.includes("multi-media-player")||r.includes("massive-media-player"))&&Array.isArray(i.media_players)&&i.media_players.length>0?"hub":"compact"}function me(i){return i?Array.isArray(i)?i[0]?.entity_id||null:typeof i=="object"&&i.enabled!==!1&&i.entity_id?i.entity_id:null:null}function he(i,r){if(typeof i=="string"){let c=i.trim();return c?{entity_id:c,name:null,can_be_grouped:!0,media_browser_entity_id:null}:null}let t=(i.entity_id||i.entity||"").trim();return t?{entity_id:t,name:i.name??null,ma_entity_id:i.ma_entity_id??r?.ma_entity_id??null,ma_favorite_button_entity_id:i.ma_favorite_button_entity_id??r?.ma_favorite_button_entity_id??null,speaker_group_entity_id:i.speaker_group_entity_id??r?.speaker_group?.entity_id??null,can_be_grouped:i.can_be_grouped!==!1,media_browser_entity_id:me(i.media_browser)??me(r?.media_browser)??null}:null}function B(i){let r=[];if(Array.isArray(i.media_players)&&i.media_players.length>0)for(let t of i.media_players){let c=he(t);c&&r.push(c)}if(r.length===0){let t=he({entity_id:i.entity_id||i.entity,name:i.name,ma_entity_id:i.ma_entity_id,ma_favorite_button_entity_id:i.ma_favorite_button_entity_id,speaker_group_entity_id:i.speaker_group?.entity_id,can_be_grouped:!0,media_browser:i.media_browser},i);t&&r.push(t)}return r}function A(i,r,t){return i?!!(t?.platform==="music_assistant"||/_ma$/i.test(i)||r?.attributes?.mass_player_type!==void 0||r?.attributes?.app_id==="music_assistant"):!1}function W(i){return i.replace(/^media_player\./i,"").replace(/_ma$/i,"")}function yt(i,r){let t=i.states||{},c=i.entities||{};if(r.ma_entity_id&&t[r.ma_entity_id])return r.ma_entity_id;if(A(r.entity_id,t[r.entity_id],c[r.entity_id]))return r.entity_id;let u=`${r.entity_id}_ma`;if(t[u])return u;let e=c[r.entity_id];if(e?.device_id){let a=Object.keys(c).find(n=>n.startsWith("media_player.")&&n!==r.entity_id&&c[n]?.device_id===e.device_id&&c[n]?.platform==="music_assistant"&&t[n]);if(a)return a}return r.ma_entity_id||null}function wt(i,r,t){let c=i.states||{};if(r.ma_favorite_button_entity_id&&c[r.ma_favorite_button_entity_id])return r.ma_favorite_button_entity_id;let u=W(t||r.entity_id);if(!u)return null;let e=[`button.${u}_ma_favorite_current_song`,`button.${u}_favorite_current_song`];for(let a of e)if(c[a])return a;return r.ma_favorite_button_entity_id||null}function _e(i){if(!i.isPlaying||!i.positionUpdatedAt||i.duration<=0)return Math.max(0,Math.min(i.duration||i.position,i.position));let r=new Date(i.positionUpdatedAt).getTime();if(!Number.isFinite(r))return i.position;let t=Math.max(0,(Date.now()-r)/1e3);return Math.min(i.duration,Math.max(0,i.position+t))}function D(i,r){let t=i?.states||{},c=i?.entities||{},u=t[r.entity_id]||null,e=u?.attributes||{},a=i?yt(i,r):r.ma_entity_id||null,n=a&&t[a]||null,s=n?.attributes||{},l=A(r.entity_id,u,c[r.entity_id]),o=l?null:r.entity_id;if(!o){let z=`media_player.${W(r.entity_id)}`;z!==r.entity_id&&t[z]&&(o=z)}let d=!!(a&&(l||n||r.ma_entity_id)),p=i?wt(i,r,a):r.ma_favorite_button_entity_id||null,h=e.device_class==="tv",f=r.speaker_group_entity_id||r.entity_id,v=t[f]||u,m=Array.isArray(v?.attributes?.group_members)?v.attributes.group_members:[],w=m.length>1&&m[0]!==f,b=Number(e.supported_features??0),x=Number(v?.attributes?.supported_features??b),g=!h&&r.can_be_grouped!==!1&&(x&I.GROUPING)!==0,_=u?.state||"unavailable",k=_!=="off"&&_!=="unavailable"&&_!=="unknown"&&_!=="standby",y=_==="playing",P=_==="paused",E=String(e.media_title||s.media_title||"").trim(),U=String(e.media_artist||s.media_artist||"").trim(),q=String(e.media_album_name||s.media_album_name||"").trim(),V=Q(String(r.name||e.friendly_name||r.entity_id.replace(/^media_player\./,""))),S=E,G="";S?h?G=[e.app_name||e.source,e.media_series_title].filter(Boolean).join(" \xB7 "):G=[U,q].filter(Boolean).join(" \u2022 "):(_==="unavailable"?S="Unavailable":_==="off"||_==="standby"?S="Off":_==="idle"?S="Idle":y?S="Playing":P?S="Paused":S=_.charAt(0).toUpperCase()+_.slice(1),G=h?String(e.source||V):V);let tt=!!(d&&s.media_content_id&&(!e.media_title||s.media_title===e.media_title)),it=d&&s.shuffle!==void 0?!!s.shuffle:!!e.shuffle,te=d&&s.repeat!==void 0?s.repeat:e.repeat,at=te==="one"||te==="all"?te:"off",K=String(e.entity_picture_local||e.entity_picture||s.entity_picture_local||s.entity_picture||""),st=K&&i?.hassUrl&&K.startsWith("/")?i.hassUrl(K):K,rt=typeof e.media_duration=="number"&&e.media_duration>0?e.media_duration:typeof s.media_duration=="number"&&s.media_duration>0?s.media_duration:0,nt=typeof e.media_position=="number"?e.media_position:typeof s.media_position=="number"?s.media_position:0,ot=typeof e.media_position_updated_at=="string"?e.media_position_updated_at:typeof s.media_position_updated_at=="string"?s.media_position_updated_at:null,ie=e.volume_level!==void 0?e.volume_level:v?.attributes?.volume_level,lt=typeof ie=="number"&&Number.isFinite(ie)?Math.round(Math.max(0,Math.min(1,ie))*100):null,ct=!!(e.is_volume_muted??v?.attributes?.is_volume_muted),dt=Array.isArray(e.source_list)?e.source_list.map(z=>String(z)):[],ut=String(e.source||e.app_name||""),pt=d&&a?a:r.entity_id,mt=h?null:r.media_browser_entity_id||a||((b&I.BROWSE_MEDIA)!==0?r.entity_id:null),ht=String(e.icon||(h?"mdi:television":"mdi:speaker"));return{config:r,entityId:r.entity_id,name:V,shortName:ge(V),state:_,isOn:k,isPlaying:y,isPaused:P,isTv:h,stateObj:u,maEntityId:a,maState:n,hardwareEntityId:o,isMass:d,isMaTrackSynced:tt,favoriteButtonId:p,groupCoordinatorId:f,groupMembers:m,isGroupChild:w,supportsGrouping:g,queueEntityId:pt,browserEntityId:mt,title:S,subtitle:G,rawTitle:E,rawArtist:U,rawAlbum:q,artworkUrl:st,duration:rt,position:nt,positionUpdatedAt:ot,volumePct:lt,muted:ct,shuffle:it,repeat:at,source:ut,sourceList:dt,supportedFeatures:b,icon:ht}}function ye(i,r,t,c){if(!i?.states||!r.supportsGrouping)return[];let u=i.states,e=i.entities||{},a=r.groupCoordinatorId,n=new Set(r.groupMembers);n.add(a);let s=(p,h)=>{let f=u[p];if(!f||f.state==="unavailable")return null;let v=String(h||f.attributes?.friendly_name||p),m=Q(v),w=typeof f.attributes?.volume_level=="number"?Math.round(Math.max(0,Math.min(1,f.attributes.volume_level))*100):0,b=p===a;return{entityId:p,name:m,shortName:ge(m),state:f.state,volumePct:w,muted:!!f.attributes?.is_volume_muted,isSelf:b,isGrouped:b||n.has(p)}},l=[],o=new Set,d=(p,h)=>{if(o.has(p))return;let f=s(p,h);f&&(o.add(p),l.push(f))};if(c.length>1){d(a,r.name);for(let p of c){if(p.can_be_grouped===!1)continue;let h=p.speaker_group_entity_id||p.entity_id,f=u[h];!f||f.attributes?.device_class==="tv"||(Number(f.attributes?.supported_features??0)&I.GROUPING)===0||d(h,p.name)}}else{let p=t.speaker_group?.entities?.length?t.speaker_group.entities:t.entities?.length?t.entities:null;if(d(a,r.name),p&&p.length>0)for(let h of p){let f=typeof h=="string"?h:h?.entity,v=typeof h=="string"?null:h?.name;f&&d(f,v)}else{let h=e[a]?.platform,f=A(a,u[a],e[a]);for(let[v,m]of Object.entries(u)){if(!v.startsWith("media_player.")||v===a||!m||m.state==="unavailable"||m.attributes?.device_class==="tv"||(Number(m.attributes?.supported_features??0)&I.GROUPING)===0)continue;let b=e[v]?.platform;if(h&&b){if(b!==h)continue}else if(A(v,m,e[v])!==f)continue;d(v,null)}}}return l.sort((p,h)=>p.isSelf?-1:h.isSelf?1:p.isGrouped!==h.isGrouped?p.isGrouped?-1:1:p.name.localeCompare(h.name)),l}function we(i,r,t,c){if(!r.length)return t.entity_id||t.entity||"";if(!i?.states)return c||t.entity_id||r[0].entity_id;let u=t.options?.player_is_active_when||"playing",e=o=>o?u==="playing_or_paused"?o.state==="playing"||o.state==="paused":o.state==="playing":!1,a=r.map(o=>D(i,o));if(c){let o=a.find(d=>d.entityId===c);if(o&&e(o.stateObj)&&!o.isGroupChild)return o.entityId}let n=a.find(o=>e(o.stateObj)&&!o.isGroupChild);if(n)return n.entityId;let s=a.find(o=>e(o.stateObj));if(s)return s.entityId;if(c&&a.some(o=>o.entityId===c))return c;let l=t.entity_id||t.entity;return l&&r.some(o=>o.entity_id===l)?l:r[0].entity_id}function L(i,r){return String(i.attributes.friendly_name||i.entity_id).localeCompare(String(r.attributes.friendly_name||r.entity_id))}function fe(i){return i?.hidden===!0||i?.entity_category==="diagnostic"}function Y(i,r){let t=Array.from(new Set(r.map(c=>c?.trim()).filter(c=>!!(c&&c.length>0)))).sort((c,u)=>u.length-c.length);for(let c of t){let u=new RegExp(`^${ve(c)}(?:\\s*[-:_]\\s*|\\s+)`,"i"),e=i.replace(u,"").trim();if(e!==i.trim()&&e.length>0)return e}return i.trim()||i}function xe(i,r){let t={numbers:[],switches:[],selects:[],deviceNames:[]};if(!i?.states||!r.entityId)return t;let c=i.states,u=i.entities,e=i.devices,a=new Set,n=!1;if(u){let v=[r.entityId,r.speakerGroupEntityId,r.maEntityId].filter(m=>!!m);for(let m of v){let w=u[m];w?.device_id&&(a.add(w.device_id),A(m,c[m],w)||(n=!0))}if(!n&&A(r.entityId,c[r.entityId],u[r.entityId])){let m=W(r.entityId);if(m){let w=`media_player.${m}`,b=u[w];w!==r.entityId&&b?.device_id&&b.platform!=="music_assistant"&&(a.add(b.device_id),n=!0)}if(!n&&e){let w=new Set;for(let x of a){let g=e[x];if(g?.identifiers)for(let _ of g.identifiers)Array.isArray(_)&&typeof _[1]=="string"&&_[1].length>=6&&w.add(_[1])}let b=c[r.entityId]?.attributes?.active_queue;if(typeof b=="string"&&b.length>=6&&w.add(b),w.size>0)for(let[x,g]of Object.entries(u))x.startsWith("media_player.")&&g&&g.platform!=="music_assistant"&&g.device_id&&e[g.device_id]?.identifiers?.some(y=>Array.isArray(y)&&typeof y[1]=="string"&&w.has(y[1]))&&a.add(g.device_id)}}}let s=[];if(e&&a.size>0)for(let v of a){let m=e[v];m?.name_by_user&&s.push(m.name_by_user),m?.name&&s.push(m.name)}let l=[],o=[],d=[];if(a.size>0&&u){for(let v of Object.values(c)){if(!v?.entity_id||v.state==="unavailable"||v.state==="unknown")continue;let m=v.entity_id,w=m.startsWith("number."),b=m.startsWith("switch."),x=m.startsWith("select.");if(!w&&!b&&!x)continue;let g=u[m];!g?.device_id||!a.has(g.device_id)||fe(g)||(w?l.push(v):b?o.push(v):d.push(v))}return l.sort(L),o.sort(L),d.sort(L),{numbers:l,switches:o,selects:d,deviceNames:s}}let p=W(r.entityId);if(!p)return t;let h=new Set;if(u)for(let[v,m]of Object.entries(u))v.startsWith("media_player.")&&m?.device_id&&h.add(m.device_id);let f=new RegExp(`^(number|switch|select)\\.${ve(p)}_(.+)$`,"i");for(let v of Object.values(c)){if(!v?.entity_id||v.state==="unavailable"||v.state==="unknown")continue;let m=f.exec(v.entity_id);if(!m)continue;let w=m[1].toLowerCase(),b=m[2].toLowerCase();if(_t.has(b)){if(u){let x=u[v.entity_id];if(x&&(fe(x)||x.device_id&&!h.has(x.device_id)))continue}w==="number"?l.push(v):w==="switch"?o.push(v):w==="select"&&d.push(v)}}return l.sort(L),o.sort(L),d.sort(L),{numbers:l,switches:o,selects:d,deviceNames:s}}var j=new Map,se=new Map,X=null,N=null,re=new Map,Z=5,xt=new Set(["artist","album","audiobook","folder","playlist","podcast","track","radio"]);function kt(i){return JSON.stringify(i)}async function M(i,r,t=3e4,c=!1){if(!i.callWS)throw new Error("Home Assistant WebSocket unavailable");let u=kt(r),e=Date.now();if(!c){let n=j.get(u);if(n&&e-n.ts<t)return n.data;let s=se.get(u);if(s)return s}let a=i.callWS(r).then(n=>(j.set(u,{ts:Date.now(),data:n}),n)).finally(()=>{se.delete(u)});return se.set(u,a),a}function $e(i){if(!i){j.clear();return}for(let r of j.keys())i(r)&&j.delete(r)}function O(i){return!!i?.services?.mass_queue}function $(i,r){return!!i?.services?.mass_queue?.[r]}function T(i){if(typeof i=="string"&&i.trim().length>0)return i;if(i&&typeof i=="object"&&"path"in i){let r=i.path;if(typeof r=="string"&&r.trim().length>0)return r}return null}function J(i){let r=T(i.local_image_encoded);if(r)return r;let t=T(i.media_image);if(t)return t;let c=T(i.image);if(c)return c;let e=i.metadata?.images;if(Array.isArray(e)&&e.length>0){let a=e.find(s=>s?.type==="thumb"&&s?.remotely_accessible===!0&&T(s));if(a)return T(a);let n=e.find(s=>s?.type==="thumb"&&T(s));if(n)return T(n);for(let s of e){let l=T(s);if(l)return l}}return null}async function Pe(i,r){if(!r||!O(i))return null;try{let t=await M(i,{type:"mass_queue/download_and_encode_image",url:r},3e5);return typeof t=="string"&&t.length>0?t:null}catch{return null}}async function Me(i,r){if(!r||!O(i))return null;try{return await M(i,{type:"mass_queue/get_info",entity_id:r},3e5)??null}catch{return null}}async function $t(i){let r=Date.now();return X&&r-X.ts<3e5?X.entries:N||(i.callApi?(N=i.callApi("GET","config/config_entries/entry").then(t=>{let c=Array.isArray(t)?t:[];return X={ts:Date.now(),entries:c},c}).catch(()=>[]).finally(()=>{N=null}),N):[])}async function C(i,r,t){if(t&&O(i)){let s=(await Me(i,t))?.entries?.[r];if(s)return s}let u=(await $t(i)).filter(n=>n?.domain===r),a=(u.find(n=>n?.state==="loaded")??u[0])?.entry_id;return typeof a=="string"&&a.length>0?a:null}async function ee(i,r,t=!1){if(!r||!O(i))return null;try{return await M(i,{type:"mass_queue/get_queue_info",entity_id:r},1e4,t)??null}catch{return null}}async function Ee(i,r,t){if(!$(i,"set_autoplay"))throw new Error("mass_queue.set_autoplay is not available");try{await i.callService("mass_queue","set_autoplay",{entity:r,enabled:t})}catch(c){if(!$(i,"send_command"))throw c;let u=await C(i,"mass_queue",r),a=(await Me(i,r))?.queue_id||i.states?.[r]?.attributes?.active_queue;if(!u||!a)throw c;await i.callService("mass_queue","send_command",{config_entry_id:u,command:"player_queues/autoplay",data:{queue_id:a,autoplay_enabled:t}})}}async function Se(i,r,t){if(!$(i,"set_crossfade"))throw new Error("mass_queue.set_crossfade is not available");await i.callService("mass_queue","set_crossfade",{entity:r,enabled:t})}function Pt(i){let r=typeof i.media_title=="string"?i.media_title:typeof i.name=="string"?i.name:"Unknown Track",t=typeof i.media_content_id=="string"?i.media_content_id:typeof i.uri=="string"?i.uri:"",c=typeof i.media_artist=="string"?i.media_artist:void 0;!c&&Array.isArray(i.artists)&&(c=i.artists.map(e=>typeof e?.name=="string"?e.name:"").filter(Boolean).join(", "));let u=typeof i.media_album_name=="string"?i.media_album_name:void 0;if(!u&&i.album&&typeof i.album=="object"){let e=i.album.name;typeof e=="string"&&(u=e)}return{media_title:r,media_content_id:t,duration:typeof i.duration=="number"?i.duration:void 0,media_image:J(i)??void 0,local_image_encoded:typeof i.local_image_encoded=="string"?i.local_image_encoded:void 0,favorite:typeof i.favorite=="boolean"?i.favorite:void 0,media_album_name:u,media_artist:c}}async function Ie(i,r,t,c,u=!1){if(!r||!$(i,"get_queue_items"))return[];let a=(await M(i,{type:"call_service",domain:"mass_queue",service:"get_queue_items",service_data:{entity:r},return_response:!0},2e4,u))?.response?.[r]??[];if(!Array.isArray(a)||a.length===0)return[];let n=i.states?.[r]?.attributes?.media_content_id,s=-1;n&&(s=a.findIndex(d=>d.media_content_id===n)),s<0&&t&&(c&&(s=a.findIndex(d=>d.media_title===t&&d.media_artist===c)),s<0&&(s=a.findIndex(d=>d.media_title===t)));let l=s>=0?a.slice(s):a,o=s>=0;return l.map((d,p,h)=>{let f=o&&p===0,v=o?p>1:p>0;return{id:String(d.queue_item_id||`${p}`),title:String(d.media_title||"Unknown Track"),artist:typeof d.media_artist=="string"?d.media_artist:void 0,album:typeof d.media_album_name=="string"?d.media_album_name:void 0,artworkUrl:J(d)??void 0,uri:typeof d.media_content_id=="string"?d.media_content_id:void 0,duration:typeof d.duration=="number"?d.duration:void 0,favorite:typeof d.favorite=="boolean"?d.favorite:void 0,isPlaying:f,isFirst:p===0,isLast:p===h.length-1,canMoveUp:v,playlistIndex:p}})}async function Ae(i,r,t){await i.callService("mass_queue","play_queue_item",{entity:r,queue_item_id:t})}async function Te(i,r,t){await i.callService("mass_queue","remove_queue_item",{entity:r,queue_item_id:t})}async function Ce(i,r,t){await i.callService("mass_queue","move_queue_item_next",{entity:r,queue_item_id:t})}async function Re(i,r){await i.callService("mass_queue","clear_queue_from_here",{entity:r})}async function Le(i,r){await i.callService("media_player","clear_playlist",{entity_id:r})}async function He(i,r){await i.callService("mass_queue","unfavorite_current_item",{entity:r})}function ne(i,r){let t=typeof i.media_artist=="string"?i.media_artist:void 0;return!t&&Array.isArray(i.artists)&&(t=i.artists.map(c=>typeof c?.name=="string"?c.name:"").filter(Boolean).join(", ")),{item_id:typeof i.item_id=="string"?i.item_id:void 0,name:String(i.name||i.media_title||"Unknown"),uri:String(i.uri||i.media_content_id||""),media_type:String(i.media_type||r),image:J(i),artist:t,duration:typeof i.duration=="number"?i.duration:void 0,favorite:typeof i.favorite=="boolean"?i.favorite:void 0}}async function Oe(i,r,t,c){if(!t.trim())return[];let u=await C(i,"music_assistant",r);if(!u)return[];let a=(await M(i,{type:"call_service",domain:"music_assistant",service:"search",service_data:{name:t.trim(),config_entry_id:u,...c==="all"?{}:{media_type:c},limit:c==="all"?8:40},return_response:!0},12e4))?.response||{},n=[["tracks","track"],["playlists","playlist"],["albums","album"],["artists","artist"],["radio","radio"]],s=[];for(let[l,o]of n){if(c!=="all"&&c!==o)continue;let d=a[l];if(Array.isArray(d))for(let p of d){let h=ne(p,o);h.uri&&s.push(h)}}return s}async function qe(i,r,t){let c=await C(i,"music_assistant",r);if(!c)return[];let u=t==="all"?["playlist","track","album","artist","radio"]:[t],e=[],a=u.map(async n=>{try{let l=(await M(i,{type:"call_service",domain:"music_assistant",service:"get_library",service_data:{config_entry_id:c,media_type:n,favorite:!0,limit:t==="all"?8:24},return_response:!0},12e4))?.response?.items??[];for(let o of l){let d=ne(o,n);d.uri&&e.push(d)}}catch{}});return await Promise.allSettled(a),e}async function ze(i,r){if(!r||!$(i,"get_recommendations"))return[];let c=(await M(i,{type:"call_service",domain:"mass_queue",service:"get_recommendations",service_data:{entity:r},return_response:!0},12e4))?.response;return(Array.isArray(c)?c:Array.isArray(c?.response)?c.response:[]).filter(e=>Array.isArray(e?.items)&&e.items.length>0).map(e=>({name:e.name,item_id:e.item_id,uri:e.uri,items:e.items.map(a=>ne(a,a.media_type||"playlist"))}))}async function H(i,r,t,c,u="play",e){let a=c&&xt.has(c)?c:void 0;await i.callService("music_assistant","play_media",{media_id:t,...a?{media_type:a}:{},enqueue:u,...e!==void 0?{radio_mode:e}:{}},{entity_id:r})}async function oe(i,r,t,c,u,e="replace_next"){let a=t||r;await i.callService("music_assistant","play_media",{media_id:c,media_type:u,radio_mode:!0,enqueue:e},{entity_id:a})}async function Qe(i,r,t){if(!t||!$(i,"get_similar_tracks"))return[];let c=await C(i,"mass_queue",r);if(!c)throw new Error("Could not resolve mass_queue config entry");let e=(await M(i,{type:"call_service",domain:"mass_queue",service:"get_similar_tracks",service_data:{config_entry_id:c,uri:t},return_response:!0},6e4))?.response?.tracks;return Array.isArray(e)?e.map(Pt):[]}async function Be(i,r,t){if(!t||!$(i,"get_similar_artists"))return[];let c=await C(i,"mass_queue",r);if(!c)throw new Error("Could not resolve mass_queue config entry");let e=(await M(i,{type:"call_service",domain:"mass_queue",service:"get_similar_artists",service_data:{config_entry_id:c,uri:t},return_response:!0},6e4))?.response?.artists;return Array.isArray(e)?e.map(a=>({uri:typeof a?.uri=="string"?a.uri:"",name:typeof a?.name=="string"?a.name:"Unknown Artist",image:J(a),favorite:typeof a?.favorite=="boolean"?a.favorite:void 0})).filter(a=>!!a.uri):[]}function F(i){return(i||"").trim().toLowerCase().replace(/\s+/g," ")}function ke(i){let r=F(i);return r&&r.split(/\s*(?:,|&|;|feat\.?|ft\.?)\s*/i).find(Boolean)||""}function De(i,r){let t=(r.trackUri||"").trim().toLowerCase(),c=F(r.title),u=F(r.artist),e=ke(r.artist);return i.filter(a=>{let n=a.media_content_id?.trim().toLowerCase();if(t&&n===t)return!1;if(c&&u&&F(a.media_title)===c){let s=F(a.media_artist),l=ke(a.media_artist);if(s===u||e&&l===e)return!1}return!0})}async function Ne(i,r,t,c,u){let e=i.states?.[r]?.attributes?.media_content_id;if(e&&u)return e;if(!t)return null;let a=await C(i,"music_assistant",r);if(!a)return null;try{let s=(await M(i,{type:"call_service",domain:"music_assistant",service:"search",service_data:{name:t,config_entry_id:a,media_type:"track",limit:5},return_response:!0},6e4))?.response?.tracks??[];if(s.length===0)return null;let l=(c||"").toLowerCase();return(l?s.find(d=>d.artists?.some(p=>p.name&&l.includes(p.name.toLowerCase()))):void 0)?.uri??s[0]?.uri??null}catch{return null}}async function Fe(i,r,t){if(!t)return null;let c=t.split(",")[0]?.trim()||t.trim();if(!c)return null;let u=await C(i,"music_assistant",r);if(!u)return null;try{let a=(await M(i,{type:"call_service",domain:"music_assistant",service:"search",service_data:{name:c,config_entry_id:u,media_type:"artist",limit:5},return_response:!0},6e4))?.response?.artists??[];return a.length===0?null:a.find(s=>s.name?.toLowerCase()===c.toLowerCase())?.uri??a[0]?.uri??null}catch{return null}}async function je(i,r,t,c,u){let e=Array.from(new Set(t.map(d=>d.trim()).filter(Boolean)));if(e.length===0)return{queued:0,total:0};let a=(re.get(r)??0)+1;re.set(r,a);let n=()=>re.get(r)!==a,s=c==="play"?[e[0]]:e.slice(0,Z),l=c==="play"?e.slice(1):e.slice(Z);await H(i,r,s.length===1?s[0]:s,"track",c==="play"?"replace":"add");let o=s.length;u?.(o,e.length);for(let d=0;d<l.length&&!n();d+=Z){let p=l.slice(d,d+Z);try{await H(i,r,p.length===1?p[0]:p,"track","add"),o+=p.length}catch{}n()||u?.(o,e.length)}return{queued:o,total:e.length}}async function Ue(i,r,t){await i.callService("music_assistant","transfer_queue",{source_player:r},{entity_id:t})}function Ve(i,r){let t=[];for(let[c,u]of Object.entries(i.states||{}))!c.startsWith("media_player.")||c===r||!u||u.state==="unavailable"||A(c,u,i.entities?.[c])&&t.push({entityId:c,name:Q(String(u.attributes?.friendly_name||c))});return t.sort((c,u)=>c.name.localeCompare(u.name))}async function Ge(i,r,t,c){if(!i.callWS||!r)return null;let u={type:"media_player/browse_media",entity_id:r};return t&&(u.media_content_type=t),c&&(u.media_content_id=c),i.callWS(u)}async function le(i,r,t,c,u=0){try{if(c){await i.callService("media_player","unjoin",{entity_id:t});return}i.states?.[t]?.state==="off"&&await i.callService("media_player","turn_on",{entity_id:t});let a=i.states?.[r],n=Array.isArray(a?.attributes?.group_members)?a.attributes.group_members.filter(l=>l!==r):[],s=Array.from(new Set([t,...n]));await i.callService("media_player","join",{entity_id:r,group_members:s})}catch(e){if(u<1)return await new Promise(a=>setTimeout(a,900)),le(i,r,t,c,u+1);throw e}}async function Ke(i,r,t){let c=t.filter(u=>u!==r);if(c.length!==0){for(let u of c)i.states?.[u]?.state==="off"&&await i.callService("media_player","turn_on",{entity_id:u});await i.callService("media_player","join",{entity_id:r,group_members:c})}}async function We(i,r,t){let c=t.filter(u=>u!==r);c.length!==0&&await Promise.allSettled(c.map(u=>i.callService("media_player","unjoin",{entity_id:u})))}function Ye(i,r,t,c=!1){let u=Math.max(0,Math.min(1,t/100)),e=i.states?.[r];if(!e||(i.callService("media_player","volume_set",{entity_id:r,volume_level:u}),!c))return;let a=Array.isArray(e.attributes?.group_members)?e.attributes.group_members:[];if(a.length<=1)return;let n=Number(e.attributes?.volume_level??0),s=u-n,l=n>0?u/n:null;for(let o of a){if(o===r)continue;let d=i.states?.[o];if(!d)continue;let p=Number(d.attributes?.volume_level??0),h=l!==null?p*l:p+s,f=Math.max(0,Math.min(1,Number(h.toFixed(3))));i.callService("media_player","volume_set",{entity_id:o,volume_level:f})}}function Xe(i){return i`
     :host {
       display: block;
       width: 100%;
       box-sizing: border-box;
-      container-type: inline-size;
       font-family: var(--ha-font-family-body, var(--font-family, inherit));
 
       /* Material 3 Expressive Surface Hierarchy (Passable Family Parity) */
@@ -1518,6 +1517,10 @@
       animation: ha-popup-backdrop-fade-in var(--m3-effects-default) forwards;
     }
 
+    .popup-overlay.sub-sheet {
+      z-index: 10000;
+    }
+
     .popup-overlay.scoped {
       position: absolute;
       align-items: flex-end;
@@ -1532,6 +1535,7 @@
       width: 100%;
       max-width: 520px;
       max-height: 88vh;
+      max-height: min(88dvh, 92%);
       padding: 14px 16px 18px;
       display: flex;
       flex-direction: column;
@@ -1686,6 +1690,9 @@
         border-radius: 28px 28px 0 0;
         animation: ha-popup-sheet-in var(--m3-spatial-default) forwards;
       }
+      .popup-overlay:not(.scoped) .popup-content {
+        padding-bottom: max(18px, env(safe-area-inset-bottom, 18px));
+      }
       .drag-handle {
         display: block;
       }
@@ -1700,7 +1707,7 @@
         transition-duration: 0.01ms !important;
       }
     }
-  `}function oe(a){if(!Number.isFinite(a)||a<0)return"0:00";let r=Math.floor(a),t=Math.floor(r/3600),c=Math.floor(r%3600/60),d=r%60;return t>0?`${t}:${String(c).padStart(2,"0")}:${String(d).padStart(2,"0")}`:`${c}:${String(d).padStart(2,"0")}`}function Ze(a){let{LitElement:r,html:t,css:c}=a;return class extends r{static get properties(){return{hass:{type:Object},config:{type:Object},_activeEntityId:{state:!0},_isDesktop:{state:!0},_hubTab:{state:!0},_mobileTab:{state:!0},_compactDrawer:{state:!0},_mixerOpen:{state:!0},_linkVolumes:{state:!0},_roomSwitcherOpen:{state:!0},_transferOpen:{state:!0},_settingsOpen:{state:!0},_discoverOpen:{state:!0},_discoverTab:{state:!0},_popupOpen:{state:!0},_artworkPalette:{state:!0},_busyPeers:{state:!0},_dragValues:{state:!0},_optStates:{state:!0},_nowTick:{state:!0},_queueItems:{state:!0},_queueLoading:{state:!0},_queueError:{state:!0},_armedClear:{state:!0},_maQueueInfo:{state:!0},_searchQuery:{state:!0},_searchSource:{state:!0},_searchFilter:{state:!0},_enqueueMode:{state:!0},_searchResults:{state:!0},_recFolders:{state:!0},_searchLoading:{state:!0},_browseHistory:{state:!0},_browseItems:{state:!0},_browseLoading:{state:!0},_similarTracks:{state:!0},_similarArtists:{state:!0},_discoverLoading:{state:!0},_discoverError:{state:!0},_toastMessage:{state:!0},_toastVisible:{state:!0}}}static get styles(){return Xe(c)}static getConfigElement(){return document.createElement("passable-media-player-card-editor")}static getStubConfig(e){return{type:"custom:passable-media-player-card",layout:"compact",entity_id:(e?.states?Object.keys(e.states).filter(n=>n.startsWith("media_player.")):[])[0]||"",use_art_colors:!0}}constructor(){super(),this._activeEntityId="",this._isDesktop=!1,this._hubTab="queue",this._mobileTab="now",this._compactDrawer="",this._mixerOpen=!1,this._linkVolumes=!0,this._roomSwitcherOpen=!1,this._transferOpen=!1,this._settingsOpen=!1,this._discoverOpen=!1,this._discoverTab="tracks",this._popupOpen=!1,this._artworkPalette=null,this._busyPeers={},this._dragValues={},this._optStates={},this._nowTick=0,this._queueItems=[],this._queueLoading=!1,this._queueError="",this._armedClear=!1,this._maQueueInfo=null,this._searchQuery="",this._searchSource="favorites",this._searchFilter="all",this._enqueueMode="play",this._searchResults=[],this._recFolders=[],this._searchLoading=!1,this._browseHistory=[],this._browseItems=[],this._browseLoading=!1,this._similarTracks=[],this._similarArtists=[],this._discoverLoading=!1,this._discoverError="",this._toastMessage="",this._toastVisible=!1,this._lastInteractionTs=0,this._lastArtKey="",this._lastQueueKey="",this._lastSearchKey="",this._lastBrowseKey="",this._searchTimer=null,this._toastTimer=null,this._clearArmTimer=null,this._tickTimer=null,this._resizeObserver=null,this._onKeyDown=e=>{e.key==="Escape"&&(this._settingsOpen?(e.stopPropagation(),this._settingsOpen=!1):this._discoverOpen?(e.stopPropagation(),this._discoverOpen=!1):this._transferOpen?(e.stopPropagation(),this._transferOpen=!1):this._roomSwitcherOpen?(e.stopPropagation(),this._roomSwitcherOpen=!1):this._popupOpen&&(e.stopPropagation(),this._popupOpen=!1))}}setConfig(e){if(!e)throw new Error("Invalid Passable Media Player Card configuration.");let i=Q(e);if(i.length===0)throw new Error("You need to define an entity_id or media_players list.");this.config={use_art_colors:!0,mode:"card",...e};let n=String(e.options?.default_tab||"queue");n==="search"||n==="browse"||n==="queue"||n==="rooms"?this._hubTab=n:n==="media-browser"?this._hubTab="browse":n==="speaker-grouping"?this._hubTab="rooms":this._hubTab="queue",(!this._activeEntityId||!i.some(s=>s.entity_id===this._activeEntityId))&&(this._activeEntityId=i[0].entity_id)}_getLayout(){return this.config?_e(this.config):"compact"}getCardSize(){let e=this._getLayout();return e==="hub"?8:e==="mini"?1:2}getGridOptions(){let e=this._getLayout();return e==="hub"?{columns:12,min_columns:6,rows:"auto",min_rows:4}:e==="mini"?{columns:6,min_columns:3,rows:"auto",min_rows:1}:{columns:12,min_columns:6,rows:"auto",min_rows:2}}connectedCallback(){super.connectedCallback(),window.addEventListener("keydown",this._onKeyDown),this._setupResizeObserver(),this._syncProgressTicker()}disconnectedCallback(){super.disconnectedCallback(),window.removeEventListener("keydown",this._onKeyDown),this._resizeObserver?.disconnect(),this._resizeObserver=null,this._tickTimer!==null&&(clearInterval(this._tickTimer),this._tickTimer=null),this._searchTimer!==null&&clearTimeout(this._searchTimer),this._toastTimer!==null&&clearTimeout(this._toastTimer),this._clearArmTimer!==null&&clearTimeout(this._clearArmTimer)}_setupResizeObserver(){typeof ResizeObserver>"u"||this._resizeObserver||(this._resizeObserver=new ResizeObserver(e=>{let i=e[0]?.contentRect?.width??0;if(i>0){let n=i>760;n!==this._isDesktop&&(this._isDesktop=n)}}),this._resizeObserver.observe(this))}_syncProgressTicker(){let e=this._getActiveModel(),i=!!(e?.isPlaying&&e.duration>0);i&&this._tickTimer===null?this._tickTimer=window.setInterval(()=>{this._nowTick=Date.now()},1e3):!i&&this._tickTimer!==null&&(clearInterval(this._tickTimer),this._tickTimer=null)}updated(e){if(!this.config||!this.hass)return;if(e.has("hass")||e.has("config")){let n=Q(this.config);if(n.length>1&&!this.config.disable_player_focus_switching&&!(Date.now()-this._lastInteractionTs<12e4)){let o=we(this.hass,n,this.config,this._activeEntityId);o&&o!==this._activeEntityId&&(this._activeEntityId=o)}if(Object.keys(this._optStates).length>0&&this.hass.states){let s={...this._optStates},o=!1;for(let[l,u]of Object.entries(s))this.hass.states[l]?.state===u&&(delete s[l],o=!0);o&&(this._optStates=s)}}let i=this._getActiveModel();this._syncProgressTicker(),this._syncArtworkPalette(i),this._syncActiveDataLoads(i),this._bindPopupDragListeners()}_closePopupKind(e){e==="roomSwitcher"?this._roomSwitcherOpen=!1:e==="transfer"?this._transferOpen=!1:e==="settings"?this._settingsOpen=!1:e==="discover"?this._discoverOpen=!1:e==="full"&&(this._popupOpen=!1)}_bindPopupDragListeners(){let e=this.shadowRoot?.querySelectorAll(".popup-overlay");!e||e.length===0||e.forEach(i=>{if(i.__mpDragBound)return;i.__mpDragBound=!0;let n=i.dataset.popupKind||"",s=i.querySelector(".popup-content"),o=null,l=null,u=0,p=0,v=!1,m=!1,f=null;if(!s){i.addEventListener("touchstart",g=>g.stopPropagation(),{passive:!0}),i.addEventListener("touchmove",g=>g.stopPropagation(),{passive:!0}),i.addEventListener("touchend",g=>g.stopPropagation(),{passive:!0}),i.addEventListener("touchcancel",g=>g.stopPropagation(),{passive:!0});return}let h=g=>{let b=g.composedPath?g.composedPath():[];for(let x of b){if(x===s)break;if(!(x instanceof HTMLElement))continue;let y=x.tagName;if(y==="INPUT"||y==="SELECT"||y==="TEXTAREA"||y==="A"||x.classList?.contains("close-button")||x.classList?.contains("dimmer-range")||x.classList?.contains("slider-track")||x.getAttribute("role")==="slider")return!0}return!1},_=g=>{let b=g.composedPath?g.composedPath():[];for(let y of b){if(y===s)break;if(y instanceof HTMLElement&&(y.classList?.contains("drag-handle")||y.classList?.contains("popup-header")))return!0}let x=g.touches[0];if(x){let y=s.getBoundingClientRect().top;if(x.clientY-y<=44)return!0}return!1},w=g=>{let b=g.composedPath?g.composedPath():[];for(let y of b){if(y===s)break;if(y instanceof HTMLElement){let P=y.scrollTop;if(typeof P=="number"&&P>1)return!1}}let x=s.querySelector(".popup-body");return!(x&&x.scrollTop>1)},k=g=>{if(g.stopPropagation(),o===null)return;let b=p,x=Math.max(1,Date.now()-u),y=b/x,P=m;o=null,l=null,p=0,v=!1,m=!1,P&&(f!==null&&(clearTimeout(f),f=null),b>80||y>.45?(s.style.transition="transform 180ms cubic-bezier(0.32, 0, 0.67, 0)",s.style.transform="translateY(100%)",i.style.transition="opacity 180ms ease-out",i.style.opacity="0",window.setTimeout(()=>{i.isConnected&&this._closePopupKind(n)},175)):(s.style.transition="transform 240ms cubic-bezier(0.32, 1.15, 0.3, 1)",s.style.transform="translateY(0px)",i.style.transition="opacity 200ms ease-out",i.style.opacity="1",f=window.setTimeout(()=>{s.style.transition="",i.style.transition="",f=null},250)))};i.addEventListener("touchstart",g=>{if(g.stopPropagation(),g.touches.length!==1||!(g.composedPath?g.composedPath():[]).includes(s)||h(g))return;let x=_(g);!x&&!w(g)||(f!==null&&(clearTimeout(f),f=null),o=g.touches[0].clientY,l=g.touches[0].clientX,u=Date.now(),p=0,v=x,m=!1)},{passive:!0}),i.addEventListener("touchmove",g=>{if(g.stopPropagation(),o===null||l===null||g.touches.length!==1)return;let b=g.touches[0].clientY-o,x=g.touches[0].clientX-l;if(!m){if(b<0){o=null;return}let P=v?6:12,T=v?1:1.3;if(b>P&&b>Math.abs(x)*T){if(!v&&!w(g)){o=null;return}m=!0,s.style.animation="none",i.style.animation="none"}else if(Math.abs(x)>16){o=null;return}else return}g.cancelable&&g.preventDefault();let y=Math.max(0,b);p=y,s.style.transition="none",s.style.transform=`translateY(${y}px)`,i.style.transition="none",i.style.opacity=String(Math.max(.15,1-y/420))},{passive:!1}),i.addEventListener("touchend",k,{passive:!0}),i.addEventListener("touchcancel",k,{passive:!0})})}_getActiveModel(){if(!this.config)return null;let e=Q(this.config);if(e.length===0)return null;let i=e.find(n=>n.entity_id===this._activeEntityId)||e[0];return B(this.hass,i)}_syncArtworkPalette(e){let i=this.config?.use_art_colors!==!1,n=this.hass?.themes?.darkMode!==!1,s=i&&e?.artworkUrl?e.artworkUrl:"",o=`${n?"d":"l"}:${s}`;if(o!==this._lastArtKey){if(this._lastArtKey=o,!s){this._artworkPalette=null;return}pe(s,n,l=>{this._lastArtKey===o&&(this._artworkPalette=l)},l=>this.hass&&O(this.hass)?Pe(this.hass,l):Promise.resolve(null))}}_syncActiveDataLoads(e){if(!e||!this.hass)return;let i=this._getLayout();if((i==="hub"&&(this._isDesktop&&this._hubTab==="queue"||!this._isDesktop&&this._mobileTab==="queue")||i==="compact"&&this._compactDrawer==="queue")&&e.isMass&&e.maEntityId&&$(this.hass,"get_queue_items")){let l=`${e.maEntityId}|${e.rawTitle}|${e.maState?.attributes?.media_content_id||""}`;l!==this._lastQueueKey&&(this._lastQueueKey=l,this._loadQueue(e,!1))}if((i==="hub"&&(this._isDesktop&&this._hubTab==="search"||!this._isDesktop&&this._mobileTab==="search")||i==="compact"&&this._compactDrawer==="search")&&e.isMass&&e.maEntityId){let l=`${e.maEntityId}|${this._searchSource}|${this._searchFilter}|${this._searchQuery.trim()}`;l!==this._lastSearchKey&&(this._lastSearchKey=l,this._loadSearch(e))}if((i==="hub"&&(this._isDesktop&&this._hubTab==="browse"||!this._isDesktop&&this._mobileTab==="browse")||i==="compact"&&this._compactDrawer==="browse")&&e.browserEntityId){let l=this._browseHistory[this._browseHistory.length-1],u=`${e.browserEntityId}|${l?.media_content_type||""}|${l?.media_content_id||""}`;u!==this._lastBrowseKey&&(this._lastBrowseKey=u,this._loadBrowse(e,l||null))}}async _loadQueue(e,i){if(!(!this.hass||!e.maEntityId)){this._queueLoading=!0,this._queueError="";try{this._queueItems=await Ie(this.hass,e.maEntityId,e.rawTitle,e.rawArtist,i)}catch(n){this._queueError=n instanceof Error?n.message:"Failed to load queue"}finally{this._queueLoading=!1}}}async _loadSearch(e){if(!(!this.hass||!e.maEntityId)){this._searchLoading=!0;try{let i=this._searchQuery.trim();i?this._searchResults=await Oe(this.hass,e.maEntityId,i,this._searchFilter):this._searchSource==="for-you"?this._recFolders=await ze(this.hass,e.maEntityId):this._searchResults=await qe(this.hass,e.maEntityId,this._searchFilter)}catch{this._searchResults=[]}finally{this._searchLoading=!1}}}async _loadBrowse(e,i){if(!(!this.hass||!e.browserEntityId)){this._browseLoading=!0;try{let n=await Ge(this.hass,e.browserEntityId,i?.media_content_type,i?.media_content_id);this._browseItems=Array.isArray(n?.children)?n.children:[]}catch{this._browseItems=[]}finally{this._browseLoading=!1}}}async _openSettings(e){this._settingsOpen=!0,this.hass&&e.isMass&&e.maEntityId?this._maQueueInfo=await Z(this.hass,e.maEntityId,!0):this._maQueueInfo=null}async _openDiscover(e){if(this._discoverOpen=!0,this._discoverError="",!(!this.hass||!e.maEntityId)){this._discoverLoading=!0;try{if(this._discoverTab==="tracks"){let i=await Ne(this.hass,e.maEntityId,e.rawTitle,e.rawArtist,e.isMaTrackSynced);if(!i){this._similarTracks=[];return}let n=await Qe(this.hass,e.maEntityId,i);this._similarTracks=De(n,{trackUri:i,title:e.rawTitle,artist:e.rawArtist})}else{let i=await Fe(this.hass,e.maEntityId,e.rawArtist);this._similarArtists=i?await Be(this.hass,e.maEntityId,i):[]}}catch(i){this._discoverError=i instanceof Error?i.message:"Could not load similar music"}finally{this._discoverLoading=!1}}}_markInteraction(){this._lastInteractionTs=Date.now()}_showToast(e){this._toastMessage=e,this._toastVisible=!0,this._toastTimer!==null&&clearTimeout(this._toastTimer),this._toastTimer=window.setTimeout(()=>{this._toastVisible=!1},2400)}_openMoreInfo(e,i){i?.stopPropagation(),this.dispatchEvent(new CustomEvent("hass-more-info",{bubbles:!0,composed:!0,detail:{entityId:e}}))}async _togglePlayPause(e,i){if(i?.stopPropagation(),this._markInteraction(),!this.hass)return;let n=(e.supportedFeatures&S.PAUSE)!==0,s=(e.supportedFeatures&S.STOP)!==0;n?await this.hass.callService("media_player","media_play_pause",{entity_id:e.entityId}):e.isPlaying?await this.hass.callService("media_player",s?"media_stop":"media_pause",{entity_id:e.entityId}):await this.hass.callService("media_player","media_play",{entity_id:e.entityId})}async _togglePower(e,i){i?.stopPropagation(),this._markInteraction(),this.hass&&await this.hass.callService("media_player","toggle",{entity_id:e.entityId})}async _toggleFavorite(e,i){if(i?.stopPropagation(),!this.hass)return;let n=this._isCurrentTrackFavorited(e),s=String(e.maState?.attributes?.media_content_id||""),o=n&&e.isMass&&e.maEntityId&&e.isMaTrackSynced&&$(this.hass,"unfavorite_current_item")&&s.startsWith("library://");try{o&&e.maEntityId?(await He(this.hass,e.maEntityId),this._showToast("Removed from favorites")):e.favoriteButtonId&&(await this.hass.callService("button","press",{entity_id:e.favoriteButtonId}),this._showToast("Added to favorites"))}catch(l){this._showToast(l instanceof Error?l.message:"Favorite action failed")}}_isCurrentTrackFavorited(e){let i=this._queueItems.find(n=>n.isPlaying);return typeof i?.favorite=="boolean"?i.favorite:!1}async _togglePeerLink(e,i,n){if(n?.stopPropagation(),this._markInteraction(),!(!this.hass||i.isSelf)){this._busyPeers={...this._busyPeers,[i.entityId]:!0};try{await ne(this.hass,e.groupCoordinatorId,i.entityId,i.isGrouped),this._showToast(i.isGrouped?`Unlinked ${i.name}`:`Linked ${i.name}`)}catch{this._showToast(`Failed to update ${i.name}`)}finally{let s={...this._busyPeers};delete s[i.entityId],this._busyPeers=s}}}async _toggleGroupAll(e,i){if(!this.hass)return;this._markInteraction();let n=i.filter(o=>!o.isSelf).map(o=>o.entityId);if(n.length===0)return;let s=i.every(o=>o.isGrouped);try{s?(await We(this.hass,e.groupCoordinatorId,n),this._mixerOpen=!1,this._showToast(`Unlinked all from ${e.name}`)):(await Ke(this.hass,e.groupCoordinatorId,n),this._showToast(`Linked all ${i.length} speakers`))}catch{this._showToast("Could not update speaker group")}}_commitVolume(e,i,n){this.hass&&(this._markInteraction(),Ye(this.hass,e,i,n))}_stepVolume(e,i,n,s){let o=Math.max(0,Math.min(100,i+n));this.config?.options?.use_volume_up_down_for_step_buttons&&this.hass?this.hass.callService("media_player",n>0?"volume_up":"volume_down",{entity_id:e}):this._commitVolume(e,o,s)}_onSeekClick(e,i){if(!this.hass||e.duration<=0)return;let s=i.currentTarget.getBoundingClientRect();if(s.width<=0)return;let o=Math.max(0,Math.min(1,(i.clientX-s.left)/s.width)),l=Math.round(o*e.duration);this.hass.callService("media_player","media_seek",{entity_id:e.queueEntityId,seek_position:l})}async _handleClearQueue(e){if(!(!this.hass||!e.maEntityId)){if(!this._armedClear){this._armedClear=!0,this._clearArmTimer!==null&&clearTimeout(this._clearArmTimer),this._clearArmTimer=window.setTimeout(()=>{this._armedClear=!1},4e3);return}this._armedClear=!1,this._clearArmTimer!==null&&clearTimeout(this._clearArmTimer);try{await Le(this.hass,e.maEntityId),this._showToast("Queue cleared"),$e(),this._loadQueue(e,!0)}catch{this._showToast("Failed to clear queue")}}}async _startRadio(e,i){if(!this.hass)return;let n=String(e.maState?.attributes?.media_content_id||""),s=i==="track"?e.isMaTrackSynced&&n?n:e.rawTitle:i==="artist"?e.rawArtist:e.rawAlbum;if(s)try{await re(this.hass,e.entityId,e.maEntityId,s,i),this._discoverOpen=!1,this._showToast(`Started ${i} radio: ${s}`)}catch(o){this._showToast(o instanceof Error?o.message:"Radio Mix failed")}}_renderProgressBar(e){if(e.duration<=0)return t``;let i=be(e),n=Math.max(0,Math.min(100,i/e.duration*100)),s=`mp-w-${e.entityId.replace(/[^a-zA-Z0-9]/g,"")}`;return t`
+  `}function ce(i){if(!Number.isFinite(i)||i<0)return"0:00";let r=Math.floor(i),t=Math.floor(r/3600),c=Math.floor(r%3600/60),u=r%60;return t>0?`${t}:${String(c).padStart(2,"0")}:${String(u).padStart(2,"0")}`:`${c}:${String(u).padStart(2,"0")}`}function Ze(i){let{LitElement:r,html:t,css:c}=i;return class extends r{static get properties(){return{hass:{type:Object},config:{type:Object},_activeEntityId:{state:!0},_isDesktop:{state:!0},_hubTab:{state:!0},_mobileTab:{state:!0},_compactDrawer:{state:!0},_mixerOpen:{state:!0},_linkVolumes:{state:!0},_roomSwitcherOpen:{state:!0},_transferOpen:{state:!0},_settingsOpen:{state:!0},_discoverOpen:{state:!0},_discoverTab:{state:!0},_popupOpen:{state:!0},_artworkPalette:{state:!0},_busyPeers:{state:!0},_dragValues:{state:!0},_optStates:{state:!0},_nowTick:{state:!0},_queueItems:{state:!0},_queueLoading:{state:!0},_queueError:{state:!0},_armedClear:{state:!0},_maQueueInfo:{state:!0},_searchQuery:{state:!0},_searchSource:{state:!0},_searchFilter:{state:!0},_enqueueMode:{state:!0},_searchResults:{state:!0},_recFolders:{state:!0},_searchLoading:{state:!0},_browseHistory:{state:!0},_browseItems:{state:!0},_browseLoading:{state:!0},_similarTracks:{state:!0},_similarArtists:{state:!0},_discoverLoading:{state:!0},_discoverError:{state:!0},_toastMessage:{state:!0},_toastVisible:{state:!0}}}static get styles(){return Xe(c)}static getConfigElement(){return document.createElement("passable-media-player-card-editor")}static getStubConfig(e){return{type:"custom:passable-media-player-card",layout:"compact",entity_id:(e?.states?Object.keys(e.states).filter(n=>n.startsWith("media_player.")):[])[0]||"",use_art_colors:!0}}constructor(){super(),this._activeEntityId="",this._isDesktop=!1,this._hubTab="queue",this._mobileTab="now",this._compactDrawer="",this._mixerOpen=!1,this._linkVolumes=!0,this._roomSwitcherOpen=!1,this._transferOpen=!1,this._settingsOpen=!1,this._discoverOpen=!1,this._discoverTab="tracks",this._popupOpen=!1,this._artworkPalette=null,this._busyPeers={},this._dragValues={},this._optStates={},this._nowTick=0,this._queueItems=[],this._queueLoading=!1,this._queueError="",this._armedClear=!1,this._maQueueInfo=null,this._searchQuery="",this._searchSource="favorites",this._searchFilter="all",this._enqueueMode="play",this._searchResults=[],this._recFolders=[],this._searchLoading=!1,this._browseHistory=[],this._browseItems=[],this._browseLoading=!1,this._similarTracks=[],this._similarArtists=[],this._discoverLoading=!1,this._discoverError="",this._toastMessage="",this._toastVisible=!1,this._lastInteractionTs=0,this._lastArtKey="",this._lastQueueKey="",this._lastSearchKey="",this._lastBrowseKey="",this._searchTimer=null,this._toastTimer=null,this._clearArmTimer=null,this._tickTimer=null,this._resizeObserver=null,this._onKeyDown=e=>{e.key==="Escape"&&(this._settingsOpen?(e.stopPropagation(),this._settingsOpen=!1):this._discoverOpen?(e.stopPropagation(),this._discoverOpen=!1):this._transferOpen?(e.stopPropagation(),this._transferOpen=!1):this._roomSwitcherOpen?(e.stopPropagation(),this._roomSwitcherOpen=!1):this._popupOpen&&(e.stopPropagation(),this._popupOpen=!1))}}setConfig(e){if(!e)throw new Error("Invalid Passable Media Player Card configuration.");let a=B(e);if(a.length===0)throw new Error("You need to define an entity_id or media_players list.");this.config={use_art_colors:!0,mode:"card",...e};let n=String(e.options?.default_tab||"queue");n==="search"||n==="browse"||n==="queue"||n==="rooms"?this._hubTab=n:n==="media-browser"?this._hubTab="browse":n==="speaker-grouping"?this._hubTab="rooms":this._hubTab="queue",(!this._activeEntityId||!a.some(s=>s.entity_id===this._activeEntityId))&&(this._activeEntityId=a[0].entity_id)}_getLayout(){return this.config?be(this.config):"compact"}getCardSize(){let e=this._getLayout();return e==="hub"?8:e==="mini"?1:2}getGridOptions(){let e=this._getLayout();return e==="hub"?{columns:12,min_columns:6,rows:"auto",min_rows:4}:e==="mini"?{columns:6,min_columns:3,rows:"auto",min_rows:1}:{columns:12,min_columns:6,rows:"auto",min_rows:2}}connectedCallback(){super.connectedCallback(),window.addEventListener("keydown",this._onKeyDown),this._setupResizeObserver(),this._syncProgressTicker()}disconnectedCallback(){super.disconnectedCallback(),window.removeEventListener("keydown",this._onKeyDown),this._resizeObserver?.disconnect(),this._resizeObserver=null,this._tickTimer!==null&&(clearInterval(this._tickTimer),this._tickTimer=null),this._searchTimer!==null&&clearTimeout(this._searchTimer),this._toastTimer!==null&&clearTimeout(this._toastTimer),this._clearArmTimer!==null&&clearTimeout(this._clearArmTimer)}_setupResizeObserver(){typeof ResizeObserver>"u"||this._resizeObserver||(this._resizeObserver=new ResizeObserver(e=>{let a=e[0]?.contentRect?.width??0;if(a>0){let n=a>760;n!==this._isDesktop&&(this._isDesktop=n)}}),this._resizeObserver.observe(this))}_syncProgressTicker(){let e=this._getActiveModel(),a=!!(e?.isPlaying&&e.duration>0);a&&this._tickTimer===null?this._tickTimer=window.setInterval(()=>{this._nowTick=Date.now()},1e3):!a&&this._tickTimer!==null&&(clearInterval(this._tickTimer),this._tickTimer=null)}updated(e){if(!this.config||!this.hass)return;if(e.has("hass")||e.has("config")){let n=B(this.config);if(n.length>1&&!this.config.disable_player_focus_switching&&!(Date.now()-this._lastInteractionTs<12e4)){let l=we(this.hass,n,this.config,this._activeEntityId);l&&l!==this._activeEntityId&&(this._activeEntityId=l)}if(Object.keys(this._optStates).length>0&&this.hass.states){let s={...this._optStates},l=!1;for(let[o,d]of Object.entries(s))this.hass.states[o]?.state===d&&(delete s[o],l=!0);l&&(this._optStates=s)}}let a=this._getActiveModel();this._syncProgressTicker(),this._syncArtworkPalette(a),this._syncActiveDataLoads(a),this._bindPopupDragListeners()}_closePopupKind(e){e==="roomSwitcher"?this._roomSwitcherOpen=!1:e==="transfer"?this._transferOpen=!1:e==="settings"?this._settingsOpen=!1:e==="discover"?this._discoverOpen=!1:e==="full"&&(this._popupOpen=!1)}_bindPopupDragListeners(){let e=this.shadowRoot?.querySelectorAll(".popup-overlay");!e||e.length===0||e.forEach(a=>{if(a.__mpDragBound)return;a.__mpDragBound=!0;let n=a.dataset.popupKind||"",s=a.querySelector(".popup-content"),l=null,o=null,d=0,p=0,h=!1,f=!1,v=null;if(!s){a.addEventListener("touchstart",g=>g.stopPropagation(),{passive:!0}),a.addEventListener("touchmove",g=>g.stopPropagation(),{passive:!0}),a.addEventListener("touchend",g=>g.stopPropagation(),{passive:!0}),a.addEventListener("touchcancel",g=>g.stopPropagation(),{passive:!0});return}let m=g=>{let _=g.composedPath?g.composedPath():[];for(let k of _){if(k===s)break;if(!(k instanceof HTMLElement))continue;let y=k.tagName;if(y==="INPUT"||y==="SELECT"||y==="TEXTAREA"||y==="A"||k.classList?.contains("close-button")||k.classList?.contains("dimmer-range")||k.classList?.contains("slider-track")||k.getAttribute("role")==="slider")return!0}return!1},w=g=>{let _=g.composedPath?g.composedPath():[];for(let y of _){if(y===s)break;if(y instanceof HTMLElement&&(y.classList?.contains("drag-handle")||y.classList?.contains("popup-header")))return!0}let k=g.touches[0];if(k){let y=s.getBoundingClientRect().top;if(k.clientY-y<=44)return!0}return!1},b=g=>{let _=g.composedPath?g.composedPath():[];for(let y of _){if(y===s)break;if(y instanceof HTMLElement){let P=y.scrollTop;if(typeof P=="number"&&P>1)return!1}}let k=s.querySelector(".popup-body");return!(k&&k.scrollTop>1)},x=g=>{if(g.stopPropagation(),l===null)return;let _=p,k=Math.max(1,Date.now()-d),y=_/k,P=f;l=null,o=null,p=0,h=!1,f=!1,P&&(v!==null&&(clearTimeout(v),v=null),_>80||y>.45?(s.style.transition="transform 180ms cubic-bezier(0.32, 0, 0.67, 0)",s.style.transform="translateY(100%)",a.style.transition="opacity 180ms ease-out",a.style.opacity="0",window.setTimeout(()=>{a.isConnected&&this._closePopupKind(n)},175)):(s.style.transition="transform 240ms cubic-bezier(0.32, 1.15, 0.3, 1)",s.style.transform="translateY(0px)",a.style.transition="opacity 200ms ease-out",a.style.opacity="1",v=window.setTimeout(()=>{s.style.transition="",a.style.transition="",v=null},250)))};a.addEventListener("touchstart",g=>{if(g.stopPropagation(),g.touches.length!==1||!(g.composedPath?g.composedPath():[]).includes(s)||m(g))return;let k=w(g);!k&&!b(g)||(v!==null&&(clearTimeout(v),v=null),l=g.touches[0].clientY,o=g.touches[0].clientX,d=Date.now(),p=0,h=k,f=!1)},{passive:!0}),a.addEventListener("touchmove",g=>{if(g.stopPropagation(),l===null||o===null||g.touches.length!==1)return;let _=g.touches[0].clientY-l,k=g.touches[0].clientX-o;if(!f){if(_<0){l=null;return}let P=h?6:12,E=h?1:1.3;if(_>P&&_>Math.abs(k)*E){if(!h&&!b(g)){l=null;return}f=!0,s.style.animation="none",a.style.animation="none"}else if(Math.abs(k)>16){l=null;return}else return}g.cancelable&&g.preventDefault();let y=Math.max(0,_);p=y,s.style.transition="none",s.style.transform=`translateY(${y}px)`,a.style.transition="none",a.style.opacity=String(Math.max(.15,1-y/420))},{passive:!1}),a.addEventListener("touchend",x,{passive:!0}),a.addEventListener("touchcancel",x,{passive:!0})})}_getActiveModel(){if(!this.config)return null;let e=B(this.config);if(e.length===0)return null;let a=e.find(n=>n.entity_id===this._activeEntityId)||e[0];return D(this.hass,a)}_syncArtworkPalette(e){let a=this.config?.use_art_colors!==!1,n=this.hass?.themes?.darkMode!==!1,s=a&&e?.artworkUrl?e.artworkUrl:"",l=`${n?"d":"l"}:${s}`;if(l!==this._lastArtKey){if(this._lastArtKey=l,!s){this._artworkPalette=null;return}pe(s,n,o=>{this._lastArtKey===l&&(this._artworkPalette=o)},o=>this.hass&&O(this.hass)?Pe(this.hass,o):Promise.resolve(null))}}_syncActiveDataLoads(e){if(!e||!this.hass)return;let a=this._getLayout();if((a==="hub"&&(this._isDesktop&&this._hubTab==="queue"||!this._isDesktop&&this._mobileTab==="queue")||a==="compact"&&this._compactDrawer==="queue")&&e.isMass&&e.maEntityId&&$(this.hass,"get_queue_items")){let o=`${e.maEntityId}|${e.rawTitle}|${e.maState?.attributes?.media_content_id||""}`;o!==this._lastQueueKey&&(this._lastQueueKey=o,this._loadQueue(e,!1))}if((a==="hub"&&(this._isDesktop&&this._hubTab==="search"||!this._isDesktop&&this._mobileTab==="search")||a==="compact"&&this._compactDrawer==="search")&&e.isMass&&e.maEntityId){let o=`${e.maEntityId}|${this._searchSource}|${this._searchFilter}|${this._searchQuery.trim()}`;o!==this._lastSearchKey&&(this._lastSearchKey=o,this._loadSearch(e))}if((a==="hub"&&(this._isDesktop&&this._hubTab==="browse"||!this._isDesktop&&this._mobileTab==="browse")||a==="compact"&&this._compactDrawer==="browse")&&e.browserEntityId){let o=this._browseHistory[this._browseHistory.length-1],d=`${e.browserEntityId}|${o?.media_content_type||""}|${o?.media_content_id||""}`;d!==this._lastBrowseKey&&(this._lastBrowseKey=d,this._loadBrowse(e,o||null))}}async _loadQueue(e,a){if(!(!this.hass||!e.maEntityId)){this._queueLoading=!0,this._queueError="";try{this._queueItems=await Ie(this.hass,e.maEntityId,e.rawTitle,e.rawArtist,a)}catch(n){this._queueError=n instanceof Error?n.message:"Failed to load queue"}finally{this._queueLoading=!1}}}async _loadSearch(e){if(!(!this.hass||!e.maEntityId)){this._searchLoading=!0;try{let a=this._searchQuery.trim();a?this._searchResults=await Oe(this.hass,e.maEntityId,a,this._searchFilter):this._searchSource==="for-you"?this._recFolders=await ze(this.hass,e.maEntityId):this._searchResults=await qe(this.hass,e.maEntityId,this._searchFilter)}catch{this._searchResults=[]}finally{this._searchLoading=!1}}}async _loadBrowse(e,a){if(!(!this.hass||!e.browserEntityId)){this._browseLoading=!0;try{let n=await Ge(this.hass,e.browserEntityId,a?.media_content_type,a?.media_content_id);this._browseItems=Array.isArray(n?.children)?n.children:[]}catch{this._browseItems=[]}finally{this._browseLoading=!1}}}async _openSettings(e){this._settingsOpen=!0,this.hass&&e.isMass&&e.maEntityId?this._maQueueInfo=await ee(this.hass,e.maEntityId,!0):this._maQueueInfo=null}async _openDiscover(e){if(this._discoverOpen=!0,this._discoverError="",!(!this.hass||!e.maEntityId)){this._discoverLoading=!0;try{if(this._discoverTab==="tracks"){let a=await Ne(this.hass,e.maEntityId,e.rawTitle,e.rawArtist,e.isMaTrackSynced);if(!a){this._similarTracks=[];return}let n=await Qe(this.hass,e.maEntityId,a);this._similarTracks=De(n,{trackUri:a,title:e.rawTitle,artist:e.rawArtist})}else{let a=await Fe(this.hass,e.maEntityId,e.rawArtist);this._similarArtists=a?await Be(this.hass,e.maEntityId,a):[]}}catch(a){this._discoverError=a instanceof Error?a.message:"Could not load similar music"}finally{this._discoverLoading=!1}}}_markInteraction(){this._lastInteractionTs=Date.now()}_showToast(e){this._toastMessage=e,this._toastVisible=!0,this._toastTimer!==null&&clearTimeout(this._toastTimer),this._toastTimer=window.setTimeout(()=>{this._toastVisible=!1},2400)}_openMoreInfo(e,a){a?.stopPropagation(),this.dispatchEvent(new CustomEvent("hass-more-info",{bubbles:!0,composed:!0,detail:{entityId:e}}))}async _togglePlayPause(e,a){if(a?.stopPropagation(),this._markInteraction(),!this.hass)return;let n=(e.supportedFeatures&I.PAUSE)!==0,s=(e.supportedFeatures&I.STOP)!==0;n?await this.hass.callService("media_player","media_play_pause",{entity_id:e.entityId}):e.isPlaying?await this.hass.callService("media_player",s?"media_stop":"media_pause",{entity_id:e.entityId}):await this.hass.callService("media_player","media_play",{entity_id:e.entityId})}async _togglePower(e,a){a?.stopPropagation(),this._markInteraction(),this.hass&&await this.hass.callService("media_player","toggle",{entity_id:e.entityId})}async _toggleFavorite(e,a){if(a?.stopPropagation(),!this.hass)return;let n=this._isCurrentTrackFavorited(e),s=String(e.maState?.attributes?.media_content_id||""),l=n&&e.isMass&&e.maEntityId&&e.isMaTrackSynced&&$(this.hass,"unfavorite_current_item")&&s.startsWith("library://");try{l&&e.maEntityId?(await He(this.hass,e.maEntityId),this._showToast("Removed from favorites")):e.favoriteButtonId&&(await this.hass.callService("button","press",{entity_id:e.favoriteButtonId}),this._showToast("Added to favorites"))}catch(o){this._showToast(o instanceof Error?o.message:"Favorite action failed")}}_isCurrentTrackFavorited(e){let a=this._queueItems.find(n=>n.isPlaying);return typeof a?.favorite=="boolean"?a.favorite:!1}async _togglePeerLink(e,a,n){if(n?.stopPropagation(),this._markInteraction(),!(!this.hass||a.isSelf)){this._busyPeers={...this._busyPeers,[a.entityId]:!0};try{await le(this.hass,e.groupCoordinatorId,a.entityId,a.isGrouped),this._showToast(a.isGrouped?`Unlinked ${a.name}`:`Linked ${a.name}`)}catch{this._showToast(`Failed to update ${a.name}`)}finally{let s={...this._busyPeers};delete s[a.entityId],this._busyPeers=s}}}async _toggleGroupAll(e,a){if(!this.hass)return;this._markInteraction();let n=a.filter(l=>!l.isSelf).map(l=>l.entityId);if(n.length===0)return;let s=a.every(l=>l.isGrouped);try{s?(await We(this.hass,e.groupCoordinatorId,n),this._mixerOpen=!1,this._showToast(`Unlinked all from ${e.name}`)):(await Ke(this.hass,e.groupCoordinatorId,n),this._showToast(`Linked all ${a.length} speakers`))}catch{this._showToast("Could not update speaker group")}}_commitVolume(e,a,n){this.hass&&(this._markInteraction(),Ye(this.hass,e,a,n))}_stepVolume(e,a,n,s){let l=Math.max(0,Math.min(100,a+n));this.config?.options?.use_volume_up_down_for_step_buttons&&this.hass?this.hass.callService("media_player",n>0?"volume_up":"volume_down",{entity_id:e}):this._commitVolume(e,l,s)}_onSeekClick(e,a){if(!this.hass||e.duration<=0)return;let s=a.currentTarget.getBoundingClientRect();if(s.width<=0)return;let l=Math.max(0,Math.min(1,(a.clientX-s.left)/s.width)),o=Math.round(l*e.duration);this.hass.callService("media_player","media_seek",{entity_id:e.queueEntityId,seek_position:o})}async _handleClearQueue(e){if(!(!this.hass||!e.maEntityId)){if(!this._armedClear){this._armedClear=!0,this._clearArmTimer!==null&&clearTimeout(this._clearArmTimer),this._clearArmTimer=window.setTimeout(()=>{this._armedClear=!1},4e3);return}this._armedClear=!1,this._clearArmTimer!==null&&clearTimeout(this._clearArmTimer);try{await Le(this.hass,e.maEntityId),this._showToast("Queue cleared"),$e(),this._loadQueue(e,!0)}catch{this._showToast("Failed to clear queue")}}}async _startRadio(e,a){if(!this.hass)return;let n=String(e.maState?.attributes?.media_content_id||""),s=a==="track"?e.isMaTrackSynced&&n?n:e.rawTitle:a==="artist"?e.rawArtist:e.rawAlbum;if(s)try{await oe(this.hass,e.entityId,e.maEntityId,s,a),this._discoverOpen=!1,this._showToast(`Started ${a} radio: ${s}`)}catch(l){this._showToast(l instanceof Error?l.message:"Radio Mix failed")}}_renderProgressBar(e){if(e.duration<=0)return t``;let a=_e(e),n=Math.max(0,Math.min(100,a/e.duration*100)),s=`mp-w-${e.entityId.replace(/[^a-zA-Z0-9]/g,"")}`;return t`
         <div class="mp-progress-wrap">
           <div
             class="progress-hit-area"
@@ -1708,8 +1715,8 @@
             aria-label="Seek Position"
             aria-valuemin="0"
             aria-valuemax="${Math.round(e.duration)}"
-            aria-valuenow="${Math.round(i)}"
-            @click=${o=>this._onSeekClick(e,o)}
+            aria-valuenow="${Math.round(a)}"
+            @click=${l=>this._onSeekClick(e,l)}
           >
             <div class="progress-root">
               <div class="inactive-track" style="width:calc(${100-n}% - 4px);"></div>
@@ -1736,11 +1743,11 @@
             </div>
           </div>
           <div class="progress-times">
-            <span>${oe(i)}</span>
-            <span>${oe(e.duration)}</span>
+            <span>${ce(a)}</span>
+            <span>${ce(e.duration)}</span>
           </div>
         </div>
-      `}_renderVolumeRow(e,i,n,s,o=t``){if(i===null)return t``;let l=`vol:${e}`,u=this._dragValues[l]!==void 0?this._dragValues[l]:i,p=n?0:u,v=!!this.config?.options?.show_volume_step_buttons;return t`
+      `}_renderVolumeRow(e,a,n,s,l=t``){if(a===null)return t``;let o=`vol:${e}`,d=this._dragValues[o]!==void 0?this._dragValues[o]:a,p=n?0:d,h=!!this.config?.options?.show_volume_step_buttons;return t`
         <div class="mp-vol-row">
           <button
             type="button"
@@ -1752,18 +1759,18 @@
             <ha-icon .icon=${n||p===0?"mdi:volume-off":"mdi:volume-high"}></ha-icon>
           </button>
 
-          ${v?t`
+          ${h?t`
                 <button
                   type="button"
                   class="stepper-btn"
                   aria-label="Volume down"
-                  @click=${()=>this._stepVolume(e,u,-5,s)}
+                  @click=${()=>this._stepVolume(e,d,-5,s)}
                 >−</button>
               `:t``}
 
           <div class="slider-track vol-track">
             <div class="slider-fill" style="width:${p}%;"></div>
-            ${v?t``:t`<span class="vol-sign left">−</span><span class="vol-sign right">+</span>`}
+            ${h?t``:t`<span class="vol-sign left">−</span><span class="vol-sign right">+</span>`}
             <input
               type="range"
               min="0"
@@ -1771,24 +1778,24 @@
               .value=${String(p)}
               class="dimmer-range"
               aria-label="Volume"
-              @input=${m=>{this._dragValues={...this._dragValues,[l]:Number(m.target.value)}}}
-              @change=${m=>{let f=Number(m.target.value),h={...this._dragValues};delete h[l],this._dragValues=h,this._commitVolume(e,f,s)}}
+              @input=${f=>{this._dragValues={...this._dragValues,[o]:Number(f.target.value)}}}
+              @change=${f=>{let v=Number(f.target.value),m={...this._dragValues};delete m[o],this._dragValues=m,this._commitVolume(e,v,s)}}
             />
           </div>
 
-          ${v?t`
+          ${h?t`
                 <button
                   type="button"
                   class="stepper-btn"
                   aria-label="Volume up"
-                  @click=${()=>this._stepVolume(e,u,5,s)}
+                  @click=${()=>this._stepVolume(e,d,5,s)}
                 >+</button>
               `:t``}
 
           <span class="slider-val">${p}%</span>
-          ${o}
+          ${l}
         </div>
-      `}_renderQuickLinkStrip(e,i){if(!e.supportsGrouping||i.length<=1)return t``;let n=i.filter(o=>o.isGrouped).length,s=n>=i.length;return t`
+      `}_renderQuickLinkStrip(e,a){if(!e.supportsGrouping||a.length<=1)return t``;let n=a.filter(l=>l.isGrouped).length,s=n>=a.length;return t`
         <div class="quick-link-box">
           <div class="quick-link-head">
             <span class="quick-link-title">
@@ -1798,26 +1805,26 @@
             <button
               type="button"
               class="text-action-btn"
-              @click=${()=>{this._toggleGroupAll(e,i)}}
+              @click=${()=>{this._toggleGroupAll(e,a)}}
             >
               ${s?"Unlink All":"Group All"}
             </button>
           </div>
           <div class="chip-strip">
-            ${i.map(o=>{let l=!!this._busyPeers[o.entityId];return t`
+            ${a.map(l=>{let o=!!this._busyPeers[l.entityId];return t`
                 <button
                   type="button"
-                  class="link-chip ${o.isGrouped?"selected":""} ${l?"busy":""}"
-                  @click=${u=>{this._togglePeerLink(e,o,u)}}
+                  class="link-chip ${l.isGrouped?"selected":""} ${o?"busy":""}"
+                  @click=${d=>{this._togglePeerLink(e,l,d)}}
                 >
                   <ha-ripple></ha-ripple>
-                  <ha-icon .icon=${o.isGrouped?"mdi:check":"mdi:plus"}></ha-icon>
-                  <span>${o.shortName}${o.isGrouped&&!o.isSelf?` \xB7 ${o.volumePct}%`:""}</span>
+                  <ha-icon .icon=${l.isGrouped?"mdi:check":"mdi:plus"}></ha-icon>
+                  <span>${l.shortName}${l.isGrouped&&!l.isSelf?` \xB7 ${l.volumePct}%`:""}</span>
                 </button>
               `})}
           </div>
         </div>
-      `}_renderGroupMixer(e,i){let n=i.filter(s=>s.isGrouped);return!this._mixerOpen||n.length<2?t``:t`
+      `}_renderGroupMixer(e,a){let n=a.filter(s=>s.isGrouped);return!this._mixerOpen||n.length<2?t``:t`
         <div class="mixer-panel">
           <div class="mixer-head">
             <span>Linked Speaker Volumes</span>
@@ -1830,23 +1837,23 @@
               <span>Link: ${this._linkVolumes?"ON":"OFF"}</span>
             </button>
           </div>
-          ${n.map(s=>{let o=`vol:${s.entityId}`,l=this._dragValues[o]!==void 0?this._dragValues[o]:s.volumePct,u=s.muted?0:l;return t`
+          ${n.map(s=>{let l=`vol:${s.entityId}`,o=this._dragValues[l]!==void 0?this._dragValues[l]:s.volumePct,d=s.muted?0:o;return t`
               <div class="slider-row">
                 <span class="slider-label">${s.shortName}</span>
                 <div class="slider-track vol-track">
-                  <div class="slider-fill" style="width:${u}%;"></div>
+                  <div class="slider-fill" style="width:${d}%;"></div>
                   <input
                     type="range"
                     min="0"
                     max="100"
-                    .value=${String(u)}
+                    .value=${String(d)}
                     class="dimmer-range"
                     aria-label="${s.name} volume"
-                    @input=${p=>{this._dragValues={...this._dragValues,[o]:Number(p.target.value)}}}
-                    @change=${p=>{let v=Number(p.target.value),m={...this._dragValues};delete m[o],this._dragValues=m,this._commitVolume(s.entityId,v,!1)}}
+                    @input=${p=>{this._dragValues={...this._dragValues,[l]:Number(p.target.value)}}}
+                    @change=${p=>{let h=Number(p.target.value),f={...this._dragValues};delete f[l],this._dragValues=f,this._commitVolume(s.entityId,h,!1)}}
                   />
                 </div>
-                <span class="slider-val">${u}%</span>
+                <span class="slider-val">${d}%</span>
                 ${s.isSelf?t``:t`
                       <button
                         type="button"
@@ -1860,14 +1867,14 @@
               </div>
             `})}
         </div>
-      `}_renderNowPlayingPane(e,i,n,s){let o=i.filter(h=>h.isGrouped).length,l=o>1?o-1:0,u=this._isCurrentTrackFavorited(e),p=!!e.favoriteButtonId,v=!!(e.isMass&&e.maEntityId),m=e.repeat==="one"?"mdi:repeat-once":e.repeat==="all"?"mdi:repeat":"mdi:repeat-off",f=l>0?t`
+      `}_renderNowPlayingPane(e,a,n,s){let l=a.filter(m=>m.isGrouped).length,o=l>1?l-1:0,d=this._isCurrentTrackFavorited(e),p=!!e.favoriteButtonId,h=!!(e.isMass&&e.maEntityId),f=e.repeat==="one"?"mdi:repeat-once":e.repeat==="all"?"mdi:repeat":"mdi:repeat-off",v=o>0?t`
               <button
                 type="button"
                 class="link-chip ${this._mixerOpen?"selected":""}"
                 @click=${()=>{this._mixerOpen=!this._mixerOpen}}
               >
                 <ha-icon icon="mdi:tune-vertical"></ha-icon>
-                <span>Mix (${o})</span>
+                <span>Mix (${l})</span>
               </button>
             `:t``;return t`
         <div class="now-pane">
@@ -1882,7 +1889,7 @@
                           <ha-ripple></ha-ripple>
                           <ha-icon .icon=${e.icon}></ha-icon>
                           <span class="label">
-                            ${e.name}${l>0?t` <span class="count-accent">+${l}</span>`:t``}
+                            ${e.name}${o>0?t` <span class="count-accent">+${o}</span>`:t``}
                           </span>
                           <ha-icon class="chev" icon="mdi:chevron-down"></ha-icon>
                         </button>
@@ -1890,12 +1897,12 @@
                         <div class="room-focus-pill" @click=${()=>this._openMoreInfo(e.entityId)}>
                           <ha-icon .icon=${e.icon}></ha-icon>
                           <span class="label">
-                            ${e.name}${l>0?t` <span class="count-accent">+${l}</span>`:t``}
+                            ${e.name}${o>0?t` <span class="count-accent">+${o}</span>`:t``}
                           </span>
                         </div>
                       `}
                   <div class="top-actions">
-                    ${v?t`
+                    ${h?t`
                           <button
                             type="button"
                             class="icon-circle-btn muted"
@@ -1907,7 +1914,7 @@
                             <ha-icon icon="mdi:radio-tower"></ha-icon>
                           </button>
                         `:t``}
-                    ${v?t`
+                    ${h?t`
                           <button
                             type="button"
                             class="icon-circle-btn muted"
@@ -1934,7 +1941,7 @@
                       class="icon-circle-btn muted"
                       title="Power"
                       aria-label="Power"
-                      @click=${h=>{this._togglePower(e,h)}}
+                      @click=${m=>{this._togglePower(e,m)}}
                     >
                       <ha-ripple></ha-ripple>
                       <ha-icon icon="mdi:power"></ha-icon>
@@ -1953,19 +1960,19 @@
             ${p?t`
                   <button
                     type="button"
-                    class="icon-circle-btn ${u?"heart-on":"muted"}"
+                    class="icon-circle-btn ${d?"heart-on":"muted"}"
                     aria-label="Favorite"
-                    @click=${h=>{this._toggleFavorite(e,h)}}
+                    @click=${m=>{this._toggleFavorite(e,m)}}
                   >
                     <ha-ripple></ha-ripple>
-                    <ha-icon .icon=${u?"mdi:heart":"mdi:heart-outline"}></ha-icon>
+                    <ha-icon .icon=${d?"mdi:heart":"mdi:heart-outline"}></ha-icon>
                   </button>
                 `:t`<div style="width:36px"></div>`}
             <div class="mp-meta-center">
               <div class="mp-title">${e.title}</div>
               <div class="mp-subtitle">${e.subtitle}</div>
             </div>
-            ${v&&e.rawTitle?t`
+            ${h&&e.rawTitle?t`
                   <button
                     type="button"
                     class="icon-circle-btn muted"
@@ -2005,7 +2012,7 @@
               type="button"
               class="play-hero-btn ${e.isPlaying?"playing":""}"
               aria-label="Play or Pause"
-              @click=${h=>{this._togglePlayPause(e,h)}}
+              @click=${m=>{this._togglePlayPause(e,m)}}
             >
               <ha-ripple></ha-ripple>
               <ha-icon .icon=${e.isPlaying?"mdi:pause":"mdi:play"}></ha-icon>
@@ -2025,20 +2032,20 @@
               type="button"
               class="icon-circle-btn ${e.repeat!=="off"?"accent":"muted"}"
               aria-label="Repeat"
-              @click=${()=>{let h=e.repeat==="off"?"one":e.repeat==="one"?"all":"off";this.hass?.callService("media_player","repeat_set",{entity_id:e.queueEntityId,repeat:h})}}
+              @click=${()=>{let m=e.repeat==="off"?"one":e.repeat==="one"?"all":"off";this.hass?.callService("media_player","repeat_set",{entity_id:e.queueEntityId,repeat:m})}}
             >
               <ha-ripple></ha-ripple>
-              <ha-icon .icon=${m}></ha-icon>
+              <ha-icon .icon=${f}></ha-icon>
             </button>
           </div>
 
           <div style="display:flex;flex-direction:column;gap:10px;">
-            ${this._renderVolumeRow(e.groupCoordinatorId,e.volumePct,e.muted,this._linkVolumes,f)}
-            ${this._renderGroupMixer(e,i)}
-            ${this._renderQuickLinkStrip(e,i)}
+            ${this._renderVolumeRow(e.groupCoordinatorId,e.volumePct,e.muted,this._linkVolumes,v)}
+            ${this._renderGroupMixer(e,a)}
+            ${this._renderQuickLinkStrip(e,a)}
           </div>
         </div>
-      `}_renderQueuePane(e){let i=!!(this.hass&&$(this.hass,"clear_queue_from_here")),n=!!(this.hass&&$(this.hass,"move_queue_item_next"));return t`
+      `}_renderQueuePane(e){let a=!!(this.hass&&$(this.hass,"clear_queue_from_here")),n=!!(this.hass&&$(this.hass,"move_queue_item_next"));return t`
         <div class="pane-root">
           <div class="pane-header">
             <div>
@@ -2054,7 +2061,7 @@
               >
                 <ha-icon icon="mdi:refresh"></ha-icon>
               </button>
-              ${i&&this._queueItems.length>1?t`
+              ${a&&this._queueItems.length>1?t`
                     <button
                       type="button"
                       class="action-pill"
@@ -2089,7 +2096,7 @@
                             <div class="row-meta">
                               <div class="row-title">${s.title}</div>
                               <div class="row-sub">
-                                ${[s.artist,s.duration?oe(s.duration):""].filter(Boolean).join(" \xB7 ")}
+                                ${[s.artist,s.duration?ce(s.duration):""].filter(Boolean).join(" \xB7 ")}
                               </div>
                             </div>
                           </button>
@@ -2121,7 +2128,7 @@
                       `)}
           </div>
         </div>
-      `}_renderSearchPane(e){let i=[{id:"all",label:"All"},{id:"track",label:"Tracks"},{id:"playlist",label:"Playlists"},{id:"album",label:"Albums"},{id:"artist",label:"Artists"},{id:"radio",label:"Radio"}],n=!!(this.hass&&$(this.hass,"get_recommendations"));return t`
+      `}_renderSearchPane(e){let a=[{id:"all",label:"All"},{id:"track",label:"Tracks"},{id:"playlist",label:"Playlists"},{id:"album",label:"Albums"},{id:"artist",label:"Artists"},{id:"radio",label:"Radio"}],n=!!(this.hass&&$(this.hass,"get_recommendations"));return t`
         <div class="pane-root">
           <div class="search-controls">
             <div class="search-row">
@@ -2132,7 +2139,7 @@
                   class="search-input"
                   placeholder="Search Music Assistant..."
                   .value=${this._searchQuery}
-                  @input=${s=>{let o=s.target.value;this._searchTimer!==null&&clearTimeout(this._searchTimer),this._searchTimer=window.setTimeout(()=>{this._searchQuery=o},450)}}
+                  @input=${s=>{let l=s.target.value;this._searchTimer!==null&&clearTimeout(this._searchTimer),this._searchTimer=window.setTimeout(()=>{this._searchQuery=l},450)}}
                 />
                 ${this._searchQuery?t`
                       <button
@@ -2181,7 +2188,7 @@
 
             ${this._searchQuery.trim()||this._searchSource==="favorites"?t`
                   <div class="chip-strip">
-                    ${i.map(s=>t`
+                    ${a.map(s=>t`
                         <button
                           type="button"
                           class="link-chip ${this._searchFilter===s.id?"selected":""}"
@@ -2199,18 +2206,18 @@
                         <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:8px;">
                           <div class="section-label">${s.name}</div>
                           <div class="browse-grid">
-                            ${s.items.slice(0,8).map(o=>t`
+                            ${s.items.slice(0,8).map(l=>t`
                                 <button
                                   type="button"
                                   class="browse-card"
-                                  @click=${async()=>{!this.hass||!e.maEntityId||(await H(this.hass,e.maEntityId,o.uri,o.media_type,this._enqueueMode),this._showToast(`Queued ${o.name}`))}}
+                                  @click=${async()=>{!this.hass||!e.maEntityId||(await H(this.hass,e.maEntityId,l.uri,l.media_type,this._enqueueMode),this._showToast(`Queued ${l.name}`))}}
                                 >
                                   <div class="browse-art">
-                                    ${o.image?t`<img src="${o.image}" alt="" loading="lazy" />`:t`<ha-icon icon="mdi:music"></ha-icon>`}
+                                    ${l.image?t`<img src="${l.image}" alt="" loading="lazy" />`:t`<ha-icon icon="mdi:music"></ha-icon>`}
                                   </div>
                                   <div class="browse-text">
-                                    <div class="row-title">${o.name}</div>
-                                    <div class="row-sub">${o.media_type}</div>
+                                    <div class="row-title">${l.name}</div>
+                                    <div class="row-sub">${l.media_type}</div>
                                   </div>
                                 </button>
                               `)}
@@ -2248,32 +2255,32 @@
             >
               Library
             </button>
-            ${this._browseHistory.map((i,n)=>t`
+            ${this._browseHistory.map((a,n)=>t`
                 <ha-icon icon="mdi:chevron-right" style="--mdc-icon-size:16px;color:var(--mp-on-muted, var(--m3-on-surface-variant));"></ha-icon>
                 <button
                   type="button"
                   class="text-action-btn"
                   @click=${()=>{this._browseHistory=this._browseHistory.slice(0,n+1)}}
                 >
-                  ${i.title}
+                  ${a.title}
                 </button>
               `)}
           </div>
           <div class="pane-scroll thin-scroll">
             ${this._browseLoading?t`<div class="empty-state">Browsing media...</div>`:this._browseItems.length===0?t`<div class="empty-state">No media items found.</div>`:t`
                     <div class="browse-grid">
-                      ${this._browseItems.map(i=>t`
+                      ${this._browseItems.map(a=>t`
                           <button
                             type="button"
                             class="browse-card"
-                            @click=${async()=>{i.can_expand?this._browseHistory=[...this._browseHistory,i]:i.can_play&&this.hass&&e.browserEntityId&&(await this.hass.callService("media_player","play_media",{entity_id:e.browserEntityId,media_content_id:i.media_content_id,media_content_type:i.media_content_type}),this._showToast(`Playing ${i.title}`))}}
+                            @click=${async()=>{a.can_expand?this._browseHistory=[...this._browseHistory,a]:a.can_play&&this.hass&&e.browserEntityId&&(await this.hass.callService("media_player","play_media",{entity_id:e.browserEntityId,media_content_id:a.media_content_id,media_content_type:a.media_content_type}),this._showToast(`Playing ${a.title}`))}}
                           >
                             <div class="browse-art">
-                              ${i.thumbnail?t`<img src="${i.thumbnail}" alt="" loading="lazy" />`:t`<ha-icon .icon=${i.can_expand?"mdi:folder-music":"mdi:music-note"}></ha-icon>`}
+                              ${a.thumbnail?t`<img src="${a.thumbnail}" alt="" loading="lazy" />`:t`<ha-icon .icon=${a.can_expand?"mdi:folder-music":"mdi:music-note"}></ha-icon>`}
                             </div>
                             <div class="browse-text">
-                              <div class="row-title">${i.title}</div>
-                              <div class="row-sub">${i.can_expand?"Folder":i.media_class}</div>
+                              <div class="row-title">${a.title}</div>
+                              <div class="row-sub">${a.can_expand?"Folder":a.media_class}</div>
                             </div>
                           </button>
                         `)}
@@ -2281,7 +2288,7 @@
                   `}
           </div>
         </div>
-      `:t`<div class="empty-state">Media browser is unavailable for this player.</div>`}_renderRoomsPane(e,i,n){return t`
+      `:t`<div class="empty-state">Media browser is unavailable for this player.</div>`}_renderRoomsPane(e,a,n){return t`
         <div class="pane-root">
           <div class="pane-header">
             <div>
@@ -2290,33 +2297,33 @@
             </div>
           </div>
           <div class="pane-scroll thin-scroll">
-            ${n.map(s=>{let o=B(this.hass,s),l=o.entityId===e.entityId,u=i.find(p=>p.entityId===o.groupCoordinatorId);return t`
-                <div class="surface-row ${l?"active":""}">
+            ${n.map(s=>{let l=D(this.hass,s),o=l.entityId===e.entityId,d=a.find(p=>p.entityId===l.groupCoordinatorId);return t`
+                <div class="surface-row ${o?"active":""}">
                   <button
                     type="button"
                     class="media-row-main"
-                    @click=${()=>{this._markInteraction(),this._activeEntityId=o.entityId,this._mixerOpen=!1,this._showToast(`Focused on ${o.name}`)}}
+                    @click=${()=>{this._markInteraction(),this._activeEntityId=l.entityId,this._mixerOpen=!1,this._showToast(`Focused on ${l.name}`)}}
                   >
                     <div class="row-thumb">
-                      ${o.artworkUrl?t`<img src="${o.artworkUrl}" alt="" loading="lazy" />`:t`<ha-icon .icon=${o.icon}></ha-icon>`}
+                      ${l.artworkUrl?t`<img src="${l.artworkUrl}" alt="" loading="lazy" />`:t`<ha-icon .icon=${l.icon}></ha-icon>`}
                     </div>
                     <div class="row-meta">
-                      <div class="row-title">${o.name}</div>
+                      <div class="row-title">${l.name}</div>
                       <div class="row-sub">
-                        ${o.isPlaying?o.title:o.state.charAt(0).toUpperCase()+o.state.slice(1)}
+                        ${l.isPlaying?l.title:l.state.charAt(0).toUpperCase()+l.state.slice(1)}
                       </div>
                     </div>
                   </button>
-                  ${u&&!u.isSelf?t`
+                  ${d&&!d.isSelf?t`
                         <button
                           type="button"
-                          class="link-chip ${u.isGrouped?"selected":""}"
-                          @click=${p=>{this._togglePeerLink(e,u,p)}}
+                          class="link-chip ${d.isGrouped?"selected":""}"
+                          @click=${p=>{this._togglePeerLink(e,d,p)}}
                         >
-                          <ha-icon .icon=${u.isGrouped?"mdi:check":"mdi:plus"}></ha-icon>
-                          <span>${u.isGrouped?"Linked":"Link"}</span>
+                          <ha-icon .icon=${d.isGrouped?"mdi:check":"mdi:plus"}></ha-icon>
+                          <span>${d.isGrouped?"Linked":"Link"}</span>
                         </button>
-                      `:l?t`<span class="mini-pill">Active</span>`:t``}
+                      `:o?t`<span class="mini-pill">Active</span>`:t``}
                 </div>
               `})}
           </div>
@@ -2335,7 +2342,7 @@
               type="button"
               class="icon-circle-btn ${e.isOn?"active":"filled"}"
               aria-label="Toggle TV Power"
-              @click=${i=>{this._togglePower(e,i)}}
+              @click=${a=>{this._togglePower(e,a)}}
             >
               <ha-ripple></ha-ripple>
               <ha-icon icon="mdi:power"></ha-icon>
@@ -2343,20 +2350,20 @@
           </div>
           ${e.isOn&&e.sourceList.length>0?t`
                 <div class="chip-strip">
-                  ${e.sourceList.map(i=>t`
+                  ${e.sourceList.map(a=>t`
                       <button
                         type="button"
-                        class="link-chip ${e.source===i?"selected":""}"
-                        @click=${()=>this.hass?.callService("media_player","select_source",{entity_id:e.entityId,source:i})}
+                        class="link-chip ${e.source===a?"selected":""}"
+                        @click=${()=>this.hass?.callService("media_player","select_source",{entity_id:e.entityId,source:a})}
                       >
-                        ${i}
+                        ${a}
                       </button>
                     `)}
                 </div>
               `:t``}
           ${e.isOn?this._renderVolumeRow(e.entityId,e.volumePct,e.muted,!1):t``}
         </div>
-      `}_renderCompactCard(e,i){if(this.config?.options?.hide_when_off&&!e.isOn)return t``;if(this.config?.options?.hide_when_group_child&&e.isGroupChild)return t``;if(e.isTv)return this._renderCompactTv(e);let n=i.filter(l=>l.isGrouped).length,s=n>1?n-1:0,o=!e.isOn||!!this.config?.options?.always_show_power_button;return t`
+      `}_renderCompactCard(e,a){if(this.config?.options?.hide_when_off&&!e.isOn)return t``;if(this.config?.options?.hide_when_group_child&&e.isGroupChild)return t``;if(e.isTv)return this._renderCompactTv(e);let n=a.filter(o=>o.isGrouped).length,s=n>1?n-1:0,l=!e.isOn||!!this.config?.options?.always_show_power_button;return t`
         <div class="compact-wrap ${e.isOn?"":"off"}">
           <div class="compact-top">
             <button
@@ -2385,12 +2392,12 @@
                   >
                     <ha-icon icon="mdi:tune"></ha-icon>
                   </button>
-                  ${o?t`
+                  ${l?t`
                         <button
                           type="button"
                           class="icon-circle-btn sm muted"
                           aria-label="Power"
-                          @click=${l=>{this._togglePower(e,l)}}
+                          @click=${o=>{this._togglePower(e,o)}}
                         >
                           <ha-icon icon="mdi:power"></ha-icon>
                         </button>
@@ -2412,7 +2419,7 @@
                     type="button"
                     class="compact-play-btn ${e.isPlaying?"playing":""}"
                     aria-label="Play or Pause"
-                    @click=${l=>{this._togglePlayPause(e,l)}}
+                    @click=${o=>{this._togglePlayPause(e,o)}}
                   >
                     <ha-icon .icon=${e.isPlaying?"mdi:pause":"mdi:play"}></ha-icon>
                   </button>
@@ -2427,7 +2434,7 @@
                 </div>
 
                 <div style="display:flex;align-items:center;gap:4px;">
-                  ${i.length>1?t`
+                  ${a.length>1?t`
                         <button
                           type="button"
                           class="link-chip ${this._compactDrawer==="link"||s>0?"selected":""}"
@@ -2464,27 +2471,27 @@
 
           ${e.isOn?this._renderVolumeRow(e.groupCoordinatorId,e.volumePct,e.muted,this._linkVolumes):t``}
 
-          ${this._compactDrawer==="link"&&i.length>1?t`
+          ${this._compactDrawer==="link"&&a.length>1?t`
                 <div class="compact-drawer thin-scroll">
-                  ${this._renderQuickLinkStrip(e,i)}
+                  ${this._renderQuickLinkStrip(e,a)}
                   ${s>0?t`
                         <div style="display:flex;flex-direction:column;gap:8px;padding-top:4px;">
-                          ${i.filter(l=>l.isGrouped).map(l=>{let u=`vol:${l.entityId}`,p=this._dragValues[u]!==void 0?this._dragValues[u]:l.volumePct;return t`
+                          ${a.filter(o=>o.isGrouped).map(o=>{let d=`vol:${o.entityId}`,p=this._dragValues[d]!==void 0?this._dragValues[d]:o.volumePct;return t`
                                 <div class="slider-row">
-                                  <span class="slider-label">${l.shortName}</span>
+                                  <span class="slider-label">${o.shortName}</span>
                                   <div class="slider-track vol-track">
-                                    <div class="slider-fill" style="width:${l.muted?0:p}%;"></div>
+                                    <div class="slider-fill" style="width:${o.muted?0:p}%;"></div>
                                     <input
                                       type="range"
                                       min="0"
                                       max="100"
-                                      .value=${String(l.muted?0:p)}
+                                      .value=${String(o.muted?0:p)}
                                       class="dimmer-range"
-                                      @input=${v=>{this._dragValues={...this._dragValues,[u]:Number(v.target.value)}}}
-                                      @change=${v=>{let m=Number(v.target.value),f={...this._dragValues};delete f[u],this._dragValues=f,this._commitVolume(l.entityId,m,!1)}}
+                                      @input=${h=>{this._dragValues={...this._dragValues,[d]:Number(h.target.value)}}}
+                                      @change=${h=>{let f=Number(h.target.value),v={...this._dragValues};delete v[d],this._dragValues=v,this._commitVolume(o.entityId,f,!1)}}
                                     />
                                   </div>
-                                  <span class="slider-val">${l.muted?0:p}%</span>
+                                  <span class="slider-val">${o.muted?0:p}%</span>
                                 </div>
                               `})}
                         </div>
@@ -2492,7 +2499,7 @@
                 </div>
               `:this._compactDrawer==="queue"?t`<div class="compact-drawer thin-scroll">${this._renderQueuePane(e)}</div>`:this._compactDrawer==="search"?t`<div class="compact-drawer thin-scroll">${this._renderSearchPane(e)}</div>`:this._compactDrawer==="browse"?t`<div class="compact-drawer thin-scroll">${this._renderBrowsePane(e)}</div>`:t``}
         </div>
-      `}_renderMiniCard(e,i){let n=Math.max(0,i.filter(s=>s.isGrouped).length-1);return t`
+      `}_renderMiniCard(e,a){let n=Math.max(0,a.filter(s=>s.isGrouped).length-1);return t`
         <div class="mini-strip">
           <button
             type="button"
@@ -2523,14 +2530,14 @@
             <ha-icon icon="mdi:skip-next"></ha-icon>
           </button>
         </div>
-      `}_renderHubCard(e,i,n){let s=this._isDesktop,o=s?[{id:"queue",icon:"mdi:playlist-music",label:"Queue"},{id:"search",icon:"mdi:magnify",label:"Search"},{id:"browse",icon:"mdi:folder-music",label:"Browse"},{id:"rooms",icon:"mdi:speaker-multiple",label:"Rooms"}]:[{id:"now",icon:"mdi:home",label:"Now"},{id:"search",icon:"mdi:magnify",label:"Search"},{id:"browse",icon:"mdi:folder-music",label:"Browse"},{id:"queue",icon:"mdi:playlist-music",label:"Queue"}],l=s?this._hubTab:this._mobileTab,u=p=>p==="queue"?this._renderQueuePane(e):p==="search"?this._renderSearchPane(e):p==="browse"?this._renderBrowsePane(e):p==="rooms"?this._renderRoomsPane(e,i,n):this._renderNowPlayingPane(e,i,n,!0);return t`
+      `}_renderHubCard(e,a,n){let s=this._isDesktop,l=s?[{id:"queue",icon:"mdi:playlist-music",label:"Queue"},{id:"search",icon:"mdi:magnify",label:"Search"},{id:"browse",icon:"mdi:folder-music",label:"Browse"},{id:"rooms",icon:"mdi:speaker-multiple",label:"Rooms"}]:[{id:"now",icon:"mdi:home",label:"Now"},{id:"search",icon:"mdi:magnify",label:"Search"},{id:"browse",icon:"mdi:folder-music",label:"Browse"},{id:"queue",icon:"mdi:playlist-music",label:"Queue"}],o=s?this._hubTab:this._mobileTab,d=p=>p==="queue"?this._renderQueuePane(e):p==="search"?this._renderSearchPane(e):p==="browse"?this._renderBrowsePane(e):p==="rooms"?this._renderRoomsPane(e,a,n):this._renderNowPlayingPane(e,a,n,!0);return t`
         <div class="hub-shell ${s?"desktop":""}">
           ${s?t`
                 <div class="hub-now-col thin-scroll">
-                  ${this._renderNowPlayingPane(e,i,n,!0)}
+                  ${this._renderNowPlayingPane(e,a,n,!0)}
                 </div>
-                <div class="hub-right-col">${u(this._hubTab)}</div>
-              `:t`<div class="hub-right-col">${u(this._mobileTab)}</div>`}
+                <div class="hub-right-col">${d(this._hubTab)}</div>
+              `:t`<div class="hub-right-col">${d(this._mobileTab)}</div>`}
 
           <div class="hub-footer">
             ${!s&&this._mobileTab!=="now"?t`
@@ -2560,12 +2567,12 @@
                 `:t``}
             <div class="hub-nav-wrap">
               <div class="popup-tabs" role="tablist">
-                ${o.map(p=>t`
+                ${l.map(p=>t`
                     <button
                       type="button"
                       role="tab"
-                      class="popup-tab ${l===p.id?"active-tab":""}"
-                      aria-selected=${l===p.id?"true":"false"}
+                      class="popup-tab ${o===p.id?"active-tab":""}"
+                      aria-selected=${o===p.id?"true":"false"}
                       @click=${()=>{this._markInteraction(),s?this._hubTab=p.id:this._mobileTab=p.id}}
                     >
                       <ha-ripple></ha-ripple>
@@ -2577,8 +2584,8 @@
             </div>
           </div>
         </div>
-      `}_renderSettingsSheet(e){if(!this._settingsOpen||!this.hass)return t``;let{numbers:i,switches:n,selects:s,deviceNames:o}=xe(this.hass,{entityId:e.hardwareEntityId||e.entityId,maEntityId:e.maEntityId,speakerGroupEntityId:e.groupCoordinatorId}),l=[e.name,e.stateObj?.attributes?.friendly_name,...o],u=!!(e.isMass&&e.maEntityId&&this._maQueueInfo),p=!!(this._maQueueInfo&&$(this.hass,"set_autoplay")),v=!!(this._maQueueInfo&&$(this.hass,"set_crossfade"));return t`
-        <div class="popup-overlay scoped" data-popup-kind="settings" @click=${m=>{m.target===m.currentTarget&&(this._settingsOpen=!1)}}>
+      `}_renderSettingsSheet(e,a,n){if(!this._settingsOpen||!this.hass)return t``;let{numbers:s,switches:l,selects:o,deviceNames:d}=xe(this.hass,{entityId:e.hardwareEntityId||e.entityId,maEntityId:e.maEntityId,speakerGroupEntityId:e.groupCoordinatorId}),p=[e.name,e.stateObj?.attributes?.friendly_name,...d],h=!!(e.isMass&&e.maEntityId&&this._maQueueInfo),f=!!(this._maQueueInfo&&$(this.hass,"set_autoplay")),v=!!(this._maQueueInfo&&$(this.hass,"set_crossfade"));return t`
+        <div class="popup-overlay ${a?"scoped":"sub-sheet"}" style="${a?"":n}" data-popup-kind="settings" @click=${m=>{m.target===m.currentTarget&&(this._settingsOpen=!1)}}>
           <div class="popup-content" role="dialog" aria-modal="true">
             <div class="drag-handle"></div>
             <div class="popup-header">
@@ -2592,16 +2599,16 @@
               </div>
             </div>
             <div class="popup-body thin-scroll">
-              ${u&&this._maQueueInfo?t`
+              ${h&&this._maQueueInfo?t`
                     <div class="settings-group">
                       <div style="display:flex;align-items:center;justify-content:space-between;">
                         <span class="section-label">Music Assistant Queue</span>
                         ${this._maQueueInfo.smart_fades_active?t`<span class="mini-pill neutral">Smart Fades</span>`:t``}
                       </div>
-                      ${p?t`
+                      ${f?t`
                             <div
                               class="surface-row clickable ${this._maQueueInfo.autoplay_enabled?"active":""}"
-                              @click=${async()=>{if(!this.hass||!e.maEntityId||!this._maQueueInfo)return;let m=!this._maQueueInfo.autoplay_enabled;this._maQueueInfo={...this._maQueueInfo,autoplay_enabled:m};try{await Ee(this.hass,e.maEntityId,m)}catch{this._showToast("Could not update autoplay"),this._maQueueInfo=await Z(this.hass,e.maEntityId,!0)}}}
+                              @click=${async()=>{if(!this.hass||!e.maEntityId||!this._maQueueInfo)return;let m=!this._maQueueInfo.autoplay_enabled;this._maQueueInfo={...this._maQueueInfo,autoplay_enabled:m};try{await Ee(this.hass,e.maEntityId,m)}catch{this._showToast("Could not update autoplay"),this._maQueueInfo=await ee(this.hass,e.maEntityId,!0)}}}
                             >
                               <div class="row-leading">
                                 <span class="row-icon"><ha-icon icon="mdi:infinity"></ha-icon></span>
@@ -2613,7 +2620,7 @@
                       ${v?t`
                             <div
                               class="surface-row clickable ${this._maQueueInfo.crossfade_enabled?"active":""}"
-                              @click=${async()=>{if(!this.hass||!e.maEntityId||!this._maQueueInfo)return;let m=!this._maQueueInfo.crossfade_enabled;this._maQueueInfo={...this._maQueueInfo,crossfade_enabled:m};try{await Se(this.hass,e.maEntityId,m)}catch{this._showToast("Could not update crossfade"),this._maQueueInfo=await Z(this.hass,e.maEntityId,!0)}}}
+                              @click=${async()=>{if(!this.hass||!e.maEntityId||!this._maQueueInfo)return;let m=!this._maQueueInfo.crossfade_enabled;this._maQueueInfo={...this._maQueueInfo,crossfade_enabled:m};try{await Se(this.hass,e.maEntityId,m)}catch{this._showToast("Could not update crossfade"),this._maQueueInfo=await ee(this.hass,e.maEntityId,!0)}}}
                             >
                               <div class="row-leading">
                                 <span class="row-icon"><ha-icon icon="mdi:waveform"></ha-icon></span>
@@ -2625,71 +2632,71 @@
                     </div>
                   `:t``}
 
-              ${i.length>0?t`
-                    <div class="settings-group">
-                      <span class="section-label">Equalizer &amp; Levels</span>
-                      ${i.map(m=>{let f=Number(m.state)||0,h=this._dragValues[m.entity_id]!==void 0?this._dragValues[m.entity_id]:f,_=Number(m.attributes.min??-10),w=Number(m.attributes.max??10),k=Number(m.attributes.step??1),g=w>_?Math.max(0,Math.min(100,(h-_)/(w-_)*100)):0,b=K(String(m.attributes.friendly_name||m.entity_id),l),x=String(m.attributes.unit_of_measurement||"");return t`
-                          <div class="slider-row">
-                            <span class="slider-label">${b}</span>
-                            <div class="slider-track">
-                              <div class="slider-fill" style="width:${g}%;"></div>
-                              <input
-                                type="range"
-                                min="${_}"
-                                max="${w}"
-                                step="${k}"
-                                .value=${String(h)}
-                                class="dimmer-range"
-                                aria-label="${b}"
-                                @input=${y=>{this._dragValues={...this._dragValues,[m.entity_id]:Number(y.target.value)}}}
-                                @change=${y=>{let P=Number(y.target.value),T={...this._dragValues};delete T[m.entity_id],this._dragValues=T,this.hass?.callService("number","set_value",{entity_id:m.entity_id,value:P})}}
-                              />
-                            </div>
-                            <span class="slider-val">${h>0&&!x?`+${h}`:h}${x}</span>
-                          </div>
-                        `})}
-                    </div>
-                  `:t``}
-
-              ${n.length>0?t`
-                    <div class="settings-group">
-                      <span class="section-label">Audio Features</span>
-                      ${n.map(m=>{let h=(this._optStates[m.entity_id]??m.state)==="on",_=K(String(m.attributes.friendly_name||m.entity_id),l);return t`
-                          <div
-                            class="surface-row clickable ${h?"active":""}"
-                            @click=${()=>{this._optStates={...this._optStates,[m.entity_id]:h?"off":"on"},this.hass?.callService("switch","toggle",{entity_id:m.entity_id})}}
-                          >
-                            <span class="row-title">${_}</span>
-                            <button type="button" class="m3-switch ${h?"on":""}" role="switch" aria-checked=${h?"true":"false"}></button>
-                          </div>
-                        `})}
-                    </div>
-                  `:t``}
-
               ${s.length>0?t`
                     <div class="settings-group">
+                      <span class="section-label">Equalizer &amp; Levels</span>
+                      ${s.map(m=>{let w=Number(m.state)||0,b=this._dragValues[m.entity_id]!==void 0?this._dragValues[m.entity_id]:w,x=Number(m.attributes.min??-10),g=Number(m.attributes.max??10),_=Number(m.attributes.step??1),k=g>x?Math.max(0,Math.min(100,(b-x)/(g-x)*100)):0,y=Y(String(m.attributes.friendly_name||m.entity_id),p),P=String(m.attributes.unit_of_measurement||"");return t`
+                          <div class="slider-row">
+                            <span class="slider-label">${y}</span>
+                            <div class="slider-track">
+                              <div class="slider-fill" style="width:${k}%;"></div>
+                              <input
+                                type="range"
+                                min="${x}"
+                                max="${g}"
+                                step="${_}"
+                                .value=${String(b)}
+                                class="dimmer-range"
+                                aria-label="${y}"
+                                @input=${E=>{this._dragValues={...this._dragValues,[m.entity_id]:Number(E.target.value)}}}
+                                @change=${E=>{let U=Number(E.target.value),q={...this._dragValues};delete q[m.entity_id],this._dragValues=q,this.hass?.callService("number","set_value",{entity_id:m.entity_id,value:U})}}
+                              />
+                            </div>
+                            <span class="slider-val">${b>0&&!P?`+${b}`:b}${P}</span>
+                          </div>
+                        `})}
+                    </div>
+                  `:t``}
+
+              ${l.length>0?t`
+                    <div class="settings-group">
+                      <span class="section-label">Audio Features</span>
+                      ${l.map(m=>{let b=(this._optStates[m.entity_id]??m.state)==="on",x=Y(String(m.attributes.friendly_name||m.entity_id),p);return t`
+                          <div
+                            class="surface-row clickable ${b?"active":""}"
+                            @click=${()=>{this._optStates={...this._optStates,[m.entity_id]:b?"off":"on"},this.hass?.callService("switch","toggle",{entity_id:m.entity_id})}}
+                          >
+                            <span class="row-title">${x}</span>
+                            <button type="button" class="m3-switch ${b?"on":""}" role="switch" aria-checked=${b?"true":"false"}></button>
+                          </div>
+                        `})}
+                    </div>
+                  `:t``}
+
+              ${o.length>0?t`
+                    <div class="settings-group">
                       <span class="section-label">Audio Modes</span>
-                      ${s.map(m=>{let f=K(String(m.attributes.friendly_name||m.entity_id),l),h=Array.isArray(m.attributes.options)?m.attributes.options:[];return t`
+                      ${o.map(m=>{let w=Y(String(m.attributes.friendly_name||m.entity_id),p),b=Array.isArray(m.attributes.options)?m.attributes.options:[];return t`
                           <div class="surface-row">
-                            <span class="row-title">${f}</span>
+                            <span class="row-title">${w}</span>
                             <select
                               class="m3-select"
                               .value=${m.state}
-                              @change=${_=>{this.hass?.callService("select","select_option",{entity_id:m.entity_id,option:_.target.value})}}
+                              @change=${x=>{this.hass?.callService("select","select_option",{entity_id:m.entity_id,option:x.target.value})}}
                             >
-                              ${h.map(_=>t`<option value="${_}" ?selected=${_===m.state}>${_}</option>`)}
+                              ${b.map(x=>t`<option value="${x}" ?selected=${x===m.state}>${x}</option>`)}
                             </select>
                           </div>
                         `})}
                     </div>
                   `:t``}
 
-              ${!u&&i.length===0&&n.length===0&&s.length===0?t`<div class="empty-state">No adjustable settings found for ${e.name}.</div>`:t``}
+              ${!h&&s.length===0&&l.length===0&&o.length===0?t`<div class="empty-state">No adjustable settings found for ${e.name}.</div>`:t``}
             </div>
           </div>
         </div>
-      `}_renderDiscoverSheet(e){return this._discoverOpen?t`
-        <div class="popup-overlay scoped" data-popup-kind="discover" @click=${i=>{i.target===i.currentTarget&&(this._discoverOpen=!1)}}>
+      `}_renderDiscoverSheet(e,a,n){return this._discoverOpen?t`
+        <div class="popup-overlay ${a?"scoped":"sub-sheet"}" style="${a?"":n}" data-popup-kind="discover" @click=${s=>{s.target===s.currentTarget&&(this._discoverOpen=!1)}}>
           <div class="popup-content" role="dialog" aria-modal="true">
             <div class="drag-handle"></div>
             <div class="popup-header">
@@ -2734,25 +2741,25 @@
                                 <button
                                   type="button"
                                   class="text-action-btn"
-                                  @click=${async()=>{if(!this.hass||!e.maEntityId)return;let i=this._similarTracks.map(s=>s.media_content_id),n=await je(this.hass,e.maEntityId,i,"add");this._discoverOpen=!1,this._showToast(`Queued ${n.queued} similar tracks`)}}
+                                  @click=${async()=>{if(!this.hass||!e.maEntityId)return;let s=this._similarTracks.map(o=>o.media_content_id),l=await je(this.hass,e.maEntityId,s,"add");this._discoverOpen=!1,this._showToast(`Queued ${l.queued} similar tracks`)}}
                                 >
                                   Queue All (${this._similarTracks.length})
                                 </button>
                               </div>
                             `:t``}
-                        ${this._similarTracks.map(i=>t`
+                        ${this._similarTracks.map(s=>t`
                             <div class="media-list-row">
                               <button
                                 type="button"
                                 class="media-row-main"
-                                @click=${async()=>{!this.hass||!e.maEntityId||(await H(this.hass,e.maEntityId,i.media_content_id,"track","next"),this._showToast(`Queued next: ${i.media_title}`))}}
+                                @click=${async()=>{!this.hass||!e.maEntityId||(await H(this.hass,e.maEntityId,s.media_content_id,"track","next"),this._showToast(`Queued next: ${s.media_title}`))}}
                               >
                                 <div class="row-thumb">
-                                  ${i.local_image_encoded||i.media_image?t`<img src="${i.local_image_encoded||i.media_image}" alt="" loading="lazy" />`:t`<ha-icon icon="mdi:music-note"></ha-icon>`}
+                                  ${s.local_image_encoded||s.media_image?t`<img src="${s.local_image_encoded||s.media_image}" alt="" loading="lazy" />`:t`<ha-icon icon="mdi:music-note"></ha-icon>`}
                                 </div>
                                 <div class="row-meta">
-                                  <div class="row-title">${i.media_title}</div>
-                                  <div class="row-sub">${i.media_artist||""}</div>
+                                  <div class="row-title">${s.media_title}</div>
+                                  <div class="row-sub">${s.media_artist||""}</div>
                                 </div>
                               </button>
                               <ha-icon icon="mdi:plus" style="--mdc-icon-size:18px;color:var(--mp-on-muted, var(--m3-on-surface-variant));"></ha-icon>
@@ -2760,17 +2767,17 @@
                           `)}
                       `:t`
                         <div class="browse-grid">
-                          ${this._similarArtists.map(i=>t`
+                          ${this._similarArtists.map(s=>t`
                               <button
                                 type="button"
                                 class="browse-card"
-                                @click=${async()=>{!this.hass||!e.maEntityId||(await re(this.hass,e.entityId,e.maEntityId,i.uri,"artist"),this._discoverOpen=!1,this._showToast(`Started ${i.name} Radio`))}}
+                                @click=${async()=>{!this.hass||!e.maEntityId||(await oe(this.hass,e.entityId,e.maEntityId,s.uri,"artist"),this._discoverOpen=!1,this._showToast(`Started ${s.name} Radio`))}}
                               >
                                 <div class="browse-art">
-                                  ${i.image?t`<img src="${i.image}" alt="" loading="lazy" />`:t`<ha-icon icon="mdi:account-music"></ha-icon>`}
+                                  ${s.image?t`<img src="${s.image}" alt="" loading="lazy" />`:t`<ha-icon icon="mdi:account-music"></ha-icon>`}
                                 </div>
                                 <div class="browse-text">
-                                  <div class="row-title">${i.name}</div>
+                                  <div class="row-title">${s.name}</div>
                                   <div class="row-sub">Start radio</div>
                                 </div>
                               </button>
@@ -2780,8 +2787,8 @@
             </div>
           </div>
         </div>
-      `:t``}_renderRoomSwitcherSheet(e,i){if(!this._roomSwitcherOpen)return t``;let n=i.map(o=>B(this.hass,o)),s=n.filter(o=>o.isPlaying).length;return t`
-        <div class="popup-overlay scoped" data-popup-kind="roomSwitcher" @click=${o=>{o.target===o.currentTarget&&(this._roomSwitcherOpen=!1)}}>
+      `:t``}_renderRoomSwitcherSheet(e,a,n,s){if(!this._roomSwitcherOpen)return t``;let l=a.map(d=>D(this.hass,d)),o=l.filter(d=>d.isPlaying).length;return t`
+        <div class="popup-overlay ${n?"scoped":"sub-sheet"}" style="${n?"":s}" data-popup-kind="roomSwitcher" @click=${d=>{d.target===d.currentTarget&&(this._roomSwitcherOpen=!1)}}>
           <div class="popup-content" role="dialog" aria-modal="true">
             <div class="drag-handle"></div>
             <div class="popup-header">
@@ -2791,39 +2798,39 @@
               <div class="popup-badge-icon"><ha-icon icon="mdi:speaker-multiple"></ha-icon></div>
               <div class="popup-title-stack">
                 <h3>Switch Active Room</h3>
-                <div class="popup-header-sub">${s>0?`${s} playing \xB7 `:""}${i.length} rooms</div>
+                <div class="popup-header-sub">${o>0?`${o} playing \xB7 `:""}${a.length} rooms</div>
               </div>
             </div>
             <div class="popup-body thin-scroll">
-              ${n.map(o=>{let l=o.entityId===e.entityId,u=o.isPlaying?"Playing":o.isPaused?"Paused":o.state.charAt(0).toUpperCase()+o.state.slice(1),p=(o.isPlaying||o.isPaused)&&o.rawTitle?[o.rawTitle,o.rawArtist].filter(Boolean).join(" \xB7 "):u;return t`
+              ${l.map(d=>{let p=d.entityId===e.entityId,h=d.isPlaying?"Playing":d.isPaused?"Paused":d.state.charAt(0).toUpperCase()+d.state.slice(1),f=(d.isPlaying||d.isPaused)&&d.rawTitle?[d.rawTitle,d.rawArtist].filter(Boolean).join(" \xB7 "):h;return t`
                   <div
-                    class="surface-row clickable ${l?"active":""}"
-                    @click=${()=>{this._markInteraction(),this._activeEntityId=o.entityId,this._mixerOpen=!1,this._roomSwitcherOpen=!1}}
+                    class="surface-row clickable ${p?"active":""}"
+                    @click=${()=>{this._markInteraction(),this._activeEntityId=d.entityId,this._mixerOpen=!1,this._roomSwitcherOpen=!1}}
                   >
                     <div class="row-leading">
                       <div class="row-thumb">
-                        ${o.artworkUrl?t`<img src="${o.artworkUrl}" alt="" />`:t`<ha-icon .icon=${o.icon}></ha-icon>`}
+                        ${d.artworkUrl?t`<img src="${d.artworkUrl}" alt="" />`:t`<ha-icon .icon=${d.icon}></ha-icon>`}
                       </div>
                       <div class="row-meta">
                         <div class="room-title-row">
-                          <div class="row-title">${o.name}</div>
-                          ${l?t`<span class="mini-pill">Active</span>`:t``}
+                          <div class="row-title">${d.name}</div>
+                          ${p?t`<span class="mini-pill">Active</span>`:t``}
                         </div>
-                        <div class="row-sub">${p}</div>
+                        <div class="row-sub">${f}</div>
                       </div>
                     </div>
                     <div class="room-row-actions">
-                      <span class="mini-pill ${o.isPlaying?"playing":"neutral"}">${u}</span>
+                      <span class="mini-pill ${d.isPlaying?"playing":"neutral"}">${h}</span>
                       <button
                         type="button"
-                        class="icon-circle-btn sm ${o.isPlaying?"active":"filled"}"
-                        aria-label="${o.isPlaying?"Pause":"Play"} ${o.name}"
-                        title="${o.isPlaying?"Pause":"Play"}"
-                        ?disabled=${o.state==="unavailable"}
-                        @click=${v=>{this._togglePlayPause(o,v)}}
+                        class="icon-circle-btn sm ${d.isPlaying?"active":"filled"}"
+                        aria-label="${d.isPlaying?"Pause":"Play"} ${d.name}"
+                        title="${d.isPlaying?"Pause":"Play"}"
+                        ?disabled=${d.state==="unavailable"}
+                        @click=${v=>{this._togglePlayPause(d,v)}}
                       >
                         <ha-ripple></ha-ripple>
-                        <ha-icon .icon=${o.isPlaying?"mdi:pause":"mdi:play"}></ha-icon>
+                        <ha-icon .icon=${d.isPlaying?"mdi:pause":"mdi:play"}></ha-icon>
                       </button>
                     </div>
                   </div>
@@ -2831,8 +2838,8 @@
             </div>
           </div>
         </div>
-      `}_renderTransferSheet(e){if(!this._transferOpen||!this.hass||!e.maEntityId)return t``;let i=Ve(this.hass,e.maEntityId);return t`
-        <div class="popup-overlay scoped" data-popup-kind="transfer" @click=${n=>{n.target===n.currentTarget&&(this._transferOpen=!1)}}>
+      `}_renderTransferSheet(e,a,n){if(!this._transferOpen||!this.hass||!e.maEntityId)return t``;let s=Ve(this.hass,e.maEntityId);return t`
+        <div class="popup-overlay ${a?"scoped":"sub-sheet"}" style="${a?"":n}" data-popup-kind="transfer" @click=${l=>{l.target===l.currentTarget&&(this._transferOpen=!1)}}>
           <div class="popup-content" role="dialog" aria-modal="true">
             <div class="drag-handle"></div>
             <div class="popup-header">
@@ -2846,14 +2853,14 @@
               </div>
             </div>
             <div class="popup-body thin-scroll">
-              ${i.length===0?t`<div class="empty-state">No other Music Assistant players available.</div>`:i.map(n=>t`
+              ${s.length===0?t`<div class="empty-state">No other Music Assistant players available.</div>`:s.map(l=>t`
                       <div
                         class="surface-row clickable"
-                        @click=${async()=>{!this.hass||!e.maEntityId||(await Ue(this.hass,e.maEntityId,n.entityId),this._transferOpen=!1,this._showToast(`Transferred queue to ${n.name}`))}}
+                        @click=${async()=>{!this.hass||!e.maEntityId||(await Ue(this.hass,e.maEntityId,l.entityId),this._transferOpen=!1,this._showToast(`Transferred queue to ${l.name}`))}}
                       >
                         <div class="row-leading">
                           <span class="row-icon"><ha-icon icon="mdi:speaker"></ha-icon></span>
-                          <span class="row-title">${n.name}</span>
+                          <span class="row-title">${l.name}</span>
                         </div>
                         <ha-icon icon="mdi:chevron-right"></ha-icon>
                       </div>
@@ -2861,12 +2868,12 @@
             </div>
           </div>
         </div>
-      `}_renderFullPopup(e,i,n){if(!this._popupOpen)return t``;let s=te(this._artworkPalette);return t`
+      `}_renderFullPopup(e,a,n){if(!this._popupOpen)return t``;let s=ae(this._artworkPalette);return t`
         <div
           class="popup-overlay"
           data-popup-kind="full"
           style="${s}"
-          @click=${o=>{o.target===o.currentTarget&&(this._popupOpen=!1)}}
+          @click=${l=>{l.target===l.currentTarget&&(this._popupOpen=!1)}}
         >
           <div class="popup-content" role="dialog" aria-modal="true">
             <div class="drag-handle"></div>
@@ -2885,23 +2892,26 @@
               </div>
             </div>
             <div class="popup-body thin-scroll">
-              ${this._renderNowPlayingPane(e,i,n,!1)}
+              ${this._renderNowPlayingPane(e,a,n,!1)}
             </div>
           </div>
         </div>
-      `}render(){if(!this.config||!this.hass)return t``;let e=Q(this.config),i=this._getActiveModel();if(!i)return t``;let n=ye(this.hass,i,this.config,e),s=this._getLayout(),o=this.config.mode||"card",l=this.config.use_art_colors!==!1?te(this._artworkPalette):"",u=s==="hub"&&this.config.height?`height:${typeof this.config.height=="number"?`${this.config.height}px`:this.config.height};`:s==="hub"&&o==="card"?"height:700px;":"",p=["mp-card",`layout-${s}`,`mode-${o}`,this.config.use_art_colors!==!1&&this._artworkPalette?"has-art-palette":"",this.config.options?.transparent_background_on_home?"transparent-home":""].filter(Boolean).join(" ");return t`
-        <ha-card class="${p}" style="${l}${l?";":""}${u}">
-          ${s==="hub"?this._renderHubCard(i,n,e):s==="mini"?this._renderMiniCard(i,n):this._renderCompactCard(i,n)}
-          ${this._renderRoomSwitcherSheet(i,e)}
-          ${this._renderTransferSheet(i)}
-          ${this._renderSettingsSheet(i)}
-          ${this._renderDiscoverSheet(i)}
+      `}render(){if(!this.config||!this.hass)return t``;let e=B(this.config),a=this._getActiveModel();if(!a)return t``;let n=ye(this.hass,a,this.config,e),s=this._getLayout(),l=this.config.mode||"card",o=this.config.use_art_colors!==!1?ae(this._artworkPalette):"",d=s==="hub"&&this.config.height?`height:${typeof this.config.height=="number"?`${this.config.height}px`:this.config.height};`:s==="hub"&&l==="card"?"height:700px;":"",p=["mp-card",`layout-${s}`,`mode-${l}`,this.config.use_art_colors!==!1&&this._artworkPalette?"has-art-palette":"",this.config.options?.transparent_background_on_home?"transparent-home":""].filter(Boolean).join(" "),h=s==="hub"&&!this._popupOpen,f=t`
+        ${this._renderRoomSwitcherSheet(a,e,h,o)}
+        ${this._renderTransferSheet(a,h,o)}
+        ${this._renderSettingsSheet(a,h,o)}
+        ${this._renderDiscoverSheet(a,h,o)}
+      `;return t`
+        <ha-card class="${p}" style="${o}${o?";":""}${d}">
+          ${s==="hub"?this._renderHubCard(a,n,e):s==="mini"?this._renderMiniCard(a,n):this._renderCompactCard(a,n)}
+          ${h?f:t``}
         </ha-card>
-        ${this._renderFullPopup(i,n,e)}
+        ${this._renderFullPopup(a,n,e)}
+        ${h?t``:f}
         <div class="toast ${this._toastVisible?"show":""}" role="status" aria-live="polite">
           ${this._toastMessage}
         </div>
-      `}}}function Je(a){let{LitElement:r,html:t,css:c}=a;return class extends r{static get properties(){return{hass:{type:Object},config:{type:Object}}}constructor(){super(),this.config={}}setConfig(e){this.config={...e}}_emit(e){this.config=e,this.dispatchEvent(new CustomEvent("config-changed",{detail:{config:e},bubbles:!0,composed:!0}))}_updateField(e,i){let n={...this.config};i===""||i===void 0||i===null?delete n[e]:n[e]=i,this._emit(n)}_updateOption(e,i){let n={...this.config.options||{}};i===""||i===void 0||i===null?delete n[e]:n[e]=i,this._updateField("options",n)}_getRoomsList(){return(Array.isArray(this.config.media_players)?this.config.media_players:[]).map(i=>typeof i=="string"?{entity_id:i,can_be_grouped:!0}:{...i})}_setRoomsList(e){this._updateField("media_players",e)}render(){if(!this.hass||!this.config)return t``;let e=this.config,i=e.options||{},n=this._getRoomsList();return t`
+      `}}}function Je(i){let{LitElement:r,html:t,css:c}=i;return class extends r{static get properties(){return{hass:{type:Object},config:{type:Object}}}constructor(){super(),this.config={}}setConfig(e){this.config={...e}}_emit(e){this.config=e,this.dispatchEvent(new CustomEvent("config-changed",{detail:{config:e},bubbles:!0,composed:!0}))}_updateField(e,a){let n={...this.config};a===""||a===void 0||a===null?delete n[e]:n[e]=a,this._emit(n)}_updateOption(e,a){let n={...this.config.options||{}};a===""||a===void 0||a===null?delete n[e]:n[e]=a,this._updateField("options",n)}_getRoomsList(){return(Array.isArray(this.config.media_players)?this.config.media_players:[]).map(a=>typeof a=="string"?{entity_id:a,can_be_grouped:!0}:{...a})}_setRoomsList(e){this._updateField("media_players",e)}render(){if(!this.hass||!this.config)return t``;let e=this.config,a=e.options||{},n=this._getRoomsList();return t`
         <div class="editor-container">
           <details class="section-card" open>
             <summary class="section-header">Layout &amp; Player</summary>
@@ -2984,7 +2994,7 @@
               <div class="toggle-row">
                 <span>Show Volume Step Buttons (− / +)</span>
                 <ha-switch
-                  .checked=${i.show_volume_step_buttons===!0}
+                  .checked=${a.show_volume_step_buttons===!0}
                   @change=${s=>this._updateOption("show_volume_step_buttons",s.target.checked)}
                 ></ha-switch>
               </div>
@@ -2992,7 +3002,7 @@
               <div class="toggle-row">
                 <span>Always Show Power Button</span>
                 <ha-switch
-                  .checked=${i.always_show_power_button===!0}
+                  .checked=${a.always_show_power_button===!0}
                   @change=${s=>this._updateOption("always_show_power_button",s.target.checked)}
                 ></ha-switch>
               </div>
@@ -3006,7 +3016,7 @@
                 <label class="field-label">Active Player Detection</label>
                 <select
                   class="input-select"
-                  .value=${i.player_is_active_when||"playing"}
+                  .value=${a.player_is_active_when||"playing"}
                   @change=${s=>this._updateOption("player_is_active_when",s.target.value)}
                 >
                   <option value="playing">Playing Only</option>
@@ -3025,7 +3035,7 @@
               <div class="toggle-row">
                 <span>Hide When Off (Compact)</span>
                 <ha-switch
-                  .checked=${i.hide_when_off===!0}
+                  .checked=${a.hide_when_off===!0}
                   @change=${s=>this._updateOption("hide_when_off",s.target.checked)}
                 ></ha-switch>
               </div>
@@ -3033,7 +3043,7 @@
               <div class="toggle-row">
                 <span>Hide When Group Child (Compact)</span>
                 <ha-switch
-                  .checked=${i.hide_when_group_child===!0}
+                  .checked=${a.hide_when_group_child===!0}
                   @change=${s=>this._updateOption("hide_when_group_child",s.target.checked)}
                 ></ha-switch>
               </div>
@@ -3051,7 +3061,7 @@
           <details class="section-card">
             <summary class="section-header">Multi-Room Speakers (${n.length})</summary>
             <div class="section-content">
-              ${n.map((s,o)=>t`
+              ${n.map((s,l)=>t`
                   <div class="room-item">
                     <div class="grid-2">
                       <div class="field-col">
@@ -3060,7 +3070,7 @@
                           class="input-text"
                           type="text"
                           .value=${s.entity_id||""}
-                          @change=${l=>{let u=[...n];u[o]={...s,entity_id:l.target.value},this._setRoomsList(u)}}
+                          @change=${o=>{let d=[...n];d[l]={...s,entity_id:o.target.value},this._setRoomsList(d)}}
                         />
                       </div>
                       <div class="field-col">
@@ -3070,7 +3080,7 @@
                           type="text"
                           .value=${s.name||""}
                           placeholder="Auto"
-                          @change=${l=>{let u=[...n];u[o]={...s,name:l.target.value},this._setRoomsList(u)}}
+                          @change=${o=>{let d=[...n];d[l]={...s,name:o.target.value},this._setRoomsList(d)}}
                         />
                       </div>
                     </div>
@@ -3079,12 +3089,12 @@
                       <div style="display:flex;align-items:center;gap:8px;">
                         <ha-switch
                           .checked=${s.can_be_grouped!==!1}
-                          @change=${l=>{let u=[...n];u[o]={...s,can_be_grouped:l.target.checked},this._setRoomsList(u)}}
+                          @change=${o=>{let d=[...n];d[l]={...s,can_be_grouped:o.target.checked},this._setRoomsList(d)}}
                         ></ha-switch>
                         <button
                           type="button"
                           class="remove-btn"
-                          @click=${()=>{let l=n.filter((u,p)=>p!==o);this._setRoomsList(l)}}
+                          @click=${()=>{let o=n.filter((d,p)=>p!==l);this._setRoomsList(o)}}
                         >
                           Remove
                         </button>
@@ -3098,7 +3108,7 @@
                 .selector=${{entity:{domain:"media_player"}}}
                 .value=${""}
                 .label=${"Add Room Speaker"}
-                @value-changed=${s=>{let o=s.detail?.value;o&&(n.some(l=>l.entity_id===o)||this._setRoomsList([...n,{entity_id:o,can_be_grouped:!0}]))}}
+                @value-changed=${s=>{let l=s.detail?.value;l&&(n.some(o=>o.entity_id===l)||this._setRoomsList([...n,{entity_id:l,can_be_grouped:!0}]))}}
               ></ha-selector>
             </div>
           </details>
@@ -3208,4 +3218,4 @@
             transition-duration: 0.01ms !important;
           }
         }
-      `}}}function et(){let a=customElements.get("ha-panel-lovelace")||customElements.get("hui-entities-card")||customElements.get("hui-masonry-view")||customElements.get("hc-main");if(!a)return null;let r=Object.getPrototypeOf(a);return!r||!r.prototype?.html||!r.prototype?.css?null:{LitElement:r,html:r.prototype.html,css:r.prototype.css}}function le(a){let r=et();if(r){a(r);return}Promise.race([customElements.whenDefined("ha-panel-lovelace"),customElements.whenDefined("hui-entities-card"),customElements.whenDefined("hui-masonry-view"),customElements.whenDefined("hc-main")]).then(()=>{let t=et();t?a(t):setTimeout(()=>le(a),50)})}var Mt="2.0.5";console.info(`%c PASSABLE-MEDIA-PLAYER-CARD %c v${Mt} IS LOADED `,"color: white; background: #0284c7; font-weight: bold; padding: 2px 6px; border-radius: 4px 0 0 4px;","color: #0284c7; background: #e0f2fe; font-weight: bold; padding: 2px 6px; border-radius: 0 4px 4px 0;");var Et=["passable-media-player-card","passable-multi-media-player-card","passable-massive-media-player-card","passable-chip-media-player-group-card","mediocre-media-player-card","mediocre-multi-media-player-card","mediocre-massive-media-player-card","mediocre-chip-media-player-group-card"],St=["passable-media-player-card-editor","passable-multi-media-player-card-editor","passable-massive-media-player-card-editor"];le(a=>{let r=Ze(a),t=Je(a);for(let c of St)customElements.get(c)||customElements.define(c,class extends t{});for(let c of Et)customElements.get(c)||customElements.define(c,class extends r{})});window.customCards=window.customCards||[];window.customCards.some(a=>a.type==="passable-media-player-card")||window.customCards.push({type:"passable-media-player-card",name:"Passable Media Player Card",preview:!0,description:"Native Lit Material 3 Expressive media player card with Music Assistant, mass_queue, inline Sonos quick-linking, group volume mixer, and device-scoped EQ settings.",documentationURL:"https://github.com/GBear09/passable-media-player-card"});window.customCards.some(a=>a.type==="passable-multi-media-player-card")||window.customCards.push({type:"passable-multi-media-player-card",name:"Passable Multi Media Player Card",preview:!0,description:"Multi-room Hub alias for Passable Media Player Card with inline Sonos speaker linking.",documentationURL:"https://github.com/GBear09/passable-media-player-card"});})();
+      `}}}function et(){let i=customElements.get("ha-panel-lovelace")||customElements.get("hui-entities-card")||customElements.get("hui-masonry-view")||customElements.get("hc-main");if(!i)return null;let r=Object.getPrototypeOf(i);return!r||!r.prototype?.html||!r.prototype?.css?null:{LitElement:r,html:r.prototype.html,css:r.prototype.css}}function de(i){let r=et();if(r){i(r);return}Promise.race([customElements.whenDefined("ha-panel-lovelace"),customElements.whenDefined("hui-entities-card"),customElements.whenDefined("hui-masonry-view"),customElements.whenDefined("hc-main")]).then(()=>{let t=et();t?i(t):setTimeout(()=>de(i),50)})}var Mt="2.0.6";console.info(`%c PASSABLE-MEDIA-PLAYER-CARD %c v${Mt} IS LOADED `,"color: white; background: #0284c7; font-weight: bold; padding: 2px 6px; border-radius: 4px 0 0 4px;","color: #0284c7; background: #e0f2fe; font-weight: bold; padding: 2px 6px; border-radius: 0 4px 4px 0;");var Et=["passable-media-player-card","passable-multi-media-player-card","passable-massive-media-player-card","passable-chip-media-player-group-card","mediocre-media-player-card","mediocre-multi-media-player-card","mediocre-massive-media-player-card","mediocre-chip-media-player-group-card"],St=["passable-media-player-card-editor","passable-multi-media-player-card-editor","passable-massive-media-player-card-editor"];de(i=>{let r=Ze(i),t=Je(i);for(let c of St)customElements.get(c)||customElements.define(c,class extends t{});for(let c of Et)customElements.get(c)||customElements.define(c,class extends r{})});window.customCards=window.customCards||[];window.customCards.some(i=>i.type==="passable-media-player-card")||window.customCards.push({type:"passable-media-player-card",name:"Passable Media Player Card",preview:!0,description:"Native Lit Material 3 Expressive media player card with Music Assistant, mass_queue, inline Sonos quick-linking, group volume mixer, and device-scoped EQ settings.",documentationURL:"https://github.com/GBear09/passable-media-player-card"});window.customCards.some(i=>i.type==="passable-multi-media-player-card")||window.customCards.push({type:"passable-multi-media-player-card",name:"Passable Multi Media Player Card",preview:!0,description:"Multi-room Hub alias for Passable Media Player Card with inline Sonos speaker linking.",documentationURL:"https://github.com/GBear09/passable-media-player-card"});})();

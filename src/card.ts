@@ -2320,7 +2320,7 @@ export function createPassableMediaPlayerCardClass(lit: HaLitBundle): any {
       `;
     }
 
-    _renderSettingsSheet(model: ResolvedPlayerModel): unknown {
+    _renderSettingsSheet(model: ResolvedPlayerModel, scoped: boolean, palStyle: string): unknown {
       if (!this._settingsOpen || !this.hass) return html``;
       const { numbers, switches, selects, deviceNames } = getSpeakerSettingsEntities(this.hass, {
         entityId: model.hardwareEntityId || model.entityId,
@@ -2333,7 +2333,7 @@ export function createPassableMediaPlayerCardClass(lit: HaLitBundle): any {
       const canCrossfade = Boolean(this._maQueueInfo && hasMassQueueService(this.hass, "set_crossfade"));
 
       return html`
-        <div class="popup-overlay scoped" data-popup-kind="settings" @click=${(ev: Event) => { if (ev.target === ev.currentTarget) this._settingsOpen = false; }}>
+        <div class="popup-overlay ${scoped ? "scoped" : "sub-sheet"}" style="${scoped ? "" : palStyle}" data-popup-kind="settings" @click=${(ev: Event) => { if (ev.target === ev.currentTarget) this._settingsOpen = false; }}>
           <div class="popup-content" role="dialog" aria-modal="true">
             <div class="drag-handle"></div>
             <div class="popup-header">
@@ -2523,10 +2523,10 @@ export function createPassableMediaPlayerCardClass(lit: HaLitBundle): any {
       `;
     }
 
-    _renderDiscoverSheet(model: ResolvedPlayerModel): unknown {
+    _renderDiscoverSheet(model: ResolvedPlayerModel, scoped: boolean, palStyle: string): unknown {
       if (!this._discoverOpen) return html``;
       return html`
-        <div class="popup-overlay scoped" data-popup-kind="discover" @click=${(ev: Event) => { if (ev.target === ev.currentTarget) this._discoverOpen = false; }}>
+        <div class="popup-overlay ${scoped ? "scoped" : "sub-sheet"}" style="${scoped ? "" : palStyle}" data-popup-kind="discover" @click=${(ev: Event) => { if (ev.target === ev.currentTarget) this._discoverOpen = false; }}>
           <div class="popup-content" role="dialog" aria-modal="true">
             <div class="drag-handle"></div>
             <div class="popup-header">
@@ -2657,12 +2657,12 @@ export function createPassableMediaPlayerCardClass(lit: HaLitBundle): any {
       `;
     }
 
-    _renderRoomSwitcherSheet(model: ResolvedPlayerModel, allRooms: NormalizedRoomConfig[]): unknown {
+    _renderRoomSwitcherSheet(model: ResolvedPlayerModel, allRooms: NormalizedRoomConfig[], scoped: boolean, palStyle: string): unknown {
       if (!this._roomSwitcherOpen) return html``;
       const roomModels = allRooms.map((entry) => resolvePlayerModel(this.hass, entry));
       const playingCount = roomModels.filter((m) => m.isPlaying).length;
       return html`
-        <div class="popup-overlay scoped" data-popup-kind="roomSwitcher" @click=${(ev: Event) => { if (ev.target === ev.currentTarget) this._roomSwitcherOpen = false; }}>
+        <div class="popup-overlay ${scoped ? "scoped" : "sub-sheet"}" style="${scoped ? "" : palStyle}" data-popup-kind="roomSwitcher" @click=${(ev: Event) => { if (ev.target === ev.currentTarget) this._roomSwitcherOpen = false; }}>
           <div class="popup-content" role="dialog" aria-modal="true">
             <div class="drag-handle"></div>
             <div class="popup-header">
@@ -2734,11 +2734,11 @@ export function createPassableMediaPlayerCardClass(lit: HaLitBundle): any {
       `;
     }
 
-    _renderTransferSheet(model: ResolvedPlayerModel): unknown {
+    _renderTransferSheet(model: ResolvedPlayerModel, scoped: boolean, palStyle: string): unknown {
       if (!this._transferOpen || !this.hass || !model.maEntityId) return html``;
       const targets = getMassTransferTargets(this.hass, model.maEntityId);
       return html`
-        <div class="popup-overlay scoped" data-popup-kind="transfer" @click=${(ev: Event) => { if (ev.target === ev.currentTarget) this._transferOpen = false; }}>
+        <div class="popup-overlay ${scoped ? "scoped" : "sub-sheet"}" style="${scoped ? "" : palStyle}" data-popup-kind="transfer" @click=${(ev: Event) => { if (ev.target === ev.currentTarget) this._transferOpen = false; }}>
           <div class="popup-content" role="dialog" aria-modal="true">
             <div class="drag-handle"></div>
             <div class="popup-header">
@@ -2847,6 +2847,14 @@ export function createPassableMediaPlayerCardClass(lit: HaLitBundle): any {
         .filter(Boolean)
         .join(" ");
 
+      const scopedSheets = layout === "hub" && !this._popupOpen;
+      const subSheets = html`
+        ${this._renderRoomSwitcherSheet(model, allRooms, scopedSheets, palStyle)}
+        ${this._renderTransferSheet(model, scopedSheets, palStyle)}
+        ${this._renderSettingsSheet(model, scopedSheets, palStyle)}
+        ${this._renderDiscoverSheet(model, scopedSheets, palStyle)}
+      `;
+
       return html`
         <ha-card class="${classes}" style="${palStyle}${palStyle ? ";" : ""}${heightCss}">
           ${layout === "hub"
@@ -2854,12 +2862,10 @@ export function createPassableMediaPlayerCardClass(lit: HaLitBundle): any {
             : layout === "mini"
               ? this._renderMiniCard(model, peers)
               : this._renderCompactCard(model, peers)}
-          ${this._renderRoomSwitcherSheet(model, allRooms)}
-          ${this._renderTransferSheet(model)}
-          ${this._renderSettingsSheet(model)}
-          ${this._renderDiscoverSheet(model)}
+          ${scopedSheets ? subSheets : html``}
         </ha-card>
         ${this._renderFullPopup(model, peers, allRooms)}
+        ${scopedSheets ? html`` : subSheets}
         <div class="toast ${this._toastVisible ? "show" : ""}" role="status" aria-live="polite">
           ${this._toastMessage}
         </div>

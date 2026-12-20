@@ -4,7 +4,6 @@ export function buildCardStyles(css: (strings: TemplateStringsArray, ...values: 
       display: block;
       width: 100%;
       box-sizing: border-box;
-      container-type: inline-size;
       font-family: var(--ha-font-family-body, var(--font-family, inherit));
 
       /* Material 3 Expressive Surface Hierarchy (Passable Family Parity) */
@@ -1518,6 +1517,10 @@ export function buildCardStyles(css: (strings: TemplateStringsArray, ...values: 
       animation: ha-popup-backdrop-fade-in var(--m3-effects-default) forwards;
     }
 
+    .popup-overlay.sub-sheet {
+      z-index: 10000;
+    }
+
     .popup-overlay.scoped {
       position: absolute;
       align-items: flex-end;
@@ -1532,6 +1535,7 @@ export function buildCardStyles(css: (strings: TemplateStringsArray, ...values: 
       width: 100%;
       max-width: 520px;
       max-height: 88vh;
+      max-height: min(88dvh, 92%);
       padding: 14px 16px 18px;
       display: flex;
       flex-direction: column;
@@ -1685,6 +1689,9 @@ export function buildCardStyles(css: (strings: TemplateStringsArray, ...values: 
         max-width: 100%;
         border-radius: 28px 28px 0 0;
         animation: ha-popup-sheet-in var(--m3-spatial-default) forwards;
+      }
+      .popup-overlay:not(.scoped) .popup-content {
+        padding-bottom: max(18px, env(safe-area-inset-bottom, 18px));
       }
       .drag-handle {
         display: block;

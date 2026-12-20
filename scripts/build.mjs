@@ -16,7 +16,7 @@ await esbuild.build({
   minify: true,
   legalComments: "none",
   banner: {
-    js: "/** Passable Media Player Card v2.0.5 | Material 3 Expressive Lit Custom Card */",
+    js: "/** Passable Media Player Card v2.0.6 | Material 3 Expressive Lit Custom Card */",
   },
 });
 
