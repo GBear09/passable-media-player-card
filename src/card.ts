@@ -15,6 +15,7 @@ import {
   browseHaMedia,
   clearMassPlaylist,
   clearMassQueueFromHere,
+  downloadAndEncodeMassImage,
   fetchMassFavorites,
   fetchMassQueueItems,
   fetchMassRecommendations,
@@ -23,6 +24,7 @@ import {
   getMassTransferTargets,
   getSimilarArtists,
   getSimilarTracks,
+  hasMassQueueDomain,
   hasMassQueueService,
   invalidateWsCache,
   joinAllSpeakers,
@@ -413,11 +415,19 @@ export function createPassableMediaPlayerCardClass(lit: HaLitBundle): any {
         this._artworkPalette = null;
         return;
       }
-      extractArtworkPalette(url, dark, (palette) => {
-        if (this._lastArtKey === key) {
-          this._artworkPalette = palette;
-        }
-      });
+      extractArtworkPalette(
+        url,
+        dark,
+        (palette) => {
+          if (this._lastArtKey === key) {
+            this._artworkPalette = palette;
+          }
+        },
+        (srcUrl) =>
+          this.hass && hasMassQueueDomain(this.hass)
+            ? downloadAndEncodeMassImage(this.hass, srcUrl)
+            : Promise.resolve(null)
+      );
     }
 
     _syncActiveDataLoads(model: ResolvedPlayerModel | null): void {
@@ -2435,6 +2445,8 @@ export function createPassableMediaPlayerCardClass(lit: HaLitBundle): any {
 
     _renderRoomSwitcherSheet(model: ResolvedPlayerModel, allRooms: NormalizedRoomConfig[]): unknown {
       if (!this._roomSwitcherOpen) return html``;
+      const roomModels = allRooms.map((entry) => resolvePlayerModel(this.hass, entry));
+      const playingCount = roomModels.filter((m) => m.isPlaying).length;
       return html`
         <div class="popup-overlay scoped" @click=${(ev: Event) => { if (ev.target === ev.currentTarget) this._roomSwitcherOpen = false; }}>
           <div class="popup-content">
@@ -2446,13 +2458,21 @@ export function createPassableMediaPlayerCardClass(lit: HaLitBundle): any {
               <div class="popup-badge-icon"><ha-icon icon="mdi:speaker-multiple"></ha-icon></div>
               <div class="popup-title-stack">
                 <h3>Switch Active Room</h3>
-                <div class="popup-header-sub">${allRooms.length} rooms configured</div>
+                <div class="popup-header-sub">${playingCount > 0 ? `${playingCount} playing · ` : ""}${allRooms.length} rooms</div>
               </div>
             </div>
             <div class="popup-body thin-scroll">
-              ${allRooms.map((entry) => {
-                const m = resolvePlayerModel(this.hass, entry);
+              ${roomModels.map((m) => {
                 const active = m.entityId === model.entityId;
+                const statusLabel = m.isPlaying
+                  ? "Playing"
+                  : m.isPaused
+                    ? "Paused"
+                    : m.state.charAt(0).toUpperCase() + m.state.slice(1);
+                const subText =
+                  (m.isPlaying || m.isPaused) && m.rawTitle
+                    ? [m.rawTitle, m.rawArtist].filter(Boolean).join(" · ")
+                    : statusLabel;
                 return html`
                   <div
                     class="surface-row clickable ${active ? "active" : ""}"
@@ -2470,11 +2490,27 @@ export function createPassableMediaPlayerCardClass(lit: HaLitBundle): any {
                           : html`<ha-icon .icon=${m.icon}></ha-icon>`}
                       </div>
                       <div class="row-meta">
-                        <div class="row-title">${m.name}</div>
-                        <div class="row-sub">${m.isPlaying ? m.title : m.state}</div>
+                        <div class="room-title-row">
+                          <div class="row-title">${m.name}</div>
+                          ${active ? html`<span class="mini-pill">Active</span>` : html``}
+                        </div>
+                        <div class="row-sub">${subText}</div>
                       </div>
                     </div>
-                    ${active ? html`<span class="mini-pill">Active</span>` : html``}
+                    <div class="room-row-actions">
+                      <span class="mini-pill ${m.isPlaying ? "playing" : "neutral"}">${statusLabel}</span>
+                      <button
+                        type="button"
+                        class="icon-circle-btn sm ${m.isPlaying ? "active" : "filled"}"
+                        aria-label="${m.isPlaying ? "Pause" : "Play"} ${m.name}"
+                        title="${m.isPlaying ? "Pause" : "Play"}"
+                        ?disabled=${m.state === "unavailable"}
+                        @click=${(ev: Event) => void this._togglePlayPause(m, ev)}
+                      >
+                        <ha-ripple></ha-ripple>
+                        <ha-icon .icon=${m.isPlaying ? "mdi:pause" : "mdi:play"}></ha-icon>
+                      </button>
+                    </div>
                   </div>
                 `;
               })}
@@ -2590,6 +2626,7 @@ export function createPassableMediaPlayerCardClass(lit: HaLitBundle): any {
         "mp-card",
         `layout-${layout}`,
         `mode-${mode}`,
+        this.config.use_art_colors !== false && this._artworkPalette ? "has-art-palette" : "",
         this.config.options?.transparent_background_on_home ? "transparent-home" : "",
       ]
         .filter(Boolean)

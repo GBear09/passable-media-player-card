@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.0.2] - 2026-12-19
+
+### Fixed
+- Fixed dynamic album-artwork coloring by prioritizing chromatic pixels over neutral/gray backgrounds (which previously mapped to hue `0`), increasing surface/accent saturation richness, avoiding `crossOrigin="anonymous"` on same-origin `/api/media_player_proxy/` URLs, avoiding sticky error caching, and adding a `mass_queue/download_and_encode_image` fallback for CORS-blocked cross-origin artwork.
+- Applied `--ha-card-background` and a subtle `.has-art-palette` radial accent wash directly on `<ha-card>` so dynamic album colors are clearly visible.
+
+### Added
+- Enhanced the **Switch Active Room** speaker popup to display how many speakers are playing, show a status pill (`Playing`, `Paused`, `Idle`, etc.) on every speaker row alongside the `Active` badge, show the current track title/artist when playing or paused, and add a per-speaker Play/Pause button.
+
 ## [2.0.1] - 2026-12-18
 
 ### Fixed

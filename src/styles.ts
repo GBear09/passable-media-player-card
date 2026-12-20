@@ -73,6 +73,16 @@ export function buildCardStyles(css: (strings: TemplateStringsArray, ...values: 
       transition: background var(--m3-effects-default), color var(--m3-effects-default), border-color var(--m3-effects-default);
     }
 
+    ha-card.mp-card.has-art-palette:not(.transparent-home) {
+      background:
+        radial-gradient(
+          circle at 25% 12%,
+          color-mix(in srgb, var(--mp-accent) 18%, transparent),
+          transparent 62%
+        ),
+        var(--mp-bg, var(--m3-surface));
+    }
+
     ha-card.mp-card.transparent-home {
       background: transparent;
       border-color: transparent;
@@ -382,6 +392,11 @@ export function buildCardStyles(css: (strings: TemplateStringsArray, ...values: 
       background: var(--mp-primary-container, var(--m3-primary-container));
       color: var(--mp-on-primary-container, var(--m3-on-primary-container));
       border-color: color-mix(in srgb, var(--mp-accent, var(--m3-primary)) 40%, transparent);
+    }
+
+    .icon-circle-btn:disabled {
+      opacity: 0.4;
+      pointer-events: none;
     }
 
     /* Artwork */
@@ -902,6 +917,27 @@ export function buildCardStyles(css: (strings: TemplateStringsArray, ...values: 
     .mini-pill {
       font-size: 12px;
       padding: 2px 8px;
+    }
+
+    .mini-pill.playing,
+    .status-pill.playing {
+      background: color-mix(in srgb, var(--mp-accent, var(--m3-primary)) 18%, transparent);
+      color: var(--mp-accent, var(--m3-primary));
+      border-color: color-mix(in srgb, var(--mp-accent, var(--m3-primary)) 42%, transparent);
+    }
+
+    .room-row-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .room-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
     }
 
     .mini-pill.neutral,
