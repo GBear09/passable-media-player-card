@@ -1,6 +1,6 @@
 {
   "name": "passable-media-player-card",
-  "version": "2.0.3",
+  "version": "2.0.4",
   "private": false,
   "type": "module",
   "main": "passable-media-player-card.js",

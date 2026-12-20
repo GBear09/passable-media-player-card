@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.4] - 2026-12-20
+
+### Fixed
+- Fixed the playing media progress bar squiggly wave to use a constant `28px` Material 3 wavelength (1 cycle/s horizontal scroll) instead of stretching a fixed 10-cycle `viewBox` across the active playback width.
+- Extended the repeating SVG pattern path past both tile boundaries to eliminate seam notches and animated the `<svg>` container (`width: calc(100% + 28px)`) directly for reliable WebKit/Safari rendering.
+- Synced `CARD_VERSION` in `src/index.ts` with the package/bundle version (`2.0.4`).
+
 ## [2.0.3] - 2026-12-20
 
 ### Fixed

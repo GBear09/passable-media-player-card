@@ -557,17 +557,15 @@ export function buildCardStyles(css: (strings: TemplateStringsArray, ...values: 
 
     .active-wave-svg {
       display: block;
-      width: 100%;
+      width: calc(100% + 28px);
       height: 12px;
+      animation: wave-scroll 1s linear infinite;
+      will-change: transform;
     }
 
     @keyframes wave-scroll {
       0% { transform: translateX(0); }
-      100% { transform: translateX(-20px); }
-    }
-
-    .active-wave-rect {
-      animation: wave-scroll 0.9s linear infinite;
+      100% { transform: translateX(-28px); }
     }
 
     .progress-thumb {

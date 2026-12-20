@@ -788,11 +788,11 @@ export function createPassableMediaPlayerCardClass(lit: HaLitBundle): any {
               ${model.isPlaying
                 ? html`
                     <div class="active-wave-clip" style="width:${pct}%;">
-                      <svg class="active-wave-svg" viewBox="0 0 200 12" preserveAspectRatio="none">
+                      <svg class="active-wave-svg" aria-hidden="true">
                         <defs>
-                          <pattern id="${waveId}" width="20" height="12" patternUnits="userSpaceOnUse">
+                          <pattern id="${waveId}" width="28" height="12" patternUnits="userSpaceOnUse">
                             <path
-                              d="M 0 6 Q 5 1, 10 6 T 20 6"
+                              d="M -14 6 Q -7 11, 0 6 T 14 6 T 28 6 T 42 6"
                               fill="none"
                               stroke="var(--mp-accent, var(--m3-primary))"
                               stroke-width="2.5"
@@ -800,7 +800,7 @@ export function createPassableMediaPlayerCardClass(lit: HaLitBundle): any {
                             ></path>
                           </pattern>
                         </defs>
-                        <rect class="active-wave-rect" x="0" y="0" width="240" height="12" fill="url(#${waveId})"></rect>
+                        <rect class="active-wave-rect" x="0" y="0" width="100%" height="12" fill="url(#${waveId})"></rect>
                       </svg>
                     </div>
                   `
