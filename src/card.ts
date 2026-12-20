@@ -260,11 +260,22 @@ export function createPassableMediaPlayerCardClass(lit: HaLitBundle): any {
       this._resizeObserver = null;
       this._onKeyDown = (ev: KeyboardEvent) => {
         if (ev.key === "Escape") {
-          if (this._settingsOpen) this._settingsOpen = false;
-          else if (this._discoverOpen) this._discoverOpen = false;
-          else if (this._transferOpen) this._transferOpen = false;
-          else if (this._roomSwitcherOpen) this._roomSwitcherOpen = false;
-          else if (this._popupOpen) this._popupOpen = false;
+          if (this._settingsOpen) {
+            ev.stopPropagation();
+            this._settingsOpen = false;
+          } else if (this._discoverOpen) {
+            ev.stopPropagation();
+            this._discoverOpen = false;
+          } else if (this._transferOpen) {
+            ev.stopPropagation();
+            this._transferOpen = false;
+          } else if (this._roomSwitcherOpen) {
+            ev.stopPropagation();
+            this._roomSwitcherOpen = false;
+          } else if (this._popupOpen) {
+            ev.stopPropagation();
+            this._popupOpen = false;
+          }
         }
       };
     }
@@ -394,6 +405,209 @@ export function createPassableMediaPlayerCardClass(lit: HaLitBundle): any {
       this._syncProgressTicker();
       this._syncArtworkPalette(model);
       this._syncActiveDataLoads(model);
+      this._bindPopupDragListeners();
+    }
+
+    _closePopupKind(kind: string): void {
+      if (kind === "roomSwitcher") this._roomSwitcherOpen = false;
+      else if (kind === "transfer") this._transferOpen = false;
+      else if (kind === "settings") this._settingsOpen = false;
+      else if (kind === "discover") this._discoverOpen = false;
+      else if (kind === "full") this._popupOpen = false;
+    }
+
+    _bindPopupDragListeners(): void {
+      const overlays = this.shadowRoot?.querySelectorAll(".popup-overlay") as NodeListOf<HTMLElement> | undefined;
+      if (!overlays || overlays.length === 0) return;
+
+      overlays.forEach((overlay) => {
+        if ((overlay as any).__mpDragBound) return;
+        (overlay as any).__mpDragBound = true;
+
+        const kind = overlay.dataset.popupKind || "";
+        const contentEl = overlay.querySelector(".popup-content") as HTMLElement | null;
+
+        let dragStartY: number | null = null;
+        let dragStartX: number | null = null;
+        let dragStartTime = 0;
+        let dragCurrentY = 0;
+        let dragFromHandle = false;
+        let isDragging = false;
+        let resetTimer: number | null = null;
+
+        if (!contentEl) {
+          overlay.addEventListener("touchstart", (e) => e.stopPropagation(), { passive: true });
+          overlay.addEventListener("touchmove", (e) => e.stopPropagation(), { passive: true });
+          overlay.addEventListener("touchend", (e) => e.stopPropagation(), { passive: true });
+          overlay.addEventListener("touchcancel", (e) => e.stopPropagation(), { passive: true });
+          return;
+        }
+
+        const isBlockedInteractiveTarget = (ev: Event): boolean => {
+          const path = ev.composedPath ? ev.composedPath() : [];
+          for (const node of path) {
+            if (node === contentEl) break;
+            if (!(node instanceof HTMLElement)) continue;
+            const tag = node.tagName;
+            if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA" || tag === "A") {
+              return true;
+            }
+            if (
+              node.classList?.contains("close-button") ||
+              node.classList?.contains("dimmer-range") ||
+              node.classList?.contains("slider-track") ||
+              node.getAttribute("role") === "slider"
+            ) {
+              return true;
+            }
+          }
+          return false;
+        };
+
+        const isHandleTarget = (ev: TouchEvent): boolean => {
+          const path = ev.composedPath ? ev.composedPath() : [];
+          for (const node of path) {
+            if (node === contentEl) break;
+            if (
+              node instanceof HTMLElement &&
+              (node.classList?.contains("drag-handle") || node.classList?.contains("popup-header"))
+            ) {
+              return true;
+            }
+          }
+          const touch = ev.touches[0];
+          if (touch) {
+            const top = contentEl.getBoundingClientRect().top;
+            if (touch.clientY - top <= 44) return true;
+          }
+          return false;
+        };
+
+        const isAtScrollTop = (ev: Event): boolean => {
+          const path = ev.composedPath ? ev.composedPath() : [];
+          for (const node of path) {
+            if (node === contentEl) break;
+            if (node instanceof HTMLElement) {
+              const st = node.scrollTop;
+              if (typeof st === "number" && st > 1) return false;
+            }
+          }
+          const body = contentEl.querySelector(".popup-body") as HTMLElement | null;
+          if (body && body.scrollTop > 1) return false;
+          return true;
+        };
+
+        const finishDrag = (e: TouchEvent) => {
+          e.stopPropagation();
+          if (dragStartY === null) return;
+          const dy = dragCurrentY;
+          const dt = Math.max(1, Date.now() - dragStartTime);
+          const vy = dy / dt;
+          const wasDragging = isDragging;
+
+          dragStartY = null;
+          dragStartX = null;
+          dragCurrentY = 0;
+          dragFromHandle = false;
+          isDragging = false;
+
+          if (!wasDragging) return;
+
+          if (resetTimer !== null) {
+            clearTimeout(resetTimer);
+            resetTimer = null;
+          }
+
+          if (dy > 80 || vy > 0.45) {
+            contentEl.style.transition = "transform 180ms cubic-bezier(0.32, 0, 0.67, 0)";
+            contentEl.style.transform = "translateY(100%)";
+            overlay.style.transition = "opacity 180ms ease-out";
+            overlay.style.opacity = "0";
+            window.setTimeout(() => {
+              if (overlay.isConnected) this._closePopupKind(kind);
+            }, 175);
+          } else {
+            contentEl.style.transition = "transform 240ms cubic-bezier(0.32, 1.15, 0.3, 1)";
+            contentEl.style.transform = "translateY(0px)";
+            overlay.style.transition = "opacity 200ms ease-out";
+            overlay.style.opacity = "1";
+            resetTimer = window.setTimeout(() => {
+              contentEl.style.transition = "";
+              overlay.style.transition = "";
+              resetTimer = null;
+            }, 250);
+          }
+        };
+
+        overlay.addEventListener(
+          "touchstart",
+          (e: TouchEvent) => {
+            e.stopPropagation();
+            if (e.touches.length !== 1) return;
+            const path = e.composedPath ? e.composedPath() : [];
+            if (!path.includes(contentEl)) return;
+            if (isBlockedInteractiveTarget(e)) return;
+            const handle = isHandleTarget(e);
+            if (!handle && !isAtScrollTop(e)) return;
+            if (resetTimer !== null) {
+              clearTimeout(resetTimer);
+              resetTimer = null;
+            }
+            dragStartY = e.touches[0].clientY;
+            dragStartX = e.touches[0].clientX;
+            dragStartTime = Date.now();
+            dragCurrentY = 0;
+            dragFromHandle = handle;
+            isDragging = false;
+          },
+          { passive: true }
+        );
+
+        overlay.addEventListener(
+          "touchmove",
+          (e: TouchEvent) => {
+            e.stopPropagation();
+            if (dragStartY === null || dragStartX === null || e.touches.length !== 1) return;
+            const dy = e.touches[0].clientY - dragStartY;
+            const dx = e.touches[0].clientX - dragStartX;
+
+            if (!isDragging) {
+              if (dy < 0) {
+                dragStartY = null;
+                return;
+              }
+              const threshold = dragFromHandle ? 6 : 12;
+              const ratio = dragFromHandle ? 1.0 : 1.3;
+              if (dy > threshold && dy > Math.abs(dx) * ratio) {
+                if (!dragFromHandle && !isAtScrollTop(e)) {
+                  dragStartY = null;
+                  return;
+                }
+                isDragging = true;
+                contentEl.style.animation = "none";
+                overlay.style.animation = "none";
+              } else if (Math.abs(dx) > 16) {
+                dragStartY = null;
+                return;
+              } else {
+                return;
+              }
+            }
+
+            if (e.cancelable) e.preventDefault();
+            const clamped = Math.max(0, dy);
+            dragCurrentY = clamped;
+            contentEl.style.transition = "none";
+            contentEl.style.transform = `translateY(${clamped}px)`;
+            overlay.style.transition = "none";
+            overlay.style.opacity = String(Math.max(0.15, 1 - clamped / 420));
+          },
+          { passive: false }
+        );
+
+        overlay.addEventListener("touchend", finishDrag, { passive: true });
+        overlay.addEventListener("touchcancel", finishDrag, { passive: true });
+      });
     }
 
     _getActiveModel(): ResolvedPlayerModel | null {
@@ -2119,8 +2333,8 @@ export function createPassableMediaPlayerCardClass(lit: HaLitBundle): any {
       const canCrossfade = Boolean(this._maQueueInfo && hasMassQueueService(this.hass, "set_crossfade"));
 
       return html`
-        <div class="popup-overlay scoped" @click=${(ev: Event) => { if (ev.target === ev.currentTarget) this._settingsOpen = false; }}>
-          <div class="popup-content">
+        <div class="popup-overlay scoped" data-popup-kind="settings" @click=${(ev: Event) => { if (ev.target === ev.currentTarget) this._settingsOpen = false; }}>
+          <div class="popup-content" role="dialog" aria-modal="true">
             <div class="drag-handle"></div>
             <div class="popup-header">
               <button type="button" class="close-button" aria-label="Close" @click=${() => { this._settingsOpen = false; }}>
@@ -2312,8 +2526,8 @@ export function createPassableMediaPlayerCardClass(lit: HaLitBundle): any {
     _renderDiscoverSheet(model: ResolvedPlayerModel): unknown {
       if (!this._discoverOpen) return html``;
       return html`
-        <div class="popup-overlay scoped" @click=${(ev: Event) => { if (ev.target === ev.currentTarget) this._discoverOpen = false; }}>
-          <div class="popup-content">
+        <div class="popup-overlay scoped" data-popup-kind="discover" @click=${(ev: Event) => { if (ev.target === ev.currentTarget) this._discoverOpen = false; }}>
+          <div class="popup-content" role="dialog" aria-modal="true">
             <div class="drag-handle"></div>
             <div class="popup-header">
               <button type="button" class="close-button" aria-label="Close" @click=${() => { this._discoverOpen = false; }}>
@@ -2448,8 +2662,8 @@ export function createPassableMediaPlayerCardClass(lit: HaLitBundle): any {
       const roomModels = allRooms.map((entry) => resolvePlayerModel(this.hass, entry));
       const playingCount = roomModels.filter((m) => m.isPlaying).length;
       return html`
-        <div class="popup-overlay scoped" @click=${(ev: Event) => { if (ev.target === ev.currentTarget) this._roomSwitcherOpen = false; }}>
-          <div class="popup-content">
+        <div class="popup-overlay scoped" data-popup-kind="roomSwitcher" @click=${(ev: Event) => { if (ev.target === ev.currentTarget) this._roomSwitcherOpen = false; }}>
+          <div class="popup-content" role="dialog" aria-modal="true">
             <div class="drag-handle"></div>
             <div class="popup-header">
               <button type="button" class="close-button" aria-label="Close" @click=${() => { this._roomSwitcherOpen = false; }}>
@@ -2524,8 +2738,8 @@ export function createPassableMediaPlayerCardClass(lit: HaLitBundle): any {
       if (!this._transferOpen || !this.hass || !model.maEntityId) return html``;
       const targets = getMassTransferTargets(this.hass, model.maEntityId);
       return html`
-        <div class="popup-overlay scoped" @click=${(ev: Event) => { if (ev.target === ev.currentTarget) this._transferOpen = false; }}>
-          <div class="popup-content">
+        <div class="popup-overlay scoped" data-popup-kind="transfer" @click=${(ev: Event) => { if (ev.target === ev.currentTarget) this._transferOpen = false; }}>
+          <div class="popup-content" role="dialog" aria-modal="true">
             <div class="drag-handle"></div>
             <div class="popup-header">
               <button type="button" class="close-button" aria-label="Close" @click=${() => { this._transferOpen = false; }}>
@@ -2575,12 +2789,13 @@ export function createPassableMediaPlayerCardClass(lit: HaLitBundle): any {
       return html`
         <div
           class="popup-overlay"
+          data-popup-kind="full"
           style="${palStyle}"
           @click=${(ev: Event) => {
             if (ev.target === ev.currentTarget) this._popupOpen = false;
           }}
         >
-          <div class="popup-content">
+          <div class="popup-content" role="dialog" aria-modal="true">
             <div class="drag-handle"></div>
             <div class="popup-header">
               <button

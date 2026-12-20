@@ -2,7 +2,7 @@ import { createPassableMediaPlayerCardClass } from "./card";
 import { createPassableMediaPlayerCardEditorClass } from "./editor";
 import { whenHaLitReady } from "./lit";
 
-const CARD_VERSION = "2.0.4";
+const CARD_VERSION = "2.0.5";
 
 declare global {
   interface Window {

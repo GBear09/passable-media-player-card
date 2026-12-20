@@ -1514,6 +1514,7 @@ export function buildCardStyles(css: (strings: TemplateStringsArray, ...values: 
       justify-content: center;
       padding: 16px;
       z-index: 9999;
+      overscroll-behavior: contain;
       animation: ha-popup-backdrop-fade-in var(--m3-effects-default) forwards;
     }
 
@@ -1555,6 +1556,7 @@ export function buildCardStyles(css: (strings: TemplateStringsArray, ...values: 
       background: color-mix(in srgb, var(--m3-on-surface-variant) 40%, transparent);
       margin: 0 auto 2px;
       flex-shrink: 0;
+      touch-action: none;
     }
 
     .popup-overlay.scoped .drag-handle {
@@ -1568,6 +1570,7 @@ export function buildCardStyles(css: (strings: TemplateStringsArray, ...values: 
       padding-bottom: 10px;
       border-bottom: 1px solid var(--mp-outline, var(--m3-outline-variant));
       flex-shrink: 0;
+      touch-action: none;
     }
 
     .close-button {
@@ -1645,6 +1648,7 @@ export function buildCardStyles(css: (strings: TemplateStringsArray, ...values: 
       gap: 14px;
       min-height: 0;
       padding-right: 2px;
+      overscroll-behavior: contain;
     }
 
     /* Toast Snackbar */

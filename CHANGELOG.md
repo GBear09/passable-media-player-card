@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.5] - 2026-12-20
+
+### Fixed
+- Added interactive swipe-to-close gesture support on all 5 internal popups (Switch Active Room, Transfer Queue, Settings, Discover, and Full Popup) with smooth drag/fade animations and velocity/distance dismiss.
+- Isolated touch events (`stopPropagation()` on `.popup-overlay`) and `Escape` handling so swiping or dismissing an active inner popup never closes an enclosing popup sheet (such as `passable-navbar` or `passable-room-card`).
+- Added `overscroll-behavior: contain`, `touch-action: none` on `.drag-handle` / `.popup-header`, and `role="dialog" aria-modal="true"` on popup contents.
+
 ## [2.0.4] - 2026-12-20
 
 ### Fixed
