@@ -262,6 +262,15 @@ export function buildCardStyles(css: (strings: TemplateStringsArray, ...values: 
       justify-content: space-between;
     }
 
+    ha-card.mode-in-card .now-pane {
+      gap: 10px;
+      padding: 12px 14px;
+    }
+
+    .now-pane > * {
+      flex-shrink: 0;
+    }
+
     .mp-top-bar {
       display: flex;
       align-items: center;
@@ -401,17 +410,25 @@ export function buildCardStyles(css: (strings: TemplateStringsArray, ...values: 
 
     /* Artwork */
     .art-stage {
-      flex: 1;
+      flex: 1 1 0;
+      flex-shrink: 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 150px;
-      padding: 4px 0;
+      min-height: 112px;
+      padding: 2px 0;
+      overflow: hidden;
+    }
+
+    .hub-now-col .art-stage {
+      width: 100%;
+      container-type: size;
     }
 
     .mp-art-frame {
       width: 100%;
       max-width: 248px;
+      max-height: 100%;
       aspect-ratio: 1 / 1;
       border-radius: 22px;
       overflow: hidden;
@@ -419,6 +436,13 @@ export function buildCardStyles(css: (strings: TemplateStringsArray, ...values: 
       background: var(--mp-surface-high, var(--m3-surface-high));
       border: 1px solid color-mix(in srgb, var(--mp-outline, var(--m3-outline-variant)) 60%, transparent);
       box-shadow: var(--md-sys-elevation-level2, 0 6px 20px rgba(0, 0, 0, 0.22));
+    }
+
+    .hub-now-col .mp-art-frame {
+      width: min(100cqi, 100cqb, 248px);
+      height: min(100cqi, 100cqb, 248px);
+      max-width: none;
+      max-height: none;
     }
 
     .mp-art-img {

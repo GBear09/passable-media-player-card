@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.0.3] - 2026-12-20
+
+### Fixed
+- Constrained album art inside `.hub-now-col` using `container-type: size` and `width/height: min(100cqi, 100cqb, 248px)` (with `flex: 1 1 0; flex-shrink: 1` on `.art-stage` and `flex-shrink: 0` on sibling controls) so artwork scales down smoothly on shorter mobile sheets without overlapping the speaker pill or track title.
+- Tightened `.now-pane` padding and gap slightly in `mode-in-card` to give mobile sheets extra breathing room.
+
 ## [2.0.2] - 2026-12-19
 
 ### Fixed
