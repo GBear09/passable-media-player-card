@@ -124,6 +124,8 @@ export function createPassableMediaPlayerCardClass(lit: HaLitBundle): any {
         _similarArtists: { state: true },
         _discoverLoading: { state: true },
         _discoverError: { state: true },
+        _favoriteOverrides: { state: true },
+        _currentTrackFavorited: { state: true },
         _toastMessage: { state: true },
         _toastVisible: { state: true },
       };
@@ -189,17 +191,23 @@ export function createPassableMediaPlayerCardClass(lit: HaLitBundle): any {
     declare _similarArtists: MassSimilarArtist[];
     declare _discoverLoading: boolean;
     declare _discoverError: string;
+    declare _favoriteOverrides: Record<string, boolean>;
+    declare _currentTrackFavorited: boolean | null;
     declare _toastMessage: string;
     declare _toastVisible: boolean;
 
     declare _lastInteractionTs: number;
+    declare _focusPinned: boolean;
+    declare _lastActiveState: string;
     declare _lastArtKey: string;
     declare _lastQueueKey: string;
+    declare _lastFavLookupKey: string;
     declare _lastSearchKey: string;
     declare _lastBrowseKey: string;
     declare _searchTimer: number | null;
     declare _toastTimer: number | null;
     declare _clearArmTimer: number | null;
+    declare _favRefreshTimer: number | null;
     declare _tickTimer: number | null;
     declare _resizeObserver: ResizeObserver | null;
     declare _onKeyDown: (ev: KeyboardEvent) => void;
@@ -245,17 +253,23 @@ export function createPassableMediaPlayerCardClass(lit: HaLitBundle): any {
       this._similarArtists = [];
       this._discoverLoading = false;
       this._discoverError = "";
+      this._favoriteOverrides = {};
+      this._currentTrackFavorited = null;
       this._toastMessage = "";
       this._toastVisible = false;
 
       this._lastInteractionTs = 0;
+      this._focusPinned = false;
+      this._lastActiveState = "";
       this._lastArtKey = "";
       this._lastQueueKey = "";
+      this._lastFavLookupKey = "";
       this._lastSearchKey = "";
       this._lastBrowseKey = "";
       this._searchTimer = null;
       this._toastTimer = null;
       this._clearArmTimer = null;
+      this._favRefreshTimer = null;
       this._tickTimer = null;
       this._resizeObserver = null;
       this._onKeyDown = (ev: KeyboardEvent) => {
@@ -343,6 +357,7 @@ export function createPassableMediaPlayerCardClass(lit: HaLitBundle): any {
       if (this._searchTimer !== null) clearTimeout(this._searchTimer);
       if (this._toastTimer !== null) clearTimeout(this._toastTimer);
       if (this._clearArmTimer !== null) clearTimeout(this._clearArmTimer);
+      if (this._favRefreshTimer !== null) clearTimeout(this._favRefreshTimer);
     }
 
     _setupResizeObserver(): void {
@@ -375,18 +390,20 @@ export function createPassableMediaPlayerCardClass(lit: HaLitBundle): any {
     updated(changed: Map<string, unknown>): void {
       if (!this.config || !this.hass) return;
 
-      // Active room auto-focus switching (respects 2-minute user lock)
+      // Active room auto-focus switching (pins focus once user interacts or speaker pauses)
       if (changed.has("hass") || changed.has("config")) {
         const rooms = getNormalizedRooms(this.config);
-        if (rooms.length > 1 && !this.config.disable_player_focus_switching) {
-          const locked = Date.now() - this._lastInteractionTs < 120000;
-          if (!locked) {
-            const nextId = selectActiveRoom(this.hass, rooms, this.config, this._activeEntityId);
-            if (nextId && nextId !== this._activeEntityId) {
-              this._activeEntityId = nextId;
-            }
+        const curState = this.hass.states?.[this._activeEntityId]?.state || "";
+        if (this._lastActiveState === "playing" && curState === "paused") {
+          this._focusPinned = true;
+        }
+        if (rooms.length > 1 && !this.config.disable_player_focus_switching && !this._focusPinned) {
+          const nextId = selectActiveRoom(this.hass, rooms, this.config, this._activeEntityId);
+          if (nextId && nextId !== this._activeEntityId) {
+            this._setActiveEntity(nextId, false);
           }
         }
+        this._lastActiveState = this.hass.states?.[this._activeEntityId]?.state || "";
         // Clear optimistic overrides once HA state catches up
         if (Object.keys(this._optStates).length > 0 && this.hass.states) {
           const nextOpt = { ...this._optStates };
@@ -652,11 +669,24 @@ export function createPassableMediaPlayerCardClass(lit: HaLitBundle): any {
         (layout === "hub" && ((this._isDesktop && this._hubTab === "queue") || (!this._isDesktop && this._mobileTab === "queue"))) ||
         (layout === "compact" && this._compactDrawer === "queue");
 
+      let queueTriggered = false;
       if (queueVisible && model.isMass && model.maEntityId && hasMassQueueService(this.hass, "get_queue_items")) {
         const key = `${model.maEntityId}|${model.rawTitle}|${model.maState?.attributes?.media_content_id || ""}`;
         if (key !== this._lastQueueKey) {
           this._lastQueueKey = key;
+          queueTriggered = true;
           void this._loadQueue(model, false);
+        }
+      }
+
+      if (model.isMass && model.maEntityId && model.isMaTrackSynced && hasMassQueueService(this.hass, "get_queue_items")) {
+        const favKey = `${model.maEntityId}|${model.rawTitle}|${model.maState?.attributes?.media_content_id || ""}`;
+        if (favKey !== this._lastFavLookupKey) {
+          this._lastFavLookupKey = favKey;
+          this._currentTrackFavorited = null;
+          if (!queueTriggered) {
+            void this._loadFavoriteStatus(model, favKey);
+          }
         }
       }
 
@@ -698,10 +728,32 @@ export function createPassableMediaPlayerCardClass(lit: HaLitBundle): any {
           model.rawArtist,
           force
         );
+        const playing = this._queueItems.find((q) => q.isPlaying);
+        if (typeof playing?.favorite === "boolean") {
+          this._currentTrackFavorited = playing.favorite;
+        }
       } catch (err) {
         this._queueError = err instanceof Error ? err.message : "Failed to load queue";
       } finally {
         this._queueLoading = false;
+      }
+    }
+
+    async _loadFavoriteStatus(model: ResolvedPlayerModel, expectedKey: string): Promise<void> {
+      if (!this.hass || !model.maEntityId) return;
+      try {
+        const items = await fetchMassQueueItems(
+          this.hass,
+          model.maEntityId,
+          model.rawTitle,
+          model.rawArtist,
+          false
+        );
+        if (this._lastFavLookupKey !== expectedKey) return;
+        const playing = items.find((q) => q.isPlaying);
+        this._currentTrackFavorited = typeof playing?.favorite === "boolean" ? playing.favorite : null;
+      } catch {
+        // Ignore silent favorite status lookup failures
       }
     }
 
@@ -788,8 +840,30 @@ export function createPassableMediaPlayerCardClass(lit: HaLitBundle): any {
       }
     }
 
+    _setActiveEntity(entityId: string, pin = false): void {
+      this._activeEntityId = entityId;
+      if (pin) this._focusPinned = true;
+      this._lastActiveState = this.hass?.states?.[entityId]?.state || "";
+      this.dispatchEvent(
+        new CustomEvent("passable-media-room-changed", {
+          bubbles: true,
+          composed: true,
+          detail: { entityId },
+        })
+      );
+    }
+
+    setActiveRoom(entityId: string): void {
+      if (!this.config || !entityId) return;
+      const rooms = getNormalizedRooms(this.config);
+      if (!rooms.some((r) => r.entity_id === entityId)) return;
+      this._setActiveEntity(entityId, true);
+      this._mixerOpen = false;
+    }
+
     _markInteraction(): void {
       this._lastInteractionTs = Date.now();
+      this._focusPinned = true;
     }
 
     _showToast(msg: string): void {
@@ -818,36 +892,89 @@ export function createPassableMediaPlayerCardClass(lit: HaLitBundle): any {
       if (!this.hass) return;
       const supportsPause = (model.supportedFeatures & MediaPlayerFeature.PAUSE) !== 0;
       const supportsStop = (model.supportedFeatures & MediaPlayerFeature.STOP) !== 0;
-      if (supportsPause) {
-        await this.hass.callService("media_player", "media_play_pause", { entity_id: model.entityId });
-      } else if (model.isPlaying) {
-        await this.hass.callService("media_player", supportsStop ? "media_stop" : "media_pause", {
-          entity_id: model.entityId,
-        });
-      } else {
+      const supportsPlay = (model.supportedFeatures & MediaPlayerFeature.PLAY) !== 0;
+      if (model.isPlaying) {
+        if (model.preferMaPlayback && model.maEntityId && model.maState?.state === "playing") {
+          await this.hass.callService("media_player", "media_pause", { entity_id: model.maEntityId });
+        } else if (supportsPause) {
+          await this.hass.callService("media_player", "media_pause", { entity_id: model.entityId });
+        } else {
+          await this.hass.callService("media_player", supportsStop ? "media_stop" : "media_play_pause", {
+            entity_id: model.entityId,
+          });
+        }
+      } else if (model.preferMaPlayback && model.maEntityId) {
+        const maUri = String(model.maState?.attributes?.media_content_id || "");
+        const canReplayUri = Boolean(maUri && !/^https?:\/\//i.test(maUri));
+        const hasActiveQueue = Boolean(model.maState?.attributes?.active_queue);
+        if (model.maState?.state === "idle" && !hasActiveQueue && canReplayUri) {
+          await playMassMedia(this.hass, model.maEntityId, maUri, undefined, "play");
+          return;
+        }
+        try {
+          await this.hass.callService("media_player", "media_play", { entity_id: model.maEntityId });
+        } catch (err) {
+          if (model.maState?.state === "idle" && canReplayUri) {
+            await playMassMedia(this.hass, model.maEntityId, maUri, undefined, "play");
+          } else {
+            throw err;
+          }
+        }
+      } else if (supportsPlay) {
         await this.hass.callService("media_player", "media_play", { entity_id: model.entityId });
+      } else {
+        await this.hass.callService("media_player", "media_play_pause", { entity_id: model.entityId });
       }
     }
 
     async _togglePower(model: ResolvedPlayerModel, ev?: Event): Promise<void> {
       ev?.stopPropagation();
       this._markInteraction();
-      if (!this.hass) return;
-      await this.hass.callService("media_player", "toggle", { entity_id: model.entityId });
+      if (!this.hass || !model.supportsPower) return;
+      if (model.isOn && (model.supportedFeatures & MediaPlayerFeature.TURN_OFF) !== 0) {
+        await this.hass.callService("media_player", "turn_off", { entity_id: model.entityId });
+      } else if (!model.isOn && (model.supportedFeatures & MediaPlayerFeature.TURN_ON) !== 0) {
+        await this.hass.callService("media_player", "turn_on", { entity_id: model.entityId });
+      } else {
+        await this.hass.callService("media_player", "toggle", { entity_id: model.entityId });
+      }
+    }
+
+    _getFavoriteKey(model: ResolvedPlayerModel): string {
+      if (!model.maEntityId) return "";
+      const idOrTitle = String(model.maState?.attributes?.media_content_id || model.rawTitle || "");
+      return `${model.maEntityId}|${idOrTitle}`;
     }
 
     async _toggleFavorite(model: ResolvedPlayerModel, ev?: Event): Promise<void> {
       ev?.stopPropagation();
+      this._markInteraction();
       if (!this.hass) return;
       const isFav = this._isCurrentTrackFavorited(model);
-      const maUri = String(model.maState?.attributes?.media_content_id || "");
-      const canUnfav =
+      const favKey = this._getFavoriteKey(model);
+      const prevOverride = favKey ? this._favoriteOverrides[favKey] : undefined;
+      const prevCurrentFav = this._currentTrackFavorited;
+      const prevQueue = this._queueItems;
+      const canUnfav = Boolean(
         isFav &&
-        model.isMass &&
-        model.maEntityId &&
-        model.isMaTrackSynced &&
-        hasMassQueueService(this.hass, "unfavorite_current_item") &&
-        maUri.startsWith("library://");
+          model.isMass &&
+          model.maEntityId &&
+          model.isMaTrackSynced &&
+          hasMassQueueService(this.hass, "unfavorite_current_item")
+      );
+      if (!canUnfav && !model.favoriteButtonId) return;
+
+      const nextFav = !canUnfav;
+      if (favKey) {
+        this._favoriteOverrides = { ...this._favoriteOverrides, [favKey]: nextFav };
+      }
+      this._currentTrackFavorited = nextFav;
+      if (this._queueItems.some((q) => q.isPlaying)) {
+        this._queueItems = this._queueItems.map((q) =>
+          q.isPlaying ? { ...q, favorite: nextFav } : q
+        );
+      }
+
       try {
         if (canUnfav && model.maEntityId) {
           await unfavoriteCurrentMassItem(this.hass, model.maEntityId);
@@ -856,14 +983,57 @@ export function createPassableMediaPlayerCardClass(lit: HaLitBundle): any {
           await this.hass.callService("button", "press", { entity_id: model.favoriteButtonId });
           this._showToast("Added to favorites");
         }
+        invalidateWsCache((k) => k.includes("get_queue_items"));
+        if (this._favRefreshTimer !== null) clearTimeout(this._favRefreshTimer);
+        if (model.maEntityId && hasMassQueueService(this.hass, "get_queue_items")) {
+          const maEntityId = model.maEntityId;
+          const title = model.rawTitle;
+          const artist = model.rawArtist;
+          this._favRefreshTimer = window.setTimeout(async () => {
+            this._favRefreshTimer = null;
+            if (!this.hass) return;
+            try {
+              const refreshed = await fetchMassQueueItems(this.hass, maEntityId, title, artist, true);
+              const playing = refreshed.find((q) => q.isPlaying);
+              if (this._getFavoriteKey(this._getActiveModel() || model) === favKey) {
+                this._queueItems = refreshed;
+                if (typeof playing?.favorite === "boolean") {
+                  this._currentTrackFavorited = playing.favorite;
+                  if (favKey && this._favoriteOverrides[favKey] === playing.favorite) {
+                    const nextOv = { ...this._favoriteOverrides };
+                    delete nextOv[favKey];
+                    this._favoriteOverrides = nextOv;
+                  }
+                }
+              }
+            } catch {
+              // Keep optimistic state if refresh fails
+            }
+          }, 1500);
+        }
       } catch (err) {
+        if (favKey) {
+          const nextOv = { ...this._favoriteOverrides };
+          if (prevOverride === undefined) delete nextOv[favKey];
+          else nextOv[favKey] = prevOverride;
+          this._favoriteOverrides = nextOv;
+        }
+        this._currentTrackFavorited = prevCurrentFav;
+        this._queueItems = prevQueue;
         this._showToast(err instanceof Error ? err.message : "Favorite action failed");
       }
     }
 
     _isCurrentTrackFavorited(model: ResolvedPlayerModel): boolean {
-      const playing = this._queueItems.find((q) => q.isPlaying);
+      const key = this._getFavoriteKey(model);
+      if (key && typeof this._favoriteOverrides[key] === "boolean") {
+        return this._favoriteOverrides[key];
+      }
+      const playing = this._queueItems.find(
+        (q) => q.isPlaying && (!model.rawTitle || q.title === model.rawTitle)
+      );
       if (typeof playing?.favorite === "boolean") return playing.favorite;
+      if (typeof this._currentTrackFavorited === "boolean") return this._currentTrackFavorited;
       return false;
     }
 
@@ -1228,7 +1398,7 @@ export function createPassableMediaPlayerCardClass(lit: HaLitBundle): any {
       const linkedCount = peers.filter((p) => p.isGrouped).length;
       const extraCount = linkedCount > 1 ? linkedCount - 1 : 0;
       const isFav = this._isCurrentTrackFavorited(model);
-      const canFav = Boolean(model.favoriteButtonId);
+      const canFav = Boolean(model.favoriteButtonId && model.isMaTrackSynced && model.rawTitle);
       const canDiscover = Boolean(model.isMass && model.maEntityId);
       const repeatIcon =
         model.repeat === "one" ? "mdi:repeat-once" : model.repeat === "all" ? "mdi:repeat" : "mdi:repeat-off";
@@ -1285,20 +1455,6 @@ export function createPassableMediaPlayerCardClass(lit: HaLitBundle): any {
                           <button
                             type="button"
                             class="icon-circle-btn muted"
-                            title="Radio & Similar Music"
-                            aria-label="Radio and Similar Music"
-                            @click=${() => void this._openDiscover(model)}
-                          >
-                            <ha-ripple></ha-ripple>
-                            <ha-icon icon="mdi:radio-tower"></ha-icon>
-                          </button>
-                        `
-                      : html``}
-                    ${canDiscover
-                      ? html`
-                          <button
-                            type="button"
-                            class="icon-circle-btn muted"
                             title="Transfer Queue"
                             aria-label="Transfer Queue"
                             @click=${() => {
@@ -1320,16 +1476,20 @@ export function createPassableMediaPlayerCardClass(lit: HaLitBundle): any {
                       <ha-ripple></ha-ripple>
                       <ha-icon icon="mdi:tune"></ha-icon>
                     </button>
-                    <button
-                      type="button"
-                      class="icon-circle-btn muted"
-                      title="Power"
-                      aria-label="Power"
-                      @click=${(ev: Event) => void this._togglePower(model, ev)}
-                    >
-                      <ha-ripple></ha-ripple>
-                      <ha-icon icon="mdi:power"></ha-icon>
-                    </button>
+                    ${model.supportsPower
+                      ? html`
+                          <button
+                            type="button"
+                            class="icon-circle-btn muted"
+                            title="Power"
+                            aria-label="Power"
+                            @click=${(ev: Event) => void this._togglePower(model, ev)}
+                          >
+                            <ha-ripple></ha-ripple>
+                            <ha-icon icon="mdi:power"></ha-icon>
+                          </button>
+                        `
+                      : html``}
                   </div>
                 </div>
               `
@@ -1349,7 +1509,9 @@ export function createPassableMediaPlayerCardClass(lit: HaLitBundle): any {
                   <button
                     type="button"
                     class="icon-circle-btn ${isFav ? "heart-on" : "muted"}"
-                    aria-label="Favorite"
+                    title="${isFav ? "Remove from favorites" : "Add to favorites"}"
+                    aria-label="${isFav ? "Remove from favorites" : "Add to favorites"}"
+                    aria-pressed=${isFav ? "true" : "false"}
                     @click=${(ev: Event) => void this._toggleFavorite(model, ev)}
                   >
                     <ha-ripple></ha-ripple>
@@ -1366,7 +1528,8 @@ export function createPassableMediaPlayerCardClass(lit: HaLitBundle): any {
                   <button
                     type="button"
                     class="icon-circle-btn muted"
-                    aria-label="Discover similar"
+                    title="Radio & Similar Music"
+                    aria-label="Radio and Similar Music"
                     @click=${() => void this._openDiscover(model)}
                   >
                     <ha-ripple></ha-ripple>
@@ -1882,7 +2045,7 @@ export function createPassableMediaPlayerCardClass(lit: HaLitBundle): any {
                     class="media-row-main"
                     @click=${() => {
                       this._markInteraction();
-                      this._activeEntityId = m.entityId;
+                      this._setActiveEntity(m.entityId, true);
                       this._mixerOpen = false;
                       this._showToast(`Focused on ${m.name}`);
                     }}
@@ -1978,7 +2141,8 @@ export function createPassableMediaPlayerCardClass(lit: HaLitBundle): any {
       const linkedCount = peers.filter((p) => p.isGrouped).length;
       const extraCount = linkedCount > 1 ? linkedCount - 1 : 0;
       const showPower =
-        !model.isOn || Boolean(this.config?.options?.always_show_power_button);
+        model.supportsPower &&
+        (!model.isOn || Boolean(this.config?.options?.always_show_power_button));
 
       return html`
         <div class="compact-wrap ${model.isOn ? "" : "off"}">
@@ -2692,7 +2856,7 @@ export function createPassableMediaPlayerCardClass(lit: HaLitBundle): any {
                     class="surface-row clickable ${active ? "active" : ""}"
                     @click=${() => {
                       this._markInteraction();
-                      this._activeEntityId = m.entityId;
+                      this._setActiveEntity(m.entityId, true);
                       this._mixerOpen = false;
                       this._roomSwitcherOpen = false;
                     }}

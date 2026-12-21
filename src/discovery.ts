@@ -275,6 +275,8 @@ export function resolvePlayerModel(
     groupMembers.length > 1 && groupMembers[0] !== groupCoordinatorId;
 
   const supportedFeatures = Number(attrs.supported_features ?? 0);
+  const supportsPower =
+    (supportedFeatures & (MediaPlayerFeature.TURN_ON | MediaPlayerFeature.TURN_OFF)) !== 0;
   const groupFeatures = Number(groupState?.attributes?.supported_features ?? supportedFeatures);
   const supportsGrouping =
     !isTv &&
@@ -316,6 +318,22 @@ export function resolvePlayerModel(
     isMass &&
       maAttrs.media_content_id &&
       (!attrs.media_title || maAttrs.media_title === attrs.media_title)
+  );
+
+  const hwContentId = typeof attrs.media_content_id === "string" ? attrs.media_content_id : "";
+  const isMaStreamUrl = /^https?:\/\/[^/]+:\d+\/(?:single|flow|multi)\//i.test(hwContentId);
+  const isMaPlaylist = String(attrs.media_playlist || "").toLowerCase() === "music assistant";
+  const maIsActive = maState?.state === "playing" || maState?.state === "paused";
+  const usingMaFallbackTrack =
+    !attrs.media_title && Boolean(maAttrs.media_title || maAttrs.media_content_id);
+  const preferMaPlayback = Boolean(
+    isMass &&
+      maEntityId &&
+      (maIsActive ||
+        isMaPlaylist ||
+        isMaStreamUrl ||
+        usingMaFallbackTrack ||
+        (isMaTrackSynced && Boolean(maAttrs.media_content_id)))
   );
 
   const shuffle =
@@ -408,6 +426,8 @@ export function resolvePlayerModel(
     groupMembers,
     isGroupChild,
     supportsGrouping,
+    supportsPower,
+    preferMaPlayback,
     queueEntityId,
     browserEntityId,
     title,
@@ -547,31 +567,44 @@ export function selectActiveRoom(
   if (!hass?.states) return currentEntityId || config.entity_id || rooms[0].entity_id;
 
   const activeWhen = config.options?.player_is_active_when || "playing";
-  const isActiveState = (st?: HassEntity | null) => {
-    if (!st) return false;
-    if (activeWhen === "playing_or_paused") {
-      return st.state === "playing" || st.state === "paused";
-    }
-    return st.state === "playing";
-  };
-
   const models = rooms.map((r) => resolvePlayerModel(hass, r));
 
-  // If current player is already active and not a group child, keep focus
+  // 1. Always prefer actively playing players ahead of paused players
   if (currentEntityId) {
     const cur = models.find((m) => m.entityId === currentEntityId);
-    if (cur && isActiveState(cur.stateObj) && !cur.isGroupChild) {
+    if (cur && cur.isPlaying && !cur.isGroupChild) {
       return cur.entityId;
     }
   }
 
-  // Prefer active non-child group leader
-  const activeLeader = models.find((m) => isActiveState(m.stateObj) && !m.isGroupChild);
-  if (activeLeader) return activeLeader.entityId;
+  const playingLeader = models.find((m) => m.isPlaying && !m.isGroupChild);
+  if (playingLeader) return playingLeader.entityId;
 
-  // Otherwise any active player
-  const anyActive = models.find((m) => isActiveState(m.stateObj));
-  if (anyActive) return anyActive.entityId;
+  const anyPlaying = models.find((m) => m.isPlaying);
+  if (anyPlaying) return anyPlaying.entityId;
+
+  // 2. When paused counts as active, prefer current paused leader, then most recently updated
+  if (activeWhen === "playing_or_paused") {
+    if (currentEntityId) {
+      const cur = models.find((m) => m.entityId === currentEntityId);
+      if (cur && cur.isPaused && !cur.isGroupChild) {
+        return cur.entityId;
+      }
+    }
+
+    const updatedMs = (m: ResolvedPlayerModel): number =>
+      Date.parse(m.stateObj?.last_updated || "") || 0;
+
+    const pausedLeaders = models
+      .filter((m) => m.isPaused && !m.isGroupChild)
+      .sort((a, b) => updatedMs(b) - updatedMs(a));
+    if (pausedLeaders.length > 0) return pausedLeaders[0].entityId;
+
+    const anyPaused = models
+      .filter((m) => m.isPaused)
+      .sort((a, b) => updatedMs(b) - updatedMs(a));
+    if (anyPaused.length > 0) return anyPaused[0].entityId;
+  }
 
   if (currentEntityId && models.some((m) => m.entityId === currentEntityId)) {
     return currentEntityId;

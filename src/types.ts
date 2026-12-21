@@ -172,6 +172,8 @@ export interface ResolvedPlayerModel {
   groupMembers: string[];
   isGroupChild: boolean;
   supportsGrouping: boolean;
+  supportsPower: boolean;
+  preferMaPlayback: boolean;
   queueEntityId: string;
   browserEntityId: string | null;
   title: string;

@@ -826,6 +826,7 @@ export function buildCardStyles(css: (strings: TemplateStringsArray, ...values: 
       overflow-x: auto;
       scrollbar-width: none;
       padding-bottom: 2px;
+      flex-shrink: 0;
     }
 
     .chip-strip::-webkit-scrollbar {
@@ -1468,6 +1469,7 @@ export function buildCardStyles(css: (strings: TemplateStringsArray, ...values: 
       gap: 6px;
       cursor: pointer;
       white-space: nowrap;
+      flex-shrink: 0;
       transition: transform var(--m3-spatial-fast), background var(--m3-effects-fast);
     }
 
@@ -1653,6 +1655,10 @@ export function buildCardStyles(css: (strings: TemplateStringsArray, ...values: 
       min-height: 0;
       padding-right: 2px;
       overscroll-behavior: contain;
+    }
+
+    .popup-body > * {
+      flex-shrink: 0;
     }
 
     /* Toast Snackbar */

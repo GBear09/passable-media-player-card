@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.0.7] - 2026-12-21
+
+### Fixed
+- **Favorites (Heart) button:** Synced active track favorite status from Music Assistant on all tabs (not just when the Queue tab is open), added immediate optimistic heart toggle with post-action cache invalidation & refresh, removed the `library://`-only guard on `unfavorite_current_item`, and gated the heart button to Music Assistant-synced tracks.
+- **Resume after long pause:** Routed Play/Resume/Pause to the paired `*_ma` Music Assistant entity when the displayed track is Music Assistant-backed (with `music_assistant.play_media` fallback if the MA queue was cleared while idle), so Sonos speakers don't try to resume an expired HTTP stream URL.
+- **Sticky room focus on pause:** Kept focus pinned on the active speaker when interacted with or when it transitions `playing` → `paused` until you manually switch rooms or reopen the sheet, emitted `passable-media-room-changed` for host sheets, added `setActiveRoom(entityId)`, and ranked actively `playing` players ahead of `paused` players in `selectActiveRoom()`.
+- **Discover button & popup layout:** Removed the redundant top-bar `mdi:radio-tower` button in favor of the inline 3-star sparkles (`mdi:creation`) button with a tooltip, and added `flex-shrink: 0` to `.chip-strip`, `.action-pill`, and `.popup-body > *` so the Song/Artist/Album Radio pills are no longer squished in the Radio & Similar Music popup.
+- **Dynamic Power button:** Hid the Power button for speakers that do not expose `TURN_ON` / `TURN_OFF` in `supported_features` (such as Sonos speakers) and used explicit `turn_on` / `turn_off` calls where supported.
+
 ## [2.0.6] - 2026-12-20
 
 ### Fixed
