@@ -121,6 +121,7 @@
       min-width: 0;
       min-height: 0;
       overflow-y: auto;
+      overscroll-behavior: contain;
     }
 
     .hub-shell.desktop .hub-now-col {
@@ -259,6 +260,13 @@
       height: 100%;
       min-height: 0;
       justify-content: space-between;
+    }
+
+    .hub-now-col > .now-pane,
+    .popup-body > .now-pane {
+      height: auto;
+      min-height: 100%;
+      flex: 1 0 auto;
     }
 
     ha-card.mode-in-card .now-pane {
@@ -2536,7 +2544,11 @@
                   ${this._renderNowPlayingPane(e,a,n,!0)}
                 </div>
                 <div class="hub-right-col">${l(this._hubTab)}</div>
-              `:t`<div class="hub-right-col">${l(this._mobileTab)}</div>`}
+              `:this._mobileTab==="now"?t`
+                  <div class="hub-now-col thin-scroll">
+                    ${this._renderNowPlayingPane(e,a,n,!0)}
+                  </div>
+                `:t`<div class="hub-right-col">${l(this._mobileTab)}</div>`}
 
           <div class="hub-footer">
             ${!s&&this._mobileTab!=="now"?t`
@@ -3217,4 +3229,4 @@
             transition-duration: 0.01ms !important;
           }
         }
-      `}}}function it(){let i=customElements.get("ha-panel-lovelace")||customElements.get("hui-entities-card")||customElements.get("hui-masonry-view")||customElements.get("hc-main");if(!i)return null;let r=Object.getPrototypeOf(i);return!r||!r.prototype?.html||!r.prototype?.css?null:{LitElement:r,html:r.prototype.html,css:r.prototype.css}}function pe(i){let r=it();if(r){i(r);return}Promise.race([customElements.whenDefined("ha-panel-lovelace"),customElements.whenDefined("hui-entities-card"),customElements.whenDefined("hui-masonry-view"),customElements.whenDefined("hc-main")]).then(()=>{let t=it();t?i(t):setTimeout(()=>pe(i),50)})}var Rt="2.0.7";console.info(`%c PASSABLE-MEDIA-PLAYER-CARD %c v${Rt} IS LOADED `,"color: white; background: #0284c7; font-weight: bold; padding: 2px 6px; border-radius: 4px 0 0 4px;","color: #0284c7; background: #e0f2fe; font-weight: bold; padding: 2px 6px; border-radius: 0 4px 4px 0;");var Lt=["passable-media-player-card","passable-multi-media-player-card","passable-massive-media-player-card","passable-chip-media-player-group-card","mediocre-media-player-card","mediocre-multi-media-player-card","mediocre-massive-media-player-card","mediocre-chip-media-player-group-card"],Ot=["passable-media-player-card-editor","passable-multi-media-player-card-editor","passable-massive-media-player-card-editor"];pe(i=>{let r=et(i),t=tt(i);for(let c of Ot)customElements.get(c)||customElements.define(c,class extends t{});for(let c of Lt)customElements.get(c)||customElements.define(c,class extends r{})});window.customCards=window.customCards||[];window.customCards.some(i=>i.type==="passable-media-player-card")||window.customCards.push({type:"passable-media-player-card",name:"Passable Media Player Card",preview:!0,description:"Native Lit Material 3 Expressive media player card with Music Assistant, mass_queue, inline Sonos quick-linking, group volume mixer, and device-scoped EQ settings.",documentationURL:"https://github.com/GBear09/passable-media-player-card"});window.customCards.some(i=>i.type==="passable-multi-media-player-card")||window.customCards.push({type:"passable-multi-media-player-card",name:"Passable Multi Media Player Card",preview:!0,description:"Multi-room Hub alias for Passable Media Player Card with inline Sonos speaker linking.",documentationURL:"https://github.com/GBear09/passable-media-player-card"});})();
+      `}}}function it(){let i=customElements.get("ha-panel-lovelace")||customElements.get("hui-entities-card")||customElements.get("hui-masonry-view")||customElements.get("hc-main");if(!i)return null;let r=Object.getPrototypeOf(i);return!r||!r.prototype?.html||!r.prototype?.css?null:{LitElement:r,html:r.prototype.html,css:r.prototype.css}}function pe(i){let r=it();if(r){i(r);return}Promise.race([customElements.whenDefined("ha-panel-lovelace"),customElements.whenDefined("hui-entities-card"),customElements.whenDefined("hui-masonry-view"),customElements.whenDefined("hc-main")]).then(()=>{let t=it();t?i(t):setTimeout(()=>pe(i),50)})}var Rt="2.0.8";console.info(`%c PASSABLE-MEDIA-PLAYER-CARD %c v${Rt} IS LOADED `,"color: white; background: #0284c7; font-weight: bold; padding: 2px 6px; border-radius: 4px 0 0 4px;","color: #0284c7; background: #e0f2fe; font-weight: bold; padding: 2px 6px; border-radius: 0 4px 4px 0;");var Lt=["passable-media-player-card","passable-multi-media-player-card","passable-massive-media-player-card","passable-chip-media-player-group-card","mediocre-media-player-card","mediocre-multi-media-player-card","mediocre-massive-media-player-card","mediocre-chip-media-player-group-card"],Ot=["passable-media-player-card-editor","passable-multi-media-player-card-editor","passable-massive-media-player-card-editor"];pe(i=>{let r=et(i),t=tt(i);for(let c of Ot)customElements.get(c)||customElements.define(c,class extends t{});for(let c of Lt)customElements.get(c)||customElements.define(c,class extends r{})});window.customCards=window.customCards||[];window.customCards.some(i=>i.type==="passable-media-player-card")||window.customCards.push({type:"passable-media-player-card",name:"Passable Media Player Card",preview:!0,description:"Native Lit Material 3 Expressive media player card with Music Assistant, mass_queue, inline Sonos quick-linking, group volume mixer, and device-scoped EQ settings.",documentationURL:"https://github.com/GBear09/passable-media-player-card"});window.customCards.some(i=>i.type==="passable-multi-media-player-card")||window.customCards.push({type:"passable-multi-media-player-card",name:"Passable Multi Media Player Card",preview:!0,description:"Multi-room Hub alias for Passable Media Player Card with inline Sonos speaker linking.",documentationURL:"https://github.com/GBear09/passable-media-player-card"});})();

@@ -121,6 +121,7 @@ export function buildCardStyles(css: (strings: TemplateStringsArray, ...values: 
       min-width: 0;
       min-height: 0;
       overflow-y: auto;
+      overscroll-behavior: contain;
     }
 
     .hub-shell.desktop .hub-now-col {
@@ -259,6 +260,13 @@ export function buildCardStyles(css: (strings: TemplateStringsArray, ...values: 
       height: 100%;
       min-height: 0;
       justify-content: space-between;
+    }
+
+    .hub-now-col > .now-pane,
+    .popup-body > .now-pane {
+      height: auto;
+      min-height: 100%;
+      flex: 1 0 auto;
     }
 
     ha-card.mode-in-card .now-pane {

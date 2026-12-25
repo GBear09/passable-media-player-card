@@ -2422,7 +2422,13 @@ export function createPassableMediaPlayerCardClass(lit: HaLitBundle): any {
                 </div>
                 <div class="hub-right-col">${renderActivePane(this._hubTab)}</div>
               `
-            : html`<div class="hub-right-col">${renderActivePane(this._mobileTab)}</div>`}
+            : this._mobileTab === "now"
+              ? html`
+                  <div class="hub-now-col thin-scroll">
+                    ${this._renderNowPlayingPane(model, peers, allRooms, true)}
+                  </div>
+                `
+              : html`<div class="hub-right-col">${renderActivePane(this._mobileTab)}</div>`}
 
           <div class="hub-footer">
             ${!desktop && this._mobileTab !== "now"

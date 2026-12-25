@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.0.8] - 2026-12-25
+
+### Fixed
+- **Mobile "Now" tab scrolling (4+ grouped speakers):** Rendered the mobile "Now" tab inside `.hub-now-col thin-scroll` instead of `.hub-right-col` (`overflow: hidden`), added `overscroll-behavior: contain`, and allowed `.now-pane` to grow past `100%` height (`height: auto; min-height: 100%; flex: 1 0 auto;`) inside `.hub-now-col` and `.popup-body` so users can scroll down to adjust every grouped speaker's volume with bottom padding intact.
+- **Mobile album-art container sizing:** Moving the mobile "Now" tab into `.hub-now-col` also activates the `.hub-now-col .art-stage` / `.hub-now-col .mp-art-frame` square album-art sizing rules on mobile.
+
 ## [2.0.7] - 2026-12-21
 
 ### Fixed
